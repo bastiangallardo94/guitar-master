@@ -324,7 +324,7 @@ export function HomePage() {
             <div>
               <p className="section-eyebrow">Aprender haciendo</p>
               <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-4xl">
-                Cuatro laboratorios, un mismo mástil
+                Laboratorios, un mismo mástil
               </h2>
             </div>
             <Link

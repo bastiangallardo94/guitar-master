@@ -9,8 +9,10 @@ import {
   PATTERN_GROUPS,
   ROLE_COLORS,
   pitchAt,
+  spellScale,
 } from "../../lib/music";
 import { LabControls, LabField, LabInfo, LabLegend, LabShell } from "./LabUI";
+import { playNoteAt, playScale } from "../../lib/audio";
 
 export function FretboardLab() {
   const [root, setRoot] = useState(9);
@@ -40,9 +42,11 @@ export function FretboardLab() {
   }, [root, pattern, displayMode]);
 
   const formula = pattern.intervals.map((interval) => pattern.labels[interval]).join(" - ");
-  const noteNames = pattern.intervals
-    .map((interval) => NOTE_NAMES[(root + interval) % 12])
-    .join(" - ");
+  const noteNames = spellScale(
+    root,
+    pattern.intervals,
+    pattern.intervals.map((interval) => pattern.labels[interval]),
+  ).join(" - ");
 
   return (
     <LabShell title="Laboratorio libre del mástil">
@@ -100,11 +104,19 @@ export function FretboardLab() {
           <span className="lab-info-label">Notas activas:</span>{" "}
           <span className="mono">{noteNames}</span>
         </div>
+        <button
+          type="button"
+          className="action-btn"
+          onClick={() => playScale(root, pattern.intervals)}
+        >
+          ▶ Oír patrón
+        </button>
       </LabInfo>
 
       <Fretboard
         notes={notes}
         ariaLabel={`${pattern.name} de ${NOTE_NAMES[root]} en el mástil`}
+        onNoteClick={(note) => playNoteAt(note.string, note.fret)}
       />
 
       <LabLegend

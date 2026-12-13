@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { sections } from "./content";
+import { track } from "./analytics";
 
 const PROGRESS_KEY = "guitar-master:progress:v1";
 const THEME_KEY = "guitar-master:theme:v1";
@@ -81,9 +82,13 @@ export function AppProviders({ children }: { children: ReactNode }) {
   }, [theme]);
 
   const toggleComplete = useCallback((id: string) => {
-    setCompleted((current) =>
-      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
-    );
+    setCompleted((current) => {
+      const next = current.includes(id)
+        ? current.filter((item) => item !== id)
+        : [...current, id];
+      track("module_toggle", { module: id, completed: next.includes(id) ? 1 : 0 });
+      return next;
+    });
   }, []);
 
   const isComplete = useCallback(

@@ -13,6 +13,7 @@ import {
   pitchAt,
 } from "../../lib/music";
 import { LabLegend, LabShell } from "./LabUI";
+import { playNoteAt, playPitch } from "../../lib/audio";
 
 type ViewMode = "all" | "anchors" | "quiz";
 
@@ -149,6 +150,13 @@ export function NoteTrainer() {
           <button type="button" className="action-btn" onClick={randomize}>
             🎲 Nota aleatoria
           </button>
+          <button
+            type="button"
+            className="action-btn"
+            onClick={() => playPitch(pitch, 4)}
+          >
+            ▶ Oír nota
+          </button>
           {mode === "quiz" && (
             <>
               <button
@@ -235,6 +243,7 @@ export function NoteTrainer() {
         showOctaveLinks={mode === "all"}
         clickable={mode === "quiz"}
         onCellClick={handleCellClick}
+        onNoteClick={(note) => playNoteAt(note.string, note.fret)}
         ariaLabel={`Ubicaciones de la nota ${NOTE_NAMES[pitch]} en el mástil`}
       />
 

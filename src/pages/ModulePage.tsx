@@ -9,6 +9,7 @@ import {
   FlaskConical,
   ListTree,
   Printer,
+  Share2,
 } from "lucide-react";
 import {
   MODULE_DESCRIPTIONS,
@@ -30,6 +31,7 @@ export function ModulePage() {
   const { isComplete, toggleComplete, markVisited } = useProgress();
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeHeading, setActiveHeading] = useState("");
+  const [shared, setShared] = useState(false);
 
   const index = getSectionIndex(sectionId);
   const previous = index > 0 ? sections[index - 1] : null;
@@ -157,6 +159,31 @@ export function ModulePage() {
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        if (navigator.share) {
+                          await navigator.share({
+                            title: section.title,
+                            text: `Dominando el Mástil — ${section.title}`,
+                            url: window.location.href,
+                          });
+                        } else {
+                          await navigator.clipboard.writeText(window.location.href);
+                          setShared(true);
+                          window.setTimeout(() => setShared(false), 1800);
+                        }
+                      } catch {
+                        /* user cancelled */
+                      }
+                    }}
+                    className="action-btn"
+                    title="Compartir este capítulo"
+                  >
+                    <Share2 className="h-4 w-4" />
+                    <span className="hidden sm:inline">{shared ? "¡Copiado!" : "Compartir"}</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => window.print()}

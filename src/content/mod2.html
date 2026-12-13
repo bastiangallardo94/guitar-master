@@ -268,3 +268,91 @@ A |------------2-------3-------4-------5-------6-------7------------------------
 E |-5--6---5-------5-------5-------5-------5-------5-----------5-------5-------5-------5--|</pre>
             <strong>Reto Nivel 2:</strong> Repite exactamente el mismo ejercicio iniciando en <strong>D (cuerda 5, traste 5)</strong> y luego en <strong>G (cuerda 4, traste 5)</strong> aplicando el desplazamiento de +1 traste en la cuerda B.
         </div>
+        <h3 id="2-3-la-brujula-inversa-de-las-cuerdas-agudas-a-las-graves">2.3 La Brújula Inversa: de las Cuerdas Agudas a las Graves</h3>
+        <p>La brújula de 2.2 parte de las cuerdas graves y construye hacia los agudos. Pero cuando improvisas en las posiciones altas del mástil necesitas lo contrario: partir de la <strong>1ª cuerda (e)</strong> o de la <strong>2ª cuerda (B)</strong> y encontrar los intervalos hacia las cuerdas graves. El secreto no es memorizar otra caja, sino <strong>transportar la raíz por octavas</strong> y aplicar el intervalo desde esa nueva raíz.</p>
+        <div class="box tip">
+            <span class="box-title">💡 Regla de oro: primero la octava, después el intervalo</span>
+            Para cualquier nota <strong>R</strong> en la 1ª o 2ª cuerda: (1) encuentra la misma nota en la cuerda de destino usando una forma de octava; (2) desde esa nueva R, avanza los trastes del intervalo que buscas. La distancia entre cuerdas nunca cambia: solo cambia el punto de partida.
+        </div>
+        <h4 id="mapa-de-octavas-de-la-raiz-hacia-las-cuerdas-graves">Mapa de octavas de la raíz hacia las cuerdas graves</h4>
+        <p>Estos desplazamientos te llevan de la raíz a la <strong>misma nota una o dos octavas más grave</strong> en otra cuerda. Después, aplica la tabla de intervalos de 2.1 desde esa nueva posición.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Raíz en</th>
+                    <th>Cuerda destino</th>
+                    <th class="center">Desplazamiento</th>
+                    <th>Ejemplo con A (raíz en 1ª cuerda, traste 5)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>1ª cuerda (e)</strong></td><td>2ª cuerda (B)</td><td class="center">+5</td><td>A en traste 10</td></tr>
+                <tr><td><strong>1ª cuerda (e)</strong></td><td>3ª cuerda (G)</td><td class="center">+9 / −3</td><td>A en traste 2 (14 − 12)</td></tr>
+                <tr><td><strong>1ª cuerda (e)</strong></td><td>4ª cuerda (D)</td><td class="center">+2</td><td>A en traste 7</td></tr>
+                <tr><td><strong>1ª cuerda (e)</strong></td><td>5ª cuerda (A)</td><td class="center">+7 / −5</td><td>A en traste 12</td></tr>
+                <tr><td><strong>1ª cuerda (e)</strong></td><td>6ª cuerda (E)</td><td class="center">0</td><td>A en traste 5 (dos octavas abajo)</td></tr>
+                <tr><td><strong>2ª cuerda (B)</strong></td><td>3ª cuerda (G)</td><td class="center">+4</td><td>A en traste 2 (14 − 12)</td></tr>
+                <tr><td><strong>2ª cuerda (B)</strong></td><td>4ª cuerda (D)</td><td class="center">+9 / −3</td><td>A en traste 7 (19 − 12)</td></tr>
+                <tr><td><strong>2ª cuerda (B)</strong></td><td>5ª cuerda (A)</td><td class="center">+2</td><td>A en traste 12</td></tr>
+                <tr><td><strong>2ª cuerda (B)</strong></td><td>6ª cuerda (E)</td><td class="center">+7 / −5</td><td>A en traste 5 (17 − 12)</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Fórmula:</strong> <code>traste_destino = traste_raíz + desplazamiento_cuerda + semitonos_del_intervalo</code>. Si el resultado supera el traste 15, réstale 12 (una octava) para seguir dentro de la posición. Los desplazamientos se expresan en módulo 12: <code>+9</code> y <code>−3</code> son la misma posición.</p>
+        <div class="box tip">
+            <span class="box-title">🧭 Las 4 formas de octava que conectan agudas y graves</span>
+            Memoriza estas relaciones físicas. Son la base de toda la brújula inversa:
+            <ul>
+                <li><strong>1ª ↔ 6ª cuerda:</strong> mismo traste (dos octavas de diferencia).</li>
+                <li><strong>1ª ↔ 4ª cuerda:</strong> +2 trastes hacia el puente.</li>
+                <li><strong>2ª ↔ 5ª cuerda:</strong> +2 trastes hacia el puente.</li>
+                <li><strong>1ª ↔ 3ª y 2ª ↔ 4ª:</strong> +9 trastes, o −3 si prefieres no salir de la posición.</li>
+            </ul>
+        </div>
+        <div class="box method">
+            <span class="box-title">🔄 Método de Trabajo 2.2: La Doble Brújula (Ida y Vuelta)</span>
+            Este ejercicio entrena las dos direcciones del mástil en la misma sesión:
+            <ol>
+                <li>Elige una nota y tócala en la <strong>1ª o 2ª cuerda</strong>. Esa es tu R de partida.</li>
+                <li>Encuentra su octava en cada cuerda grave usando la tabla de desplazamientos.</li>
+                <li>Desde cada octava, aplica el intervalo que estés practicando (3ª, 5ª, b7...). Nombra la cuerda, el traste y el intervalo en voz alta.</li>
+                <li>Ahora vuelve: desde la nota encontrada, aplica el intervalo inverso para regresar a la raíz. Una 3ª Mayor ascendente se invierte en 6ª menor; una 4ª Justa en 5ª Justa; una 2ª Mayor en 7ª menor.</li>
+                <li>Termina tocando el arpegio completo en las dos direcciones: agudas → graves y graves → agudas, sin parar el pulso.</li>
+            </ol>
+        </div>
+        <!--LAB:interval-compass-->
+        <div class="box exercise">
+            <span class="box-title">🎸 Ejercicio 2.2: Brújula Inversa desde A (1ª cuerda, traste 5)</span>
+            Toca A en la 1ª cuerda y localiza su octava en cada cuerda grave. Después aplica la 3ª Mayor (C#) y la 5ª Justa (E) desde cada octava. La tabla te da las posiciones exactas:
+            <table>
+                <thead>
+                    <tr><th>Cuerda</th><th class="center">Octava de A</th><th class="center">3ª Mayor (C#)</th><th class="center">5ª Justa (E)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>2ª (B)</td><td class="center">10</td><td class="center">2 (o 14)</td><td class="center">5 (o 17)</td></tr>
+                    <tr><td>3ª (G)</td><td class="center">2</td><td class="center">6</td><td class="center">9</td></tr>
+                    <tr><td>4ª (D)</td><td class="center">7</td><td class="center">11</td><td class="center">2 (o 14)</td></tr>
+                    <tr><td>5ª (A)</td><td class="center">12</td><td class="center">4 (o 16)</td><td class="center">7</td></tr>
+                    <tr><td>6ª (E)</td><td class="center">5</td><td class="center">9</td><td class="center">12</td></tr>
+                </tbody>
+            </table>
+            <p><strong>Ida:</strong> A (1ª, 5) → C# (4ª, 11) → E (6ª, 12) → A (1ª, 5).<br>
+            <strong>Vuelta:</strong> A (6ª, 5) → E (4ª, 2) → C# (3ª, 6) → A (1ª, 5).</p>
+            <pre class="tab">
+Ida (agudas → graves):
+e |---5-----------------------------------|
+B |---------------------------------------|
+G |---------------------------------------|
+D |-------------11------------------------|
+A |---------------------------------------|
+E |-----------------------12--------------|
+   A            C#            E
+Vuelta (graves → agudas):
+e |---5-----------------------------------|
+B |---------------------------------------|
+G |-------------6-------------------------|
+D |-------2-------------------------------|
+A |---------------------------------------|
+E |---5-----------------------------------|
+   A        E        C#        A</pre>
+            <strong>Reto:</strong> Repite el ejercicio desde <strong>B en la 2ª cuerda, traste 10</strong>, usando los desplazamientos de la segunda mitad de la tabla. Después hazlo con la 7ª menor (b7) y con la 6ª mayor (6).
+        </div>

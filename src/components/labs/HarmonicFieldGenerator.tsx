@@ -11,7 +11,9 @@ import {
   buildScaleTriads,
   findCleanVoicings,
   pitchAt,
+  spellScale,
 } from "../../lib/music";
+import { playChord, playNoteAt, playProgression, playScale } from "../../lib/audio";
 import {
   DegreeCards,
   LabControls,
@@ -51,6 +53,10 @@ export function HarmonicFieldGenerator() {
   const scale = HARMONIC_SCALES[scaleId];
   const scalePitches = useMemo(
     () => scale.intervals.map((interval) => (key + interval) % 12),
+    [scale, key],
+  );
+  const scaleNotes = useMemo(
+    () => spellScale(key, scale.intervals),
     [scale, key],
   );
   const triads = useMemo(() => buildScaleTriads(key, scaleId), [key, scaleId]);
@@ -115,6 +121,10 @@ export function HarmonicFieldGenerator() {
   const ghostNotes: GhostNote[] = useMemo(() => {
     if (!showGhost) return [];
     const result: GhostNote[] = [];
+    const spelled = new Map<number, string>();
+    scalePitches.forEach((pitch, index) => {
+      if (!spelled.has(pitch)) spelled.set(pitch, scaleNotes[index] ?? NOTE_NAMES[pitch]);
+    });
     for (let string = 0; string < 6; string += 1) {
       for (let fret = 0; fret <= NUM_FRETS; fret += 1) {
         const pitch = pitchAt(string, fret);
@@ -123,12 +133,12 @@ export function HarmonicFieldGenerator() {
           !activeTriad.intervals.includes(intervalFromRoot) &&
           scalePitches.includes(pitch)
         ) {
-          result.push({ string, fret, label: NOTE_NAMES[pitch] });
+          result.push({ string, fret, label: spelled.get(pitch) ?? NOTE_NAMES[pitch] });
         }
       }
     }
     return result;
-  }, [showGhost, activeTriad, scalePitches]);
+  }, [showGhost, activeTriad, scalePitches, scaleNotes]);
 
   const boxes: VoicingBox[] = useMemo(() => {
     if (stringSet === "all") return [];
@@ -213,7 +223,7 @@ export function HarmonicFieldGenerator() {
         <div className="scale-line">
           <strong>Escala activa:</strong>{" "}
           <span className="mono accent">
-            {scalePitches.map((pitch) => NOTE_NAMES[pitch]).join(" - ")}
+            {scaleNotes.join(" - ")}
           </span>
         </div>
         <button
@@ -249,6 +259,34 @@ export function HarmonicFieldGenerator() {
           <span className="lab-info-label">Función:</span>{" "}
           <strong>{activeTriad.fn}</strong>
         </div>
+        <button
+          type="button"
+          className="action-btn"
+          onClick={() => playChord(activeTriad.rootPitch, activeTriad.intervals)}
+        >
+          ▶ Oír tríada
+        </button>
+        <button
+          type="button"
+          className="action-btn"
+          onClick={() => playScale(key, scale.intervals)}
+        >
+          ▶ Oír escala
+        </button>
+        <button
+          type="button"
+          className="action-btn active"
+          onClick={() =>
+            playProgression(
+              [0, 3, 4, 5].map((degree) => ({
+                rootPitch: triads[degree].rootPitch,
+                intervals: triads[degree].intervals,
+              })),
+            )
+          }
+        >
+          ▶ Backing I–IV–V–vi
+        </button>
       </LabInfo>
 
       <Fretboard
@@ -257,6 +295,7 @@ export function HarmonicFieldGenerator() {
         voicingBoxes={boxes}
         activeStrings={stringSet === "all" ? null : stringSet.split(",").map(Number)}
         ariaLabel={`Campo armónico de ${NOTE_NAMES[key]} en ${scale.name}`}
+        onNoteClick={(note) => playNoteAt(note.string, note.fret)}
       />
 
       <VoicingCards

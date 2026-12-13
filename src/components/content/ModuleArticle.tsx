@@ -1,9 +1,34 @@
-import { useEffect, useRef, type ComponentType } from "react";
+import { lazy, Suspense, useEffect, useRef, type ComponentType, type LazyExoticComponent } from "react";
 import { splitContent, SECTION_CONTENT, type LabId } from "../../lib/content";
-import { NoteTrainer } from "../labs/NoteTrainer";
-import { InversionsExplorer } from "../labs/InversionsExplorer";
-import { HarmonicFieldGenerator } from "../labs/HarmonicFieldGenerator";
-import { FretboardLab } from "../labs/FretboardLab";
+
+const LABS: Record<LabId, LazyExoticComponent<ComponentType>> = {
+  "note-trainer": lazy(() =>
+    import("../labs/NoteTrainer").then((module) => ({ default: module.NoteTrainer })),
+  ),
+  inversions: lazy(() =>
+    import("../labs/InversionsExplorer").then((module) => ({
+      default: module.InversionsExplorer,
+    })),
+  ),
+  "harmonic-field": lazy(() =>
+    import("../labs/HarmonicFieldGenerator").then((module) => ({
+      default: module.HarmonicFieldGenerator,
+    })),
+  ),
+  "fretboard-lab": lazy(() =>
+    import("../labs/FretboardLab").then((module) => ({ default: module.FretboardLab })),
+  ),
+  "interval-compass": lazy(() =>
+    import("../labs/IntervalCompass").then((module) => ({
+      default: module.IntervalCompass,
+    })),
+  ),
+  "practice-timer": lazy(() =>
+    import("../tools/PracticeTimer").then((module) => ({
+      default: module.PracticeTimer,
+    })),
+  ),
+};
 
 function HtmlBlock({ html }: { html: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -60,13 +85,6 @@ function HtmlBlock({ html }: { html: string }) {
   );
 }
 
-const LABS: Record<LabId, ComponentType> = {
-  "note-trainer": NoteTrainer,
-  inversions: InversionsExplorer,
-  "harmonic-field": HarmonicFieldGenerator,
-  "fretboard-lab": FretboardLab,
-};
-
 export function ModuleArticle({ sectionId }: { sectionId: string }) {
   const html = SECTION_CONTENT[sectionId] ?? "";
   const parts = splitContent(html);
@@ -78,7 +96,13 @@ export function ModuleArticle({ sectionId }: { sectionId: string }) {
           const Lab = LABS[part.lab];
           return Lab ? (
             <div key={`lab-${part.lab}-${index}`} className="not-prose">
-              <Lab />
+              <Suspense
+                fallback={
+                  <div className="lab-panel lab-loading">Cargando laboratorio…</div>
+                }
+              >
+                <Lab />
+              </Suspense>
             </div>
           ) : null;
         }

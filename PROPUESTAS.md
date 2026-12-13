@@ -1,5 +1,40 @@
 # Propuestas de evolución
 
+## Estado de implementación (v2)
+
+| Propuesta | Estado |
+| --- | --- |
+| Notas, intervalos, escalas, acordes y progresiones con audio (Tone.js) | ✅ Implementado |
+| Backing track I–IV–V–vi desde el campo armónico | ✅ Implementado |
+| Nueva sección 2.3 (brújula inversa) + laboratorio bidireccional | ✅ Implementado |
+| Clic sonoro en el diapasón y botones «Oír» en los laboratorios | ✅ Implementado |
+| Metrónomo con BPM, compases, acentos y tap tempo | ✅ Implementado |
+| Drone armónico | ✅ Implementado |
+| Afinador cromático con micrófono y cents | ✅ Implementado |
+| Entrenamiento auditivo de intervalos | ✅ Implementado |
+| Retos de intervalos con corrección automática y pistas | ✅ Implementado |
+| Entrada MIDI opcional | ✅ Implementado |
+| Sesión guiada de 30 minutos y registro de sesiones | ✅ Implementado |
+| Racha, historial, estadísticas y objetivos semanales | ✅ Implementado |
+| Repetición espaciada SM-2 | ✅ Implementado |
+| Voicings guardados | ✅ Implementado (guardar/listar) |
+| Enlaces compartibles de capítulos | ✅ Implementado |
+| Deep links con el estado exacto de cada laboratorio | ⏳ Pendiente |
+| Enseñanza de notas con ortografía contextual (G# vs Ab) | ✅ Implementado |
+| PWA instalable y offline | ✅ Implementado |
+| Code splitting y carga diferida del audio | ✅ Implementado |
+| Tests unitarios de teoría, afinador y SRS | ✅ Implementado |
+| Analytics privacy-first | ✅ Implementado como integración opcional con Plausible |
+| Compartir tarjetas Open Graph generadas | ⏳ Pendiente (hay metadatos OG estáticos) |
+| Exportar PDF maquetado con `@react-pdf/renderer` | ⏳ Pendiente (ya existe impresión/PDF del navegador) |
+| Cuentas y sincronización con Supabase | ⏳ Pendiente: requiere proyecto y credenciales |
+| Notación con alphaTab / VexFlow | ⏳ Pendiente: evaluación futura |
+| i18n completa ES/EN | ⏳ Pendiente |
+| Migración de contenido a MDX | ⏳ Pendiente: el pipeline HTML actual es estable |
+| Modo profesor / aulas | ⏳ Pendiente: requiere backend |
+
+Todo lo pendiente está aislado para poder añadirse sin rehacer la app. Las integraciones con servicios externos necesitan credenciales o una decisión de producto.
+
 La base actual ya cubre lo esencial: contenido completo, navegación clara, búsqueda y los cuatro laboratorios. Estas son las mejoras con más impacto, ordenadas por relación valor/esfuerzo.
 
 ## 1. Audio: el salto de calidad más grande

@@ -1,26 +1,56 @@
 # Dominando el Mástil — Guía interactiva
 
-Aplicación web en React que convierte la guía **«Dominando el Mástil»** (intervalos, escalas, armonía y geometría de guitarra) en una experiencia navegable, con índices, búsqueda y laboratorios interactivos.
+Aplicación web en React que convierte la guía **«Dominando el Mástil»** (intervalos, escalas, armonía y geometría de guitarra) en una experiencia navegable, con audio, índices, búsqueda, laboratorios y herramientas de práctica.
 
 > Contenido original: `source/Libro_Guitarra_Mastil-v4.html`
 
 ## Qué incluye
 
-- **8 capítulos** (metodología + 7 módulos) con el contenido completo de la guía original.
+### Contenido y navegación
+
+- **8 capítulos** (metodología + 7 módulos) con el contenido completo de la guía original, incluida la nueva sección **2.3 La Brújula Inversa: de las cuerdas agudas a las graves**.
 - **Índice lateral jerárquico** con apartados desplegables.
 - **Índice completo** (`/indice`) con todos los capítulos y sus apartados en una vista.
 - **Tabla de contenido por página** con seguimiento de scroll.
 - **Búsqueda local** en todo el contenido (`⌘K` / `Ctrl K`), sin backend.
-- **4 laboratorios interactivos** portados de la guía original:
-  - Entrenador de notas y octavas con modo desafío (Módulo 1).
-  - Explorador de inversiones de tríadas y cuatríadas (Módulo 4).
-  - Generador del campo armónico con notas fantasma (Módulo 5).
-  - Laboratorio libre del mástil con 18 patrones (Módulo 7).
-- **Progreso guardado** en `localStorage`: módulos completados y último módulo visitado.
+- **Compartir** cualquier capítulo con enlace profundo.
+- **Impresión / PDF** con estilos de impresión y **copiar tablaturas** con un clic.
+
+### Laboratorios interactivos
+
+- Entrenador de notas y octavas con modo desafío (Módulo 1).
+- **Brújula bidireccional de intervalos**: raíz en cualquier cuerda, recorrido hacia las agudas, hacia las graves o ambos lados (Módulo 2).
+- Explorador de inversiones de tríadas y cuatríadas, con **guardado de voicings** (Módulo 4).
+- Generador del campo armónico con notas fantasma y **backing track I–IV–V–vi** (Módulo 5).
+- Laboratorio libre del mástil con 18 patrones (Módulo 7).
+- **Sesión guiada de 30 minutos** integrada en el Módulo 6.
+
+### Audio y entrenamiento (`/entrenamiento`)
+
+- **Audio real con Tone.js**: clic en cualquier nota del diapasón, intervalos, escalas, acordes y progresiones.
+- **Metrónomo** con BPM, acentos, compases y tap tempo.
+- **Drone armónico** con tónica sola o tónica + quinta.
+- **Afinador cromático** con micrófono, detección de nota y cents.
+- **Entrenamiento auditivo** por intervalos (ascendente, descendente o armónico).
+- **Reto de intervalos** con corrección automática en el mástil, pistas y **entrada MIDI** opcional.
+- **Repaso espaciado** con algoritmo SM-2.
+
+### Progreso (`/progreso`)
+
+- Módulos completados, último capítulo visitado y porcentaje global.
+- Sesiones de práctica, minutos totales, racha y gráfico de los últimos 7 días.
+- Objetivos semanales de minutos y sesiones.
+- Precisión auditiva, repasos pendientes, historial y voicings guardados.
+- Todo se guarda en `localStorage`.
+
+### Producto
+
 - **Tema claro / oscuro** con detección del sistema y persistencia.
-- **Diseño responsive**, con diapasón desplazable en móvil y menú lateral tipo drawer.
-- **Impresión / PDF** con estilos de impresión.
-- **Copiar tablaturas** con un clic desde los bloques de ejercicio.
+- **Diseño responsive**, diapasón desplazable en móvil y menú lateral tipo drawer.
+- **PWA instalable y offline** con `vite-plugin-pwa`.
+- **Code splitting** de rutas, laboratorios y del motor de audio.
+- **Tests** de teoría musical, afinador y repetición espaciada con Vitest.
+- **Analítica opcional** privacy-first con Plausible (solo si defines `VITE_PLAUSIBLE_DOMAIN`).
 
 ## Stack
 
@@ -28,11 +58,14 @@ Aplicación web en React que convierte la guía **«Dominando el Mástil»** (in
 | --- | --- |
 | React 19 + TypeScript | UI y componentes |
 | Vite 8 | Desarrollo y build |
-| React Router 7 | Rutas `/` y `/:sectionId` |
+| React Router 7 | Rutas y navegación |
 | Tailwind CSS 4 | Layout y utilidades |
 | CSS propio | Tipografía editorial, prose, tablas, diapasones y laboratorios |
+| Tone.js | Síntesis, notas, acordes, metrónomo y drone |
 | lucide-react | Iconografía |
 | Fontsource | Inter, Fraunces y JetBrains Mono autoalojadas |
+| vite-plugin-pwa | Manifest, service worker y offline |
+| Vitest | Tests unitarios |
 
 ## Arrancar
 
@@ -48,30 +81,45 @@ npm run build
 npm run preview
 ```
 
+Tests y comprobación de tipos:
+
+```bash
+npm test
+npm run typecheck
+```
+
 ## Estructura
 
 ```text
 source/                         Guía HTML original (fuente de verdad del contenido)
 scripts/extract-content.py      Extrae secciones, índices y marcadores de laboratorio
 src/content/                    HTML limpio por módulo + manifest.json
-src/lib/music.ts                Teoría musical, patrones, voicings y campo armónico
+src/lib/music.ts                Teoría musical, patrones, voicings, spelling y campo armónico
 src/lib/content.ts              Carga de contenido, índice y buscador
-src/lib/app-state.tsx           Progreso y tema (localStorage)
+src/lib/audio.ts                Motor de audio con Tone.js (notas, acordes, metrónomo, drone)
+src/lib/tuner.ts                Detección de pitch con micrófono
+src/lib/practice.tsx            Sesiones, rachas, objetivos, repasos y voicings
+src/lib/srs.ts                  Algoritmo de repetición espaciada
+src/lib/midi.ts                 Entrada MIDI opcional
+src/lib/app-state.tsx           Progreso de capítulos y tema (localStorage)
 src/components/fretboard/       Renderizador SVG reutilizable del diapasón
-src/components/labs/            Los 4 laboratorios interactivos
+src/components/labs/            Laboratorios interactivos
+src/components/tools/           Metrónomo, drone, afinador, oído, retos y repaso
 src/components/content/         Render del contenido y montaje de laboratorios
 src/components/layout/          Shell, sidebar, topbar y búsqueda
-src/pages/                      Inicio, módulo y 404
+src/pages/                      Inicio, módulo, índice, entrenamiento, progreso y 404
 ```
 
 ## Cómo se mantiene el contenido
 
-El HTML original se conserva en `source/`. Un script lo divide en secciones, asigna IDs estables a los títulos, genera `manifest.json` (índices, tiempos de lectura) y sustituye los laboratorios antiguos por marcadores:
+El HTML original se conserva en `source/`. Un script lo divide en secciones, asigna IDs estables a los títulos, genera `manifest.json` (índices, tiempos de lectura) y sustituye los laboratorios por marcadores:
 
 ```html
 <!--LAB:note-trainer-->
+<!--LAB:interval-compass-->
 <!--LAB:inversions-->
 <!--LAB:harmonic-field-->
+<!--LAB:practice-timer-->
 <!--LAB:fretboard-lab-->
 ```
 
@@ -81,20 +129,24 @@ Para regenerar después de editar el HTML fuente:
 npm run content:extract
 ```
 
-Los textos, tablas, cajas de método/ejercicio, tablaturas y diagramas SVG se conservan tal cual; la app solo aporta la capa de navegación y los laboratorios en React. Si prefieres editar directamente, puedes modificar los archivos de `src/content/` (ten en cuenta que el script los sobrescribe).
+Los textos, tablas, cajas de método/ejercicio, tablaturas y diagramas SVG se conservan tal cual; la app aporta la capa de navegación, los laboratorios y las herramientas. Si prefieres editar directamente, puedes modificar los archivos de `src/content/` (ten en cuenta que el script los sobrescribe).
+
+## Analítica opcional
+
+Copia `.env.example` a `.env` y define `VITE_PLAUSIBLE_DOMAIN` para cargar Plausible. Sin esa variable no se envía ningún dato.
 
 ## Despliegue en GitHub Pages
 
 El repositorio incluye `.github/workflows/deploy.yml`. En cada push a `main`:
 
-1. instala dependencias y compila con `BASE_PATH=/guitar-master/`;
+1. instala dependencias, ejecuta los tests y compila con `BASE_PATH=/guitar-master/`;
 2. copia `index.html` a `404.html` para que las rutas SPA funcionen;
 3. publica `dist/` en GitHub Pages.
 
 Recuerda activar **Settings → Pages → Source: GitHub Actions** si es la primera vez. Para otro dominio o subcarpeta, cambia `BASE_PATH` (o usa `/` en la raíz).
 
-> Nota: GitHub Pages no permite reescrituras SPA reales. Los enlaces profundos (`/mod4`) funcionan porque `404.html` es una copia de la app, pero la respuesta HTTP puede ser 404 antes de que React tome el control. Si necesitas URLs limpias con estado 200, despliega en Netlify o Vercel: ya hay `_redirects` y `vercel.json` preparados para ello.
+> Nota: GitHub Pages no permite reescrituras SPA reales. Los enlaces profundos (`/mod4`) funcionan porque `404.html` es una copia de la app, pero la respuesta HTTP puede ser 404 antes de que React tome el control. Si necesitas URLs limpias con estado 200, despliega en Netlify o Vercel: ya hay `_redirects` y `vercel.json` preparados. La PWA, una vez instalada, también sirve las rutas desde caché.
 
-## Próximos pasos
+## Estado de las propuestas
 
-Las propuestas de librerías y funcionalidades (audio, metrónomo, PWA, cuentas, ejercicios con corrección automática, etc.) están en [`PROPUESTAS.md`](./PROPUESTAS.md).
+En [`PROPUESTAS.md`](./PROPUESTAS.md) está el detalle de lo implementado y de lo que queda pendiente por depender de servicios externos (cuentas/sincronización con Supabase, analítica con cuenta propia, notación con alphaTab/VexFlow, i18n completa).

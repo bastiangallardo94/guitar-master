@@ -35,6 +35,7 @@ interface FretboardProps {
   showOctaveLinks?: boolean;
   clickable?: boolean;
   onCellClick?: (string: number, fret: number) => void;
+  onNoteClick?: (note: FretNote) => void;
   numFrets?: number;
   ariaLabel?: string;
   className?: string;
@@ -56,6 +57,7 @@ export function Fretboard({
   showOctaveLinks = false,
   clickable = false,
   onCellClick,
+  onNoteClick,
   numFrets = NUM_FRETS,
   ariaLabel = "Diapasón de guitarra",
   className = "",
@@ -312,7 +314,29 @@ export function Fretboard({
             (isBass ? "#fbbf24" : note.fret === 0 ? "#f8fafc" : "#0f172a");
           const strokeWidth = isBass ? 2.4 : 1.5;
           return (
-            <g key={`note-${note.string}-${note.fret}-${index}`} opacity={note.opacity ?? 1}>
+            <g
+              key={`note-${note.string}-${note.fret}-${index}`}
+              opacity={note.opacity ?? 1}
+              className={onNoteClick ? "fretboard-note-clickable" : undefined}
+              onClick={onNoteClick ? () => onNoteClick(note) : undefined}
+              role={onNoteClick ? "button" : undefined}
+              tabIndex={onNoteClick ? 0 : undefined}
+              aria-label={
+                onNoteClick
+                  ? `Nota ${note.label} en cuerda ${STRING_LABELS[note.string]}, traste ${note.fret}`
+                  : undefined
+              }
+              onKeyDown={
+                onNoteClick
+                  ? (event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        onNoteClick(note);
+                      }
+                    }
+                  : undefined
+              }
+            >
               <circle
                 cx={cx}
                 cy={cy}

@@ -85,7 +85,13 @@ export type ContentPart =
   | { kind: "html"; html: string }
   | { kind: "lab"; lab: LabId };
 
-export type LabId = "note-trainer" | "inversions" | "harmonic-field" | "fretboard-lab";
+export type LabId =
+  | "note-trainer"
+  | "inversions"
+  | "harmonic-field"
+  | "fretboard-lab"
+  | "interval-compass"
+  | "practice-timer";
 
 export function splitContent(html: string): ContentPart[] {
   const parts: ContentPart[] = [];

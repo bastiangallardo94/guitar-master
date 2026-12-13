@@ -252,6 +252,112 @@ export function labelFor(pitch: number, preferFlats = false): string {
   return preferFlats ? NOTES_FLAT[pitch] : NOTES_SHARP[pitch];
 }
 
+export interface IntervalInfo {
+  semitones: number;
+  short: string;
+  name: string;
+  character: string;
+  reference: string;
+}
+
+export const INTERVALS: IntervalInfo[] = [
+  {
+    semitones: 0,
+    short: "R",
+    name: "Unísono / Raíz",
+    character: "Reposo absoluto, centro de gravedad.",
+    reference: "La misma nota repetida.",
+  },
+  {
+    semitones: 1,
+    short: "b2",
+    name: "Segunda menor",
+    character: "Tensión extrema, oscura, suspenso.",
+    reference: "Tiburón (Jaws).",
+  },
+  {
+    semitones: 2,
+    short: "2",
+    name: "Segunda mayor",
+    character: "Movimiento natural, paso melódico.",
+    reference: "Happy Birthday.",
+  },
+  {
+    semitones: 3,
+    short: "b3",
+    name: "Tercera menor",
+    character: "Triste, introspectiva, rock/blues.",
+    reference: "Smoke on the Water.",
+  },
+  {
+    semitones: 4,
+    short: "3",
+    name: "Tercera mayor",
+    character: "Alegre, brillante, abierta.",
+    reference: "Oh When the Saints.",
+  },
+  {
+    semitones: 5,
+    short: "4",
+    name: "Cuarta justa",
+    character: "Suspendida, épica, pide resolver.",
+    reference: "Marcha Nupcial.",
+  },
+  {
+    semitones: 6,
+    short: "b5",
+    name: "Tritono",
+    character: "Inestable, bluesy, jazz.",
+    reference: "The Simpsons.",
+  },
+  {
+    semitones: 7,
+    short: "5",
+    name: "Quinta justa",
+    character: "Potente, neutra, soporte estructural.",
+    reference: "Star Wars.",
+  },
+  {
+    semitones: 8,
+    short: "b6",
+    name: "Sexta menor",
+    character: "Dramática, melancólica, cinematográfica.",
+    reference: "The Entertainer.",
+  },
+  {
+    semitones: 9,
+    short: "6",
+    name: "Sexta mayor",
+    character: "Dulce, cálida, soul/country.",
+    reference: "My Bonnie Lies Over the Ocean.",
+  },
+  {
+    semitones: 10,
+    short: "b7",
+    name: "Séptima menor",
+    character: "Bluesy, dominante, empuja a resolver.",
+    reference: "Somewhere (West Side Story).",
+  },
+  {
+    semitones: 11,
+    short: "7",
+    name: "Séptima mayor",
+    character: "Soñadora, nostálgica, sofisticada.",
+    reference: "Take On Me.",
+  },
+  {
+    semitones: 12,
+    short: "8",
+    name: "Octava justa",
+    character: "La misma nota a doble frecuencia.",
+    reference: "Somewhere Over the Rainbow.",
+  },
+];
+
+export function intervalBySemitones(semitones: number): IntervalInfo {
+  return INTERVALS.find((interval) => interval.semitones === semitones) ?? INTERVALS[0];
+}
+
 /* ------------------------------------------------------------------ */
 /* Chords & inversions                                                */
 /* ------------------------------------------------------------------ */
@@ -515,9 +621,7 @@ export function buildScaleTriads(keyRoot: number, scaleId: string): ScaleTriad[]
     const thirdSize = (thirdOffset - rootOffset + 12) % 12;
     const fifthSize = (fifthOffset - rootOffset + 12) % 12;
     const rootPitch = (keyRoot + rootOffset) % 12;
-    const thirdPitch = (keyRoot + thirdOffset) % 12;
-    const fifthPitch = (keyRoot + fifthOffset) % 12;
-    const rootName = NOTE_NAMES[rootPitch];
+    const rootName = spellNote(keyRoot, rootOffset, String(degree + 1));
     const base = ROMAN_BASE[degree];
 
     let quality: string;
@@ -556,9 +660,94 @@ export function buildScaleTriads(keyRoot: number, scaleId: string): ScaleTriad[]
       rootPitch,
       intervals: [0, thirdSize, fifthSize],
       labels,
-      notes: [NOTE_NAMES[rootPitch], NOTE_NAMES[thirdPitch], NOTE_NAMES[fifthPitch]],
+      notes: [
+        spellNote(keyRoot, rootOffset, String(degree + 1)),
+        spellNote(keyRoot, thirdOffset, String(((degree + 2) % 7) + 1)),
+        spellNote(keyRoot, fifthOffset, String(((degree + 4) % 7) + 1)),
+      ],
       fn,
       fnClass: fn === "Tónica" ? "fn-tonic" : fn === "Subdom." ? "fn-subdom" : "fn-dom",
     };
   });
+}
+
+/* ------------------------------------------------------------------ */
+/* Contextual spelling                                                */
+/* ------------------------------------------------------------------ */
+
+const LETTERS = ["C", "D", "E", "F", "G", "A", "B"] as const;
+const LETTER_PITCHES = [0, 2, 4, 5, 7, 9, 11];
+const FLAT_KEYS = new Set([5, 10, 3, 8, 1]); // F, Bb, Eb, Ab, Db
+
+function accidentalFor(diff: number): string {
+  if (diff === 0) return "";
+  if (diff === 1) return "#";
+  if (diff === -1) return "b";
+  if (diff === 2) return "##";
+  if (diff === -2) return "bb";
+  return diff > 0 ? "#".repeat(diff) : "b".repeat(Math.abs(diff));
+}
+
+function rootLetterIndex(rootPitch: number, preferFlats: boolean): number {
+  const naturalIndex = LETTER_PITCHES.indexOf(rootPitch);
+  if (naturalIndex !== -1) return naturalIndex;
+  const useFlats = preferFlats || FLAT_KEYS.has(rootPitch);
+  for (let index = 0; index < LETTERS.length; index += 1) {
+    const diff = (rootPitch - LETTER_PITCHES[index] + 12) % 12;
+    if (useFlats ? diff === 11 : diff === 1) return index;
+  }
+  return 0;
+}
+
+function letterOffsetForLabel(label: string): number {
+  if (label === "R" || label === "1" || label === "8") return 0;
+  const cleaned = label.replace(/^[b#]+/, "");
+  const degree = Number(cleaned);
+  if (!Number.isFinite(degree) || degree < 1) return 0;
+  const map: Record<number, number> = {
+    1: 0,
+    2: 1,
+    3: 2,
+    4: 3,
+    5: 4,
+    6: 5,
+    7: 6,
+    8: 0,
+    9: 1,
+    11: 3,
+    13: 5,
+  };
+  return map[degree] ?? 0;
+}
+
+export function spellNote(
+  rootPitch: number,
+  semitones: number,
+  label: string,
+  preferFlats = false,
+): string {
+  const rootLetter = rootLetterIndex(rootPitch, preferFlats);
+  const offset = letterOffsetForLabel(label);
+  const letterIndex = (rootLetter + offset) % 7;
+  const natural = LETTER_PITCHES[letterIndex];
+  const target = (rootPitch + semitones) % 12;
+  let diff = (target - natural + 12) % 12;
+  if (diff > 6) diff -= 12;
+  return `${LETTERS[letterIndex]}${accidentalFor(diff)}`;
+}
+
+export function spellScale(
+  rootPitch: number,
+  intervals: number[],
+  labels?: string[],
+  preferFlats = false,
+): string[] {
+  return intervals.map((interval, index) => {
+    const label = labels?.[index] ?? String(index + 1);
+    return spellNote(rootPitch, interval, label, preferFlats);
+  });
+}
+
+export function nameWithPreference(pitch: number, preferFlats = false): string {
+  return preferFlats ? NOTES_FLAT[pitch] : NOTES_SHARP[pitch];
 }

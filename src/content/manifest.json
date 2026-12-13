@@ -49,8 +49,8 @@
       "sourceId": "mod2",
       "number": "MÓDULO 2",
       "title": "Intervalos: El ADN Visual y Auditivo desde un Punto de Partida",
-      "words": 819,
-      "readingMinutes": 4,
+      "words": 1571,
+      "readingMinutes": 8,
       "outline": [
         {
           "id": "2-1-tabla-maestra-de-los-12-intervalos",
@@ -61,6 +61,16 @@
           "id": "2-2-la-brujula-de-intervalos-como-encontrar-todo-desde-un-punto-de-partida",
           "title": "2.2 La Brújula de Intervalos: Cómo Encontrar Todo desde un Punto de Partida",
           "level": 3
+        },
+        {
+          "id": "2-3-la-brujula-inversa-de-las-cuerdas-agudas-a-las-graves",
+          "title": "2.3 La Brújula Inversa: de las Cuerdas Agudas a las Graves",
+          "level": 3
+        },
+        {
+          "id": "mapa-de-octavas-de-la-raiz-hacia-las-cuerdas-graves",
+          "title": "Mapa de octavas de la raíz hacia las cuerdas graves",
+          "level": 4
         }
       ]
     },
@@ -169,8 +179,8 @@
       "sourceId": "mod6",
       "number": "MÓDULO 6",
       "title": "Integración Total: Uniendo Escalas, Acordes y Rutina de Práctica",
-      "words": 277,
-      "readingMinutes": 1,
+      "words": 326,
+      "readingMinutes": 2,
       "outline": [
         {
           "id": "6-1-chord-tone-targeting-apuntar-a-las-notas-del-acorde",

@@ -1,16 +1,20 @@
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
+  BarChart3,
   CheckCircle2,
   Clock3,
+  Dumbbell,
   Ear,
   FlaskConical,
   Guitar,
   Layers,
   ListTree,
   Map,
+  Mic,
   MoveUpRight,
   Music4,
+  Repeat2,
   Sparkles,
   Target,
 } from "lucide-react";
@@ -22,6 +26,7 @@ import {
   shortTitle,
 } from "../lib/content";
 import { useProgress } from "../lib/app-state";
+import { usePractice } from "../lib/practice";
 import { MODULE_ICONS, MODULE_LABELS } from "../components/module-icons";
 import { Fretboard } from "../components/fretboard/Fretboard";
 import type { FretNote } from "../components/fretboard/Fretboard";
@@ -117,6 +122,13 @@ const heroNotes = buildPatternNotes(9, PATTERNS.penta_min);
 
 export function HomePage() {
   const { completedCount, percent, isComplete, lastVisited } = useProgress();
+  const {
+    todayMinutes,
+    currentStreak,
+    dueReviewCount,
+    weeklyMinutes,
+    goals,
+  } = usePractice();
   const total = sections.length;
   const startSection = lastVisited
     ? sections.find((section) => section.id === lastVisited)
@@ -140,7 +152,7 @@ export function HomePage() {
                 Edición interactiva
               </span>
               <span className="hero-badge secondary">Notación inglesa</span>
-              <span className="hero-badge secondary">+4 laboratorios</span>
+              <span className="hero-badge secondary">+{LAB_COUNT} laboratorios</span>
             </div>
 
             <h1 className="font-display text-[2.6rem] font-semibold leading-[0.98] tracking-tight text-[var(--hero-ink)] sm:text-[3.4rem] lg:text-[4.1rem]">
@@ -340,6 +352,83 @@ export function HomePage() {
                 </span>
               </Link>
             ))}
+          </div>
+        </section>
+
+        {/* Practice tools */}
+        <section className="border-t border-[var(--line)] py-14 lg:py-16">
+          <div className="mb-7">
+            <p className="section-eyebrow">Sonido y constancia</p>
+            <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-4xl">
+              Practica, escucha y mide tu avance
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
+              Metrónomo, drone, afinador, entrenamiento auditivo y repaso espaciado. Todo funciona
+              en el navegador y guarda tu progreso localmente.
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <Link to="/entrenamiento" className="tool-home-card group">
+              <div className="flex items-start justify-between gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[var(--accent)] text-[#1c1208]">
+                  <Dumbbell className="h-5 w-5" />
+                </span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+                  Herramientas
+                </span>
+              </div>
+              <h3 className="mt-4 font-display text-xl font-semibold text-[var(--ink)]">
+                Entrenamiento
+              </h3>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--muted)]">
+                Sesión guiada de 30 minutos, metrónomo, drone, afinador, oído y repaso.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3 text-[11px] text-[var(--muted)]">
+                <span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" /> Hoy {Math.round(todayMinutes)} min</span>
+                <span className="inline-flex items-center gap-1"><Repeat2 className="h-3.5 w-3.5" /> {dueReviewCount} repasos</span>
+                <span className="inline-flex items-center gap-1"><Mic className="h-3.5 w-3.5" /> Afinador</span>
+                <span className="inline-flex items-center gap-1"><Ear className="h-3.5 w-3.5" /> Oído</span>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent)]">
+                Abrir herramientas <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+
+            <Link to="/progreso" className="tool-home-card group">
+              <div className="flex items-start justify-between gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[var(--surface-2)] text-[var(--accent)]">
+                  <BarChart3 className="h-5 w-5" />
+                </span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+                  Tu recorrido
+                </span>
+              </div>
+              <h3 className="mt-4 font-display text-xl font-semibold text-[var(--ink)]">
+                Progreso
+              </h3>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--muted)]">
+                Racha de {currentStreak} día{currentStreak === 1 ? "" : "s"}, objetivos semanales,
+                historial y voicings guardados.
+              </p>
+              <div className="mt-4">
+                <div className="mb-1 flex items-center justify-between text-[10.5px] text-[var(--muted)]">
+                  <span>Objetivo semanal</span>
+                  <span className="font-semibold text-[var(--ink)]">
+                    {Math.round(weeklyMinutes)} / {goals.weeklyMinutes} min
+                  </span>
+                </div>
+                <div className="h-1.5 overflow-hidden rounded-full bg-[var(--surface-2)]">
+                  <div
+                    className="h-full rounded-full bg-[var(--accent)]"
+                    style={{ width: `${Math.min(100, (weeklyMinutes / Math.max(1, goals.weeklyMinutes)) * 100)}%` }}
+                  />
+                </div>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent)]">
+                Ver estadísticas <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
           </div>
         </section>
 

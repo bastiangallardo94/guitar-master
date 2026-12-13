@@ -8,6 +8,7 @@ Aplicación web en React que convierte la guía **«Dominando el Mástil»** (in
 
 - **8 capítulos** (metodología + 7 módulos) con el contenido completo de la guía original.
 - **Índice lateral jerárquico** con apartados desplegables.
+- **Índice completo** (`/indice`) con todos los capítulos y sus apartados en una vista.
 - **Tabla de contenido por página** con seguimiento de scroll.
 - **Búsqueda local** en todo el contenido (`⌘K` / `Ctrl K`), sin backend.
 - **4 laboratorios interactivos** portados de la guía original:

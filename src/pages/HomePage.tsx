@@ -7,6 +7,7 @@ import {
   FlaskConical,
   Guitar,
   Layers,
+  ListTree,
   Map,
   MoveUpRight,
   Music4,
@@ -234,8 +235,14 @@ export function HomePage() {
                 tienen sentido.
               </p>
             </div>
-            <div className="flex items-center gap-2 text-xs text-[var(--muted)]">
-              <span className="inline-flex items-center gap-1.5">
+            <div className="flex items-center gap-4 text-xs text-[var(--muted)]">
+              <Link
+                to="/indice"
+                className="inline-flex items-center gap-1.5 font-medium text-[var(--accent)] hover:underline"
+              >
+                <ListTree className="h-4 w-4" /> Ver índice completo
+              </Link>
+              <span className="hidden items-center gap-1.5 sm:inline-flex">
                 <CheckCircle2 className="h-4 w-4 text-[var(--accent)]" /> Tu progreso se guarda
               </span>
             </div>

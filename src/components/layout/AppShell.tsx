@@ -15,6 +15,7 @@ export function AppShell() {
   const { percent } = useProgress();
 
   const activeSection = getSection(location.pathname.split("/")[1]);
+  const isIndexPage = location.pathname === "/indice";
 
   useEffect(() => {
     setMobileOpen(false);
@@ -94,6 +95,12 @@ export function AppShell() {
               >
                 Guía
               </Link>
+              {isIndexPage && (
+                <>
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" />
+                  <span className="truncate font-medium text-[var(--ink)]">Índice completo</span>
+                </>
+              )}
               {activeSection && (
                 <>
                   <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" />

@@ -1,0 +1,3213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominando el Mástil: Guía Maestra de Intervalos, Escalas, Armonía y Geometría de Guitarra</title>
+    <style>
+        :root {
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #2563eb;
+            --accent-light: #dbeafe;
+            --red: #dc2626;
+            --red-light: #fee2e2;
+            --green: #059669;
+            --green-light: #d1fae5;
+            --amber: #d97706;
+            --amber-light: #fef3c7;
+            --purple: #7c3aed;
+            --purple-light: #ede9fe;
+            --text: #334155;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background-color: var(--bg-page);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Top Navigation Bar */
+        .toc-bar {
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+        }
+        .toc-bar a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .toc-bar a:hover {
+            background: #334155;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1020px;
+            margin: 30px auto;
+            background: var(--bg-card);
+            padding: 50px 55px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        header.book-header {
+            text-align: center;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+        .badge-top {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin: 0 0 12px 0;
+        }
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .module {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border);
+        }
+        .module-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .module-num {
+            background: var(--primary);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        h2 {
+            color: var(--primary);
+            font-size: 1.85rem;
+            margin: 0;
+        }
+        h3 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-top: 30px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--accent);
+            padding-left: 12px;
+        }
+        h4 {
+            color: var(--primary);
+            font-size: 1.08rem;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        /* Callout Boxes */
+        .box {
+            padding: 20px 24px;
+            border-radius: 10px;
+            margin: 22px 0;
+            border-left: 5px solid;
+        }
+        .box-title {
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .tip {
+            background: #eff6ff;
+            border-color: var(--accent);
+            color: #1e3a8a;
+        }
+        .method {
+            background: var(--amber-light);
+            border-color: var(--amber);
+            color: #78350f;
+        }
+        .exercise {
+            background: var(--green-light);
+            border-color: var(--green);
+            color: #064e3b;
+        }
+        .warning {
+            background: var(--red-light);
+            border-color: var(--red);
+            color: #7f1d1d;
+        }
+
+        /* SVG Fretboard Cards */
+        .diagram-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 24px 0;
+        }
+        .diagram-title {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.98rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .fretboard-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        .diagram-caption {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* ASCII Tab Blocks */
+        pre.tab {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 18px 22px;
+            border-radius: 10px;
+            font-family: "Fira Code", "Consolas", monospace;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 22px 0;
+            font-size: 0.94rem;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 11px 12px;
+            text-align: left;
+        }
+        th {
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+        .center {
+            text-align: center;
+        }
+        .pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            font-family: monospace;
+        }
+        .pill-r { background: var(--red-light); color: var(--red); }
+        .pill-c { background: var(--green-light); color: var(--green); }
+        .pill-s { background: var(--accent-light); color: var(--accent); }
+        .pill-p { background: var(--purple-light); color: var(--purple); }
+
+        /* Interactive Fretboard Lab */
+        .lab-panel {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 26px;
+            border-radius: 14px;
+            margin: 25px 0;
+        }
+        .lab-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .lab-group label {
+            display: block;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #94a3b8;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        .lab-group select, .lab-group button {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #f8fafc;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .lab-group select:focus {
+            outline: 2px solid var(--accent);
+        }
+        .lab-info {
+            background: #1e293b;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.92rem;
+        }
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dot-sample {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px 18px;
+                margin: 10px;
+            }
+            h1 { font-size: 1.85rem; }
+            h2 { font-size: 1.45rem; }
+        }
+        @media print {
+            .toc-bar { display: none; }
+            .container { box-shadow: none; padding: 0; max-width: 100%; }
+        }
+    
+        /* Module 1 Interactive Note Locator */
+        .note-filter-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        @media (min-width: 700px) {
+            .note-filter-grid {
+                grid-template-columns: repeat(12, 1fr);
+            }
+        }
+        .note-btn {
+            padding: 10px 4px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #e2e8f0;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: center;
+        }
+        .note-btn.accidental {
+            background: #0f172a;
+            color: #94a3b8;
+            font-size: 0.78rem;
+        }
+        .note-btn:hover {
+            border-color: #60a5fa;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+        .note-btn.active {
+            background: #dc2626;
+            border-color: #f87171;
+            color: #ffffff;
+            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.35);
+        }
+        .mod1-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .mod1-mode-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .mode-pill-btn {
+            padding: 7px 13px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #cbd5e1;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .mode-pill-btn:hover {
+            border-color: #60a5fa;
+            color: #fff;
+        }
+        .mode-pill-btn.active {
+            background: #2563eb;
+            border-color: #60a5fa;
+            color: #ffffff;
+        }
+        .action-btn {
+            padding: 7px 13px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #334155;
+            color: #f8fafc;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .action-btn:hover {
+            background: #475569;
+        }
+        .string-coords-bar {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.88rem;
+        }
+        .coord-chip {
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.84rem;
+            color: #e2e8f0;
+        }
+        .coord-chip strong {
+            color: #38bdf8;
+        }
+        .quiz-feedback {
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background: #0f172a;
+            color: #fbbf24;
+        }
+
+    
+        /* Module 4 & 5 Interactive Explorers */
+        .voicing-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+            margin-bottom: 14px;
+        }
+        .voicing-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: left;
+        }
+        .voicing-card:hover {
+            border-color: #60a5fa;
+            transform: translateY(-1px);
+        }
+        .voicing-card.active {
+            background: #1e3a8a;
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35);
+        }
+        .vc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 4px;
+        }
+        .vc-frets {
+            font-family: monospace;
+            font-size: 0.88rem;
+            color: #f8fafc;
+            font-weight: 700;
+        }
+        .vc-sub {
+            font-size: 0.76rem;
+            color: #94a3b8;
+            margin-top: 3px;
+        }
+
+        /* Scale Triads 7-Degree Grid */
+        .triad-degrees-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        @media (min-width: 760px) {
+            .triad-degrees-grid {
+                grid-template-columns: repeat(7, 1fr);
+            }
+        }
+        .degree-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 10px 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .degree-card:hover {
+            border-color: #60a5fa;
+            transform: translateY(-2px);
+        }
+        .degree-card.active {
+            background: #1d4ed8;
+            border-color: #93c5fd;
+            box-shadow: 0 0 0 2px rgba(147, 197, 253, 0.4);
+        }
+        .deg-roman {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #93c5fd;
+            letter-spacing: 0.5px;
+        }
+        .degree-card.active .deg-roman {
+            color: #dbeafe;
+        }
+        .deg-chord {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin: 4px 0 2px 0;
+        }
+        .deg-notes {
+            font-family: monospace;
+            font-size: 0.78rem;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+        .deg-badge {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+        .fn-tonic { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+        .fn-subdom { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
+        .fn-dom { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+        .degree-card.active .deg-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+
+    </style>
+</head>
+<body>
+
+<nav class="toc-bar">
+    <a href="#metodo">Metodología</a>
+    <a href="#mod1">1. Mástil y Octavas</a>
+    <a href="#mod2">2. Intervalos (Punto de Partida)</a>
+    <a href="#mod3">3. Escalas y Modos</a>
+    <a href="#mod4">4. Acordes y CAGED</a>
+    <a href="#mod5">5. Armonía Funcional</a>
+    <a href="#mod6">6. Integración y Rutina</a>
+    <a href="#mod7">7. Laboratorio Interactivo</a>
+</nav>
+
+<div class="container">
+    <header class="book-header">
+        <span class="badge-top">Edición Profundizada • Método Estructural para Guitarra</span>
+        <h1>Dominando el Mástil</h1>
+        <p class="subtitle">Sistema progresivo para memorizar cada nota, visualizar intervalos desde cualquier punto de partida, dominar escalas y construir armonía real en notación inglesa (C, D, E, F, G, A, B).</p>
+    </header>
+
+    <!-- METODOLOGÍA DE ESTUDIO -->
+    <section id="metodo">
+        <h3>Cómo Usar Este Libro: El Método de los 4 Pilares</h3>
+        <p>El error más común al estudiar guitarra es memorizar "cajas" o patrones visuales sin saber qué notas o intervalos estás pisando. Cuando cambias de tonalidad o te mueves de zona en el mástil, el mapa se rompe. Para evitarlo, cada módulo de este libro trabaja bajo <strong>4 pilares simultáneos</strong>:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Pilar</th>
+                    <th>Qué Entrenas</th>
+                    <th>Pregunta Clave Mientras Practicas</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Geometría desde la Raíz (R)</strong></td>
+                    <td>Ubicar cualquier intervalo o escala partiendo de una nota raíz (<em>Root</em>).</td>
+                    <td><em>"¿Dónde está mi dedo ancla (R) y qué distancia hay hacia la 3ª, 5ª o 7ª?"</em></td>
+                </tr>
+                <tr>
+                    <td><strong>2. Reconocimiento Auditivo</strong></td>
+                    <td>Asociar cada distancia física en trastes con su emoción y tensión sonora.</td>
+                    <td><em>"¿Puedo cantar esta nota antes de pisarla? ¿Suena estable o pide resolver?"</em></td>
+                </tr>
+                <tr>
+                    <td><strong>3. Conexión Horizontal + Vertical</strong></td>
+                    <td>Unir el mástil en una cuerda (horizontal) y a través de las 6 cuerdas (vertical).</td>
+                    <td><em>"¿Puedo tocar esta misma escala o acorde en 3 lugares distintos del mástil?"</em></td>
+                </tr>
+                <tr>
+                    <td><strong>4. Aplicación Musical Real</strong></td>
+                    <td>Tocar sobre un acorde fijo (<em>drone</em>) o una progresión rítmica.</td>
+                    <td><em>"¿Qué nota de la escala suena mejor sobre este acorde?"</em></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- MÓDULO 1 -->
+    <section id="mod1" class="module">
+        <div class="module-header">
+            <span class="module-num">MÓDULO 1</span>
+            <h2>Dominio Absoluto del Mástil y Sistema de Anclas</h2>
+        </div>
+
+        <p>En la música contemporánea utilizamos el cifrado americano (notación en inglés). Existen <strong>12 notas cromáticas</strong> en total: 7 notas naturales y 5 alteraciones (sostenidos <code>#</code> o bemoles <code>b</code>).</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th class="center">1</th><th class="center">2</th><th class="center">3</th><th class="center">4</th><th class="center">5</th><th class="center">6</th>
+                    <th class="center">7</th><th class="center">8</th><th class="center">9</th><th class="center">10</th><th class="center">11</th><th class="center">12</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="center"><strong>C</strong></td>
+                    <td class="center">C# / Db</td>
+                    <td class="center"><strong>D</strong></td>
+                    <td class="center">D# / Eb</td>
+                    <td class="center"><strong>E</strong></td>
+                    <td class="center"><strong>F</strong></td>
+                    <td class="center">F# / Gb</td>
+                    <td class="center"><strong>G</strong></td>
+                    <td class="center">G# / Ab</td>
+                    <td class="center"><strong>A</strong></td>
+                    <td class="center">A# / Bb</td>
+                    <td class="center"><strong>B</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="box warning">
+            <span class="box-title">⚠️ Regla de Oro de los Semitonos Naturales</span>
+            Entre <strong>E y F</strong>, y entre <strong>B y C</strong>, NO existe nota intermedia (hay solo 1 traste de distancia). En todos los demás pares naturales (C-D, D-E, F-G, G-A, A-B) hay 2 trastes de distancia.
+        </div>
+
+        <h3>1.1 El Sistema de Anclas (Cuerdas 6 y 5)</h3>
+        <p>Una guitarra de 22 trastes tiene 132 posiciones posibles. No intentes memorizarlas todas por separado. En su lugar, memoriza primero las notas naturales en los <strong>puntos marcados del mástil (trastes 3, 5, 7, 8, 10, 12)</strong> de las cuerdas 6 (<code>E</code>) y 5 (<code>A</code>):</p>
+        <ul>
+            <li><strong>Cuerda 6 (E grave) y Cuerda 1 (e aguda) son idénticas:</strong> <code>0=E</code>, <code>1=F</code>, <code>3=G</code>, <code>5=A</code>, <code>7=B</code>, <code>8=C</code>, <code>10=D</code>, <code>12=E</code>.</li>
+            <li><strong>Cuerda 5 (A):</strong> <code>0=A</code>, <code>2=B</code>, <code>3=C</code>, <code>5=D</code>, <code>7=E</code>, <code>8=F</code>, <code>10=G</code>, <code>12=A</code>.</li>
+        </ul>
+
+        <h3>1.2 La Regla de la Octava y el "Desplazamiento de la Cuerda B"</h3>
+        <p>Una vez que conoces las cuerdas 6 y 5, puedes encontrar <strong>instantáneamente</strong> cualquier nota en las cuerdas 4, 3 y 2 usando formas de octava geométricas:</p>
+        <ul>
+            <li><strong>Desde Cuerda 6 o 5 hacia Cuerda 4 o 3:</strong> Baja 2 cuerdas y avanza <strong>+2 trastes</strong> hacia el cuerpo de la guitarra.</li>
+            <li><strong>Cuando cruzas hacia la Cuerda 2 (B) o Cuerda 1 (e):</strong> Baja 2 cuerdas y avanza <strong>+3 trastes</strong>. ¿Por qué? Porque la guitarra está afinada por intervalos de cuarta justa (5 semitonos), excepto entre las cuerdas <strong>G (3ª) y B (2ª)</strong>, donde hay una tercera mayor (4 semitonos). Para compensar ese semitono menos, toda figura que cruza de G a B se corre 1 traste hacia el puente.</li>
+        </ul>
+
+        <div class="diagram-card">
+<div class="diagram-title">Mapa de Octavas de la Nota C (Trastes 0 al 13) — Conexión Total del Mástil</div>
+<svg viewBox="0 0 778 200" class="fretboard-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="778" height="200" rx="10" fill="#0f172a"/>
+<rect x="52" y="36" width="702" height="130" fill="#1e293b" rx="4"/>
+<circle cx="187.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="295.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="403.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="511.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="673.0" cy="75.0" r="5" fill="#334155"/>
+<circle cx="673.0" cy="127.0" r="5" fill="#334155"/>
+<line x1="52" y1="34" x2="52" y2="168" stroke="#f8fafc" stroke-width="5"/>
+<line x1="106" y1="36" x2="106" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="160" y1="36" x2="160" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="214" y1="36" x2="214" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="268" y1="36" x2="268" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="322" y1="36" x2="322" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="376" y1="36" x2="376" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="430" y1="36" x2="430" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="484" y1="36" x2="484" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="538" y1="36" x2="538" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="592" y1="36" x2="592" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="646" y1="36" x2="646" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="700" y1="36" x2="700" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="754" y1="36" x2="754" y2="166" stroke="#64748b" stroke-width="2"/>
+<text x="79.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">1</text>
+<text x="133.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">2</text>
+<text x="187.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">3</text>
+<text x="241.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">4</text>
+<text x="295.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">5</text>
+<text x="349.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">6</text>
+<text x="403.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">7</text>
+<text x="457.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">8</text>
+<text x="511.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">9</text>
+<text x="565.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">10</text>
+<text x="619.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">11</text>
+<text x="673.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">12</text>
+<text x="727.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">13</text>
+<line x1="52" y1="36" x2="754" y2="36" stroke="#cbd5e1" stroke-width="1.20"/>
+<text x="24" y="40" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">e</text>
+<line x1="52" y1="62" x2="754" y2="62" stroke="#cbd5e1" stroke-width="1.55"/>
+<text x="24" y="66" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">B</text>
+<line x1="52" y1="88" x2="754" y2="88" stroke="#cbd5e1" stroke-width="1.90"/>
+<text x="24" y="92" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">G</text>
+<line x1="52" y1="114" x2="754" y2="114" stroke="#cbd5e1" stroke-width="2.25"/>
+<text x="24" y="118" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">D</text>
+<line x1="52" y1="140" x2="754" y2="140" stroke="#cbd5e1" stroke-width="2.60"/>
+<text x="24" y="144" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">A</text>
+<line x1="52" y1="166" x2="754" y2="166" stroke="#cbd5e1" stroke-width="2.95"/>
+<text x="24" y="170" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">E</text>
+<circle cx="457.0" cy="166" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="457.0" y="169.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">C</text>
+<circle cx="565.0" cy="114" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="565.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">C</text>
+<circle cx="187.0" cy="140" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">C</text>
+<circle cx="295.0" cy="88" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">C</text>
+<circle cx="79.0" cy="62" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">C</text>
+<circle cx="727.0" cy="62" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="727.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">C</text>
+<circle cx="457.0" cy="36" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="457.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">C</text>
+</svg>
+<div class="diagram-caption">Rojo: Anclas principales (Cuerdas 6, 5, 2, 1) | Verde: Octavas derivadas (+2 trastes normalmente, +3 trastes al cruzar hacia la cuerda B).</div>
+</div>
+
+        
+        <h3>1.3 Entrenador Interactivo: Filtro de Notas y Mapa del Mástil</h3>
+        <p>Selecciona cualquier nota en el filtro de abajo para iluminar instantáneamente todas sus ubicaciones desde el traste <strong>0 hasta el 15</strong>. Observa cómo las <strong>Anclas (Cuerdas 6 y 5 en rojo)</strong> proyectan sus <strong>Octavas (Cuerdas 4, 3, 2 y 1 en verde)</strong> siguiendo siempre la regla de <code>+2 trastes</code> (y <code>+3 trastes</code> al cruzar hacia la cuerda B).</p>
+
+        <div class="lab-panel" id="mod1TrainerPanel">
+            <div class="mod1-toolbar">
+                <div class="mod1-mode-tabs" id="mod1ModeTabs">
+                    <button type="button" class="mode-pill-btn active" data-mode="all">Mapa Completo (Anclas + Octavas)</button>
+                    <button type="button" class="mode-pill-btn" data-mode="anchors">Paso 1: Solo Anclas (Cuerdas 6 y 5)</button>
+                    <button type="button" class="mode-pill-btn" data-mode="quiz">Modo Desafío: Adivina en el Mástil</button>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="action-btn" id="mod1AccidentalBtn" title="Cambiar entre sostenidos y bemoles">Notación: # / b</button>
+                    <button type="button" class="action-btn" id="mod1RandomBtn">🎲 Nota Aleatoria</button>
+                    <button type="button" class="action-btn" id="mod1RevealBtn" style="display:none;">👁️ Revelar Todas</button>
+                </div>
+            </div>
+
+            <div class="note-filter-grid" id="mod1NoteButtons"></div>
+
+            <div class="string-coords-bar" id="mod1CoordsBar"></div>
+
+            <div id="mod1FretboardContainer"></div>
+
+            <div class="legend">
+                <div class="legend-item"><span class="dot-sample" style="background:#dc2626;"></span> Cuerdas Ancla (6ª E y 5ª A)</div>
+                <div class="legend-item"><span class="dot-sample" style="background:#059669;"></span> Octavas Derivadas (Cuerdas 4, 3, 2, 1)</div>
+                <div class="legend-item"><span style="color:#64748b; font-family:monospace;">- - -</span> Conexión Geométrica (+2 / +3 trastes)</div>
+            </div>
+        </div>
+
+        <div class="box method">
+            <span class="box-title">🧭 Método de Trabajo 1.1: La Regla de Una Nota por Día (5 Minutos)</span>
+            No practiques todas las notas el mismo día. Sigue este ciclo semanal de 5 minutos antes de tocar canciones:
+            <ol>
+                <li><strong>Lunes: C</strong> | <strong>Martes: G</strong> | <strong>Miércoles: D</strong> | <strong>Jueves: A</strong> | <strong>Viernes: E</strong> | <strong>Sábado: F</strong> | <strong>Domingo: B</strong>.</li>
+                <li>Pon el metrónomo a <strong>60 BPM</strong>. En cada golpe de metrónomo, toca la nota del día en la cuerda 6, luego en la 5, 4, 3, 2 y 1, y regresa de la 1 a la 6.</li>
+                <li><strong>Regla estricta:</strong> No puedes usar la misma posición dos veces seguidas y debes decir el nombre de la nota en voz alta al tocarla. Cuando logres hacerlo sin dudar a 60 BPM, sube a 80 BPM.</li>
+            </ol>
+        </div>
+
+        <div class="box exercise">
+            <span class="box-title">🎸 Ejercicio 1.1: Rutina de Localización de Octavas (Ejemplo con G y D)</span>
+            Toca cada nota en negras (1 nota por clic de metrónomo) conectando las octavas de ida y vuelta sin detener el pulso:
+            <pre class="tab">
+Nota G (Ancla en Cuerda 6, Traste 3):
+e |-------------------3-------------------|
+B |---------------8-------8---------------|
+G |-----------0---------------0-----------|
+D |-------5-----------------------5-------|
+A |---10------------------------------10--|
+E |-3-----------------------------------3-|
+
+Nota D (Ancla en Cuerda 5, Traste 5):
+e |-------------------10------------------|
+B |---------------3-------3---------------|
+G |-----------7---------------7-----------|
+D |-------0-----------------------0-------|
+A |---5-------------------------------5---|
+E |-10----------------------------------10|</pre>
+        </div>
+    </section>
+
+    <!-- MÓDULO 2 -->
+    <section id="mod2" class="module">
+        <div class="module-header">
+            <span class="module-num">MÓDULO 2</span>
+            <h2>Intervalos: El ADN Visual y Auditivo desde un Punto de Partida</h2>
+        </div>
+
+        <p>Si las notas son las letras, los <strong>intervalos</strong> son las sílabas. Un intervalo mide la distancia exacta en semitonos (trastes) entre una <strong>nota de partida llamada Raíz (Root / R)</strong> y cualquier otra nota. Si dominas la geometría de los intervalos desde una raíz, nunca más dependerás de memorizar decenas de diagramas sueltos: podrás construir cualquier escala o acorde en tiempo real.</p>
+
+        <h3>2.1 Tabla Maestra de los 12 Intervalos</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Intervalo</th>
+                    <th class="center">Cifrado</th>
+                    <th class="center">Trastes desde R</th>
+                    <th>Carácter Sonoro / Tensión</th>
+                    <th>Referencia Auditiva (Inicio de Melodía)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Unísono / Raíz</td>
+                    <td class="center"><span class="pill pill-r">R / 1</span></td>
+                    <td class="center">0</td>
+                    <td>Reposo absoluto, centro de gravedad.</td>
+                    <td>Misma nota repetida.</td>
+                </tr>
+                <tr>
+                    <td>Segunda Menor</td>
+                    <td class="center"><span class="pill pill-s">b2</span></td>
+                    <td class="center">1</td>
+                    <td>Tensión extrema, oscura, suspenso.</td>
+                    <td>Tema de <em>Tiburón (Jaws)</em>.</td>
+                </tr>
+                <tr>
+                    <td>Segunda Mayor</td>
+                    <td class="center"><span class="pill pill-s">2</span></td>
+                    <td class="center">2</td>
+                    <td>Movimiento natural, paso melódico.</td>
+                    <td><em>Happy Birthday</em> ("Hap-py").</td>
+                </tr>
+                <tr>
+                    <td>Tercera Menor</td>
+                    <td class="center"><span class="pill pill-c">b3</span></td>
+                    <td class="center">3</td>
+                    <td>Triste, introspectiva, rock/blues.</td>
+                    <td><em>Smoke on the Water</em> (primer salto).</td>
+                </tr>
+                <tr>
+                    <td>Tercera Mayor</td>
+                    <td class="center"><span class="pill pill-c">3</span></td>
+                    <td class="center">4</td>
+                    <td>Alegre, brillante, abierta, resuelta.</td>
+                    <td><em>Oh When the Saints</em> ("Oh when").</td>
+                </tr>
+                <tr>
+                    <td>Cuarta Justa</td>
+                    <td class="center"><span class="pill pill-s">4</span></td>
+                    <td class="center">5</td>
+                    <td>Suspendida, épica, pide resolver a 3ª.</td>
+                    <td><em>Here Comes the Bride</em> (Marcha Nupcial).</td>
+                </tr>
+                <tr>
+                    <td>Tritono (4ª Aum / 5ª Dis)</td>
+                    <td class="center"><span class="pill pill-p">#4 / b5</span></td>
+                    <td class="center">6</td>
+                    <td>Inestable, diabólica, bluesy, jazz.</td>
+                    <td><em>The Simpsons</em> ("The Simp-").</td>
+                </tr>
+                <tr>
+                    <td>Quinta Justa</td>
+                    <td class="center"><span class="pill pill-c">5</span></td>
+                    <td class="center">7</td>
+                    <td>Potente, neutra, soporte estructural.</td>
+                    <td><em>Star Wars</em> (tema principal).</td>
+                </tr>
+                <tr>
+                    <td>Sexta Menor</td>
+                    <td class="center"><span class="pill pill-s">b6</span></td>
+                    <td class="center">8</td>
+                    <td>Dramática, melancólica, cinematográfica.</td>
+                    <td><em>The Entertainer</em> (salto ascendente).</td>
+                </tr>
+                <tr>
+                    <td>Sexta Mayor</td>
+                    <td class="center"><span class="pill pill-s">6</span></td>
+                    <td class="center">9</td>
+                    <td>Dulce, cálida, soul/country.</td>
+                    <td><em>My Bonnie Lies Over the Ocean</em>.</td>
+                </tr>
+                <tr>
+                    <td>Séptima Menor</td>
+                    <td class="center"><span class="pill pill-c">b7</span></td>
+                    <td class="center">10</td>
+                    <td>Bluesy, dominante, empuja a resolver.</td>
+                    <td><em>Somewhere (West Side Story)</em>.</td>
+                </tr>
+                <tr>
+                    <td>Séptima Mayor</td>
+                    <td class="center"><span class="pill pill-c">7</span></td>
+                    <td class="center">11</td>
+                    <td>Soñadora, nostálgica, sofisticada (Jazz).</td>
+                    <td><em>Take On Me</em> ("Take on...").</td>
+                </tr>
+                <tr>
+                    <td>Octava Justa</td>
+                    <td class="center"><span class="pill pill-r">8 / R</span></td>
+                    <td class="center">12</td>
+                    <td>Misma nota a doble frecuencia.</td>
+                    <td><em>Somewhere Over the Rainbow</em> ("Some-where").</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>2.2 La Brújula de Intervalos: Cómo Encontrar Todo desde un Punto de Partida</h3>
+        <p>Coloca tu dedo índice o medio en una nota raíz <strong>R</strong> (por ejemplo, <code>A</code> en el traste 5 de la cuerda 6). Observa que sin mover la posición de tu mano izquierda, tienes acceso inmediato a todos los intervalos en las cuerdas inferiores:</p>
+
+        <div class="diagram-card">
+<div class="diagram-title">Brújula de Intervalos desde Punto de Partida (R) en Cuerda 6 (Ej. A en Traste 5)</div>
+<svg viewBox="0 0 400 200" class="fretboard-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="400" height="200" rx="10" fill="#0f172a"/>
+<rect x="52" y="36" width="324" height="130" fill="#1e293b" rx="4"/>
+<circle cx="79.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="187.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="295.0" cy="101.0" r="5" fill="#334155"/>
+<line x1="52" y1="36" x2="52" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="106" y1="36" x2="106" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="160" y1="36" x2="160" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="214" y1="36" x2="214" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="268" y1="36" x2="268" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="322" y1="36" x2="322" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="376" y1="36" x2="376" y2="166" stroke="#64748b" stroke-width="2"/>
+<text x="79.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">3</text>
+<text x="133.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">4</text>
+<text x="187.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">5</text>
+<text x="241.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">6</text>
+<text x="295.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">7</text>
+<text x="349.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">8</text>
+<line x1="52" y1="36" x2="376" y2="36" stroke="#cbd5e1" stroke-width="1.20"/>
+<text x="24" y="40" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">e</text>
+<line x1="52" y1="62" x2="376" y2="62" stroke="#cbd5e1" stroke-width="1.55"/>
+<text x="24" y="66" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">B</text>
+<line x1="52" y1="88" x2="376" y2="88" stroke="#cbd5e1" stroke-width="1.90"/>
+<text x="24" y="92" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">G</text>
+<line x1="52" y1="114" x2="376" y2="114" stroke="#cbd5e1" stroke-width="2.25"/>
+<text x="24" y="118" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">D</text>
+<line x1="52" y1="140" x2="376" y2="140" stroke="#cbd5e1" stroke-width="2.60"/>
+<text x="24" y="144" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">A</text>
+<line x1="52" y1="166" x2="376" y2="166" stroke="#cbd5e1" stroke-width="2.95"/>
+<text x="24" y="170" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">E</text>
+<circle cx="187.0" cy="166" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="169.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="241.0" cy="166" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="169.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b2</text>
+<circle cx="295.0" cy="166" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="169.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">2</text>
+<circle cx="349.0" cy="166" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="349.0" y="169.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b3</text>
+<circle cx="79.0" cy="140" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b3</text>
+<circle cx="133.0" cy="140" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+<circle cx="187.0" cy="140" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">4</text>
+<circle cx="241.0" cy="140" r="11" fill="#7c3aed" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b5</text>
+<circle cx="295.0" cy="140" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="133.0" cy="114" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">6</text>
+<circle cx="187.0" cy="114" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b7</text>
+<circle cx="241.0" cy="114" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">7</text>
+<circle cx="295.0" cy="114" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="117.5" fill="#ffffff" font-size="8.5" font-weight="bold" font-family="sans-serif" text-anchor="middle">8(R)</text>
+</svg>
+<div class="diagram-caption">Memoriza este bloque de 4x3 trastes: desde cualquier R en cuerda 6, tienes TODOS los intervalos al alcance sin mover la mano.</div>
+</div>
+
+        <p>Ahora observa qué ocurre cuando tu punto de partida <strong>R</strong> está en la <strong>Cuerda 5</strong> (por ejemplo, <code>D</code> en el traste 5). La relación entre las cuerdas 5, 4 y 3 es idéntica, pero al llegar a la <strong>Cuerda 2 (B)</strong> se aplica el ajuste de +1 traste hacia la derecha:</p>
+
+        <div class="diagram-card">
+<div class="diagram-title">Brújula de Intervalos desde Punto de Partida (R) en Cuerda 5 (Ej. D en Traste 5)</div>
+<svg viewBox="0 0 400 200" class="fretboard-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="400" height="200" rx="10" fill="#0f172a"/>
+<rect x="52" y="36" width="324" height="130" fill="#1e293b" rx="4"/>
+<circle cx="79.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="187.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="295.0" cy="101.0" r="5" fill="#334155"/>
+<line x1="52" y1="36" x2="52" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="106" y1="36" x2="106" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="160" y1="36" x2="160" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="214" y1="36" x2="214" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="268" y1="36" x2="268" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="322" y1="36" x2="322" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="376" y1="36" x2="376" y2="166" stroke="#64748b" stroke-width="2"/>
+<text x="79.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">3</text>
+<text x="133.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">4</text>
+<text x="187.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">5</text>
+<text x="241.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">6</text>
+<text x="295.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">7</text>
+<text x="349.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">8</text>
+<line x1="52" y1="36" x2="376" y2="36" stroke="#cbd5e1" stroke-width="1.20"/>
+<text x="24" y="40" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">e</text>
+<line x1="52" y1="62" x2="376" y2="62" stroke="#cbd5e1" stroke-width="1.55"/>
+<text x="24" y="66" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">B</text>
+<line x1="52" y1="88" x2="376" y2="88" stroke="#cbd5e1" stroke-width="1.90"/>
+<text x="24" y="92" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">G</text>
+<line x1="52" y1="114" x2="376" y2="114" stroke="#cbd5e1" stroke-width="2.25"/>
+<text x="24" y="118" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">D</text>
+<line x1="52" y1="140" x2="376" y2="140" stroke="#cbd5e1" stroke-width="2.60"/>
+<text x="24" y="144" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">A</text>
+<line x1="52" y1="166" x2="376" y2="166" stroke="#cbd5e1" stroke-width="2.95"/>
+<text x="24" y="170" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">E</text>
+<circle cx="187.0" cy="140" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="295.0" cy="140" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">2</text>
+<circle cx="349.0" cy="140" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="349.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b3</text>
+<circle cx="79.0" cy="114" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b3</text>
+<circle cx="133.0" cy="114" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+<circle cx="187.0" cy="114" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">4</text>
+<circle cx="241.0" cy="114" r="11" fill="#7c3aed" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b5</text>
+<circle cx="295.0" cy="114" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="133.0" cy="88" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">6</text>
+<circle cx="187.0" cy="88" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b7</text>
+<circle cx="241.0" cy="88" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">7</text>
+<circle cx="295.0" cy="88" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="91.5" fill="#ffffff" font-size="8.5" font-weight="bold" font-family="sans-serif" text-anchor="middle">8(R)</text>
+<circle cx="187.0" cy="62" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="65.5" fill="#ffffff" font-size="8.5" font-weight="bold" font-family="sans-serif" text-anchor="middle">9(2)</text>
+<circle cx="241.0" cy="62" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b3</text>
+<circle cx="295.0" cy="62" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+</svg>
+<div class="diagram-caption">Observa en la cuerda B (2ª cuerda): la 3ª Mayor (traste 7) y b3 (traste 6) se desplazan +1 traste a la derecha por la afinación de la cuerda B.</div>
+</div>
+
+        <div class="box tip">
+            <span class="box-title">💡 Atajo Geométrico: Las 4 Formas Inamovibles desde R</span>
+            Memoriza estas 4 relaciones físicas desde cualquier nota <strong>R</strong> (en cuerdas 6, 5 o 4):
+            <ul>
+                <li><strong>Cuarta Justa (4):</strong> Exactamente debajo de R (mismo traste, 1 cuerda más aguda).</li>
+                <li><strong>Tercera Mayor (3):</strong> 1 cuerda más aguda, 1 traste a la izquierda (-1).</li>
+                <li><strong>Tercera Menor (b3):</strong> 1 cuerda más aguda, 2 trastes a la izquierda (-2) — o +3 trastes en la misma cuerda.</li>
+                <li><strong>Quinta Justa (5):</strong> 1 cuerda más aguda, 2 trastes a la derecha (+2) — la forma universal del <em>Power Chord</em>.</li>
+            </ul>
+        </div>
+
+        <div class="box method">
+            <span class="box-title">🎧 Método de Trabajo 2.1: Reconocimiento Auditivo Activo ("Toca, Canta, Verifica")</span>
+            El oído se entrena conectando la voz con el diapasón. Haz este ejercicio 5 minutos al día:
+            <ol>
+                <li>Toca una nota raíz <strong>R</strong> (ej. <code>G</code> en traste 3, cuerda 6) y déjala sonar.</li>
+                <li>Antes de tocar la siguiente nota, <strong>canta o tararea</strong> el intervalo objetivo (por ejemplo, la 3ª Mayor).</li>
+                <li>Pisa la 3ª Mayor (cuerda 5, traste 2) y comprueba si coincidió con tu voz.</li>
+                <li>Haz parejas de contraste: compara el sonido abierto de <code>R → 3</code> frente al sonido melancólico de <code>R → b3</code>, y el sonido tenso de <code>R → 7</code> frente al sonido bluesy de <code>R → b7</code>.</li>
+            </ol>
+        </div>
+
+        <div class="box exercise">
+            <span class="box-title">🎸 Ejercicio 2.1: El Reloj de Intervalos desde un Punto Fijo (A = Traste 5)</span>
+            Mantén tu dedo índice anclado en <strong>A (cuerda 6, traste 5)</strong>. Toca la raíz antes de cada intervalo y nómbralo en voz alta al pisarlo:
+            <pre class="tab">
+   R  b2   R   2   R  b3   R   3   R   4   R  b5   R   5   R   6   R  b7   R   7   R   8
+e |---------------------------------------------------------------------------------------|
+B |---------------------------------------------------------------------------------------|
+G |---------------------------------------------------------------------------------------|
+D |--------------------------------------------------------4-------5-------6-------7------|
+A |------------2-------3-------4-------5-------6-------7----------------------------------|
+E |-5--6---5-------5-------5-------5-------5-------5-----------5-------5-------5-------5--|</pre>
+            <strong>Reto Nivel 2:</strong> Repite exactamente el mismo ejercicio iniciando en <strong>D (cuerda 5, traste 5)</strong> y luego en <strong>G (cuerda 4, traste 5)</strong> aplicando el desplazamiento de +1 traste en la cuerda B.
+        </div>
+    </section>
+
+    <!-- MÓDULO 3 -->
+    <section id="mod3" class="module">
+        <div class="module-header">
+            <span class="module-num">MÓDULO 3</span>
+            <h2>Escalas en Profundidad: Construcción, Sistemas y Modos</h2>
+        </div>
+
+        <p>Una escala no es más que una <strong>selección ordenada de intervalos</strong> respecto a una nota raíz (tónica). Si entiendes qué intervalos contiene cada escala, podrás alterarla a voluntad para cambiar su color emocional al instante.</p>
+
+        <h3>3.1 La Escala Mayor (Jónica): La Regla Madre de la Música</h3>
+        <p>Toda la teoría occidental se mide comparándola con la Escala Mayor. Su fórmula de intervalos desde la raíz es:</p>
+        <p><span class="pill pill-r">R</span> — <span class="pill pill-s">2</span> — <span class="pill pill-c">3</span> — <span class="pill pill-s">4</span> — <span class="pill pill-c">5</span> — <span class="pill pill-s">6</span> — <span class="pill pill-s">7</span> (En distancias: <strong>Tono - Tono - Semitono - Tono - Tono - Tono - Semitono</strong>).</p>
+
+        <h4>Truco Rápido: El Círculo de Quintas para Saber las Alteraciones de Cualquier Tonalidad</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Tonalidad Mayor</th>
+                    <th class="center"># / b</th>
+                    <th>Notas de la Escala</th>
+                    <th>Relativa Menor (-3 trastes)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>C Mayor</strong></td><td class="center">0</td><td>C - D - E - F - G - A - B</td><td><strong>A Menor</strong></td></tr>
+                <tr><td><strong>G Mayor</strong></td><td class="center">1#</td><td>G - A - B - C - D - E - <strong>F#</strong></td><td><strong>E Menor</strong></td></tr>
+                <tr><td><strong>D Mayor</strong></td><td class="center">2#</td><td>D - E - <strong>F#</strong> - G - A - B - <strong>C#</strong></td><td><strong>B Menor</strong></td></tr>
+                <tr><td><strong>A Mayor</strong></td><td class="center">3#</td><td>A - B - <strong>C#</strong> - D - E - <strong>F#</strong> - <strong>G#</strong></td><td><strong>F# Menor</strong></td></tr>
+                <tr><td><strong>E Mayor</strong></td><td class="center">4#</td><td>E - <strong>F#</strong> - <strong>G#</strong> - A - B - <strong>C#</strong> - <strong>D#</strong></td><td><strong>C# Menor</strong></td></tr>
+                <tr><td><strong>F Mayor</strong></td><td class="center">1b</td><td>F - G - A - <strong>Bb</strong> - C - D - E</td><td><strong>D Menor</strong></td></tr>
+                <tr><td><strong>Bb Mayor</strong></td><td class="center">2b</td><td><strong>Bb</strong> - C - D - <strong>Eb</strong> - F - G - A</td><td><strong>G Menor</strong></td></tr>
+            </tbody>
+        </table>
+
+        <h3>3.2 Los Dos Grandes Sistemas de Digitaciones en la Guitarra</h3>
+        <p>Para dominar las escalas en todo el mástil necesitas combinar dos enfoques complementarios:</p>
+        <ol>
+            <li><strong>Sistema por Posiciones / CAGED (2 o 3 notas por cuerda):</strong> Mantiene tu mano en una zona fija de 4-5 trastes. Es el mejor para combinar acordes y melodías en la misma área.</li>
+            <li><strong>Sistema 3 Notas por Cuerda (3NPS):</strong> Coloca exactamente 3 notas en cada una de las 6 cuerdas. Permite patrones de púa alternada (<em>alternate picking</em>) y <em>legato</em> completamente uniformes y desplazamientos diagonales fluidos.</li>
+        </ol>
+
+        <div class="diagram-card">
+<div class="diagram-title">Escala Mayor (Jónica) — Patrón Fundamental desde Cuerda 6 (Ej. G Major en Traste 3)</div>
+<svg viewBox="0 0 346 200" class="fretboard-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="346" height="200" rx="10" fill="#0f172a"/>
+<rect x="52" y="36" width="270" height="130" fill="#1e293b" rx="4"/>
+<circle cx="133.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="241.0" cy="101.0" r="5" fill="#334155"/>
+<line x1="52" y1="36" x2="52" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="106" y1="36" x2="106" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="160" y1="36" x2="160" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="214" y1="36" x2="214" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="268" y1="36" x2="268" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="322" y1="36" x2="322" y2="166" stroke="#64748b" stroke-width="2"/>
+<text x="79.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">2</text>
+<text x="133.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">3</text>
+<text x="187.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">4</text>
+<text x="241.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">5</text>
+<text x="295.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">6</text>
+<line x1="52" y1="36" x2="322" y2="36" stroke="#cbd5e1" stroke-width="1.20"/>
+<text x="24" y="40" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">e</text>
+<line x1="52" y1="62" x2="322" y2="62" stroke="#cbd5e1" stroke-width="1.55"/>
+<text x="24" y="66" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">B</text>
+<line x1="52" y1="88" x2="322" y2="88" stroke="#cbd5e1" stroke-width="1.90"/>
+<text x="24" y="92" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">G</text>
+<line x1="52" y1="114" x2="322" y2="114" stroke="#cbd5e1" stroke-width="2.25"/>
+<text x="24" y="118" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">D</text>
+<line x1="52" y1="140" x2="322" y2="140" stroke="#cbd5e1" stroke-width="2.60"/>
+<text x="24" y="144" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">A</text>
+<line x1="52" y1="166" x2="322" y2="166" stroke="#cbd5e1" stroke-width="2.95"/>
+<text x="24" y="170" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">E</text>
+<circle cx="133.0" cy="166" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="169.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="241.0" cy="166" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="169.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">2</text>
+<circle cx="79.0" cy="140" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+<circle cx="133.0" cy="140" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">4</text>
+<circle cx="241.0" cy="140" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="79.0" cy="114" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">6</text>
+<circle cx="187.0" cy="114" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">7</text>
+<circle cx="241.0" cy="114" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="79.0" cy="88" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">2</text>
+<circle cx="187.0" cy="88" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+<circle cx="241.0" cy="88" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">4</text>
+<circle cx="133.0" cy="62" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="241.0" cy="62" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">6</text>
+<circle cx="79.0" cy="36" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">7</text>
+<circle cx="133.0" cy="36" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="241.0" cy="36" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">2</text>
+</svg>
+<div class="diagram-caption">Fórmula: R - 2 - 3 - 4 - 5 - 6 - 7. En rojo las 3 tónicas (R); en verde las notas del acorde Mayor (3 y 5).</div>
+</div>
+        <div class="diagram-card">
+<div class="diagram-title">Escala Mayor (Jónica) — Patrón Fundamental desde Cuerda 5 (Ej. C Major en Traste 3)</div>
+<svg viewBox="0 0 346 200" class="fretboard-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="346" height="200" rx="10" fill="#0f172a"/>
+<rect x="52" y="36" width="270" height="130" fill="#1e293b" rx="4"/>
+<circle cx="133.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="241.0" cy="101.0" r="5" fill="#334155"/>
+<line x1="52" y1="36" x2="52" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="106" y1="36" x2="106" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="160" y1="36" x2="160" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="214" y1="36" x2="214" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="268" y1="36" x2="268" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="322" y1="36" x2="322" y2="166" stroke="#64748b" stroke-width="2"/>
+<text x="79.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">2</text>
+<text x="133.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">3</text>
+<text x="187.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">4</text>
+<text x="241.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">5</text>
+<text x="295.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">6</text>
+<line x1="52" y1="36" x2="322" y2="36" stroke="#cbd5e1" stroke-width="1.20"/>
+<text x="24" y="40" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">e</text>
+<line x1="52" y1="62" x2="322" y2="62" stroke="#cbd5e1" stroke-width="1.55"/>
+<text x="24" y="66" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">B</text>
+<line x1="52" y1="88" x2="322" y2="88" stroke="#cbd5e1" stroke-width="1.90"/>
+<text x="24" y="92" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">G</text>
+<line x1="52" y1="114" x2="322" y2="114" stroke="#cbd5e1" stroke-width="2.25"/>
+<text x="24" y="118" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">D</text>
+<line x1="52" y1="140" x2="322" y2="140" stroke="#cbd5e1" stroke-width="2.60"/>
+<text x="24" y="144" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">A</text>
+<line x1="52" y1="166" x2="322" y2="166" stroke="#cbd5e1" stroke-width="2.95"/>
+<text x="24" y="170" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">E</text>
+<circle cx="133.0" cy="140" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="241.0" cy="140" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">2</text>
+<circle cx="79.0" cy="114" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+<circle cx="133.0" cy="114" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">4</text>
+<circle cx="241.0" cy="114" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="79.0" cy="88" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">6</text>
+<circle cx="187.0" cy="88" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">7</text>
+<circle cx="241.0" cy="88" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="133.0" cy="62" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">2</text>
+<circle cx="241.0" cy="62" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+<circle cx="295.0" cy="62" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">4</text>
+<circle cx="133.0" cy="36" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="241.0" cy="36" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">6</text>
+</svg>
+<div class="diagram-caption">Misma geometría que desde cuerda 6 hasta llegar a la cuerda B, donde los intervalos se corren 1 traste a la derecha.</div>
+</div>
+        <div class="diagram-card">
+<div class="diagram-title">Escala Mayor 3 Notas por Cuerda (3NPS) — Ideal para Velocidad y Legato (G Major)</div>
+<svg viewBox="0 0 454 200" class="fretboard-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="454" height="200" rx="10" fill="#0f172a"/>
+<rect x="52" y="36" width="378" height="130" fill="#1e293b" rx="4"/>
+<circle cx="79.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="187.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="295.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="403.0" cy="101.0" r="5" fill="#334155"/>
+<line x1="52" y1="36" x2="52" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="106" y1="36" x2="106" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="160" y1="36" x2="160" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="214" y1="36" x2="214" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="268" y1="36" x2="268" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="322" y1="36" x2="322" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="376" y1="36" x2="376" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="430" y1="36" x2="430" y2="166" stroke="#64748b" stroke-width="2"/>
+<text x="79.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">3</text>
+<text x="133.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">4</text>
+<text x="187.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">5</text>
+<text x="241.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">6</text>
+<text x="295.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">7</text>
+<text x="349.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">8</text>
+<text x="403.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">9</text>
+<line x1="52" y1="36" x2="430" y2="36" stroke="#cbd5e1" stroke-width="1.20"/>
+<text x="24" y="40" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">e</text>
+<line x1="52" y1="62" x2="430" y2="62" stroke="#cbd5e1" stroke-width="1.55"/>
+<text x="24" y="66" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">B</text>
+<line x1="52" y1="88" x2="430" y2="88" stroke="#cbd5e1" stroke-width="1.90"/>
+<text x="24" y="92" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">G</text>
+<line x1="52" y1="114" x2="430" y2="114" stroke="#cbd5e1" stroke-width="2.25"/>
+<text x="24" y="118" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">D</text>
+<line x1="52" y1="140" x2="430" y2="140" stroke="#cbd5e1" stroke-width="2.60"/>
+<text x="24" y="144" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">A</text>
+<line x1="52" y1="166" x2="430" y2="166" stroke="#cbd5e1" stroke-width="2.95"/>
+<text x="24" y="170" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">E</text>
+<circle cx="79.0" cy="166" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="169.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="187.0" cy="166" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="169.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">2</text>
+<circle cx="295.0" cy="166" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="169.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+<circle cx="79.0" cy="140" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">4</text>
+<circle cx="187.0" cy="140" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="295.0" cy="140" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">6</text>
+<circle cx="133.0" cy="114" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">7</text>
+<circle cx="187.0" cy="114" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="295.0" cy="114" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">2</text>
+<circle cx="133.0" cy="88" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+<circle cx="187.0" cy="88" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">4</text>
+<circle cx="295.0" cy="88" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="187.0" cy="62" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">6</text>
+<circle cx="295.0" cy="62" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">7</text>
+<circle cx="349.0" cy="62" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="349.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="187.0" cy="36" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">2</text>
+<circle cx="295.0" cy="36" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+<circle cx="349.0" cy="36" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="349.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">4</text>
+</svg>
+<div class="diagram-caption">Exactamente 3 notas en cada cuerda: patrón simétrico (3-5-7 en cuerdas 6 y 5; 4-5-7 en cuerdas 4 y 3; 5-7-8 en cuerdas 2 y 1).</div>
+</div>
+
+        <h3>3.3 La Escala Menor Natural (Eólica) y el Concepto de Relativa Menor</h3>
+        <p>La Escala Menor Natural tiene la fórmula: <span class="pill pill-r">R</span> — <span class="pill pill-s">2</span> — <span class="pill pill-c">b3</span> — <span class="pill pill-s">4</span> — <span class="pill pill-c">5</span> — <span class="pill pill-s">b6</span> — <span class="pill pill-s">b7</span>.</p>
+        <div class="box tip">
+            <span class="box-title">💡 Atajo de Tonalidades Relativas</span>
+            Cada escala Mayor comparte exactamente las mismas 7 notas con una escala Menor Natural ubicada <strong>3 trastes hacia abajo (izquierda)</strong> desde su tónica. Ejemplo: <strong>C Mayor</strong> (traste 8 en cuerda 6) y <strong>A Menor</strong> (traste 5 en cuerda 6) tienen las mismas notas (C-D-E-F-G-A-B), pero cambia cuál nota actúa como centro de gravedad (<code>C</code> vs <code>A</code>).
+        </div>
+
+        <h3>3.4 Pentatónicas y Escala de Blues</h3>
+        <p>La <strong>Escala Pentatónica Menor</strong> elimina los dos intervalos más inestables de la escala menor natural (la <code>2</code> y la <code>b6</code>), dejando 5 notas infalibles que suenan bien sobre casi cualquier base de rock, blues, pop o funk: <span class="pill pill-r">R</span> — <span class="pill pill-c">b3</span> — <span class="pill pill-s">4</span> — <span class="pill pill-c">5</span> — <span class="pill pill-s">b7</span>.</p>
+        <p>Si añades el tritono (<span class="pill pill-p">b5</span>) como nota de paso entre la <code>4</code> y la <code>5</code>, obtienes la <strong>Escala de Blues</strong> (6 notas).</p>
+
+        <div class="diagram-card">
+<div class="diagram-title">Pentatónica Menor + Blue Note (b5) — Posición 1 (Ej. A Minor Blues en Traste 5)</div>
+<svg viewBox="0 0 346 200" class="fretboard-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="346" height="200" rx="10" fill="#0f172a"/>
+<rect x="52" y="36" width="270" height="130" fill="#1e293b" rx="4"/>
+<circle cx="79.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="187.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="295.0" cy="101.0" r="5" fill="#334155"/>
+<line x1="52" y1="36" x2="52" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="106" y1="36" x2="106" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="160" y1="36" x2="160" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="214" y1="36" x2="214" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="268" y1="36" x2="268" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="322" y1="36" x2="322" y2="166" stroke="#64748b" stroke-width="2"/>
+<text x="79.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">5</text>
+<text x="133.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">6</text>
+<text x="187.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">7</text>
+<text x="241.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">8</text>
+<text x="295.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">9</text>
+<line x1="52" y1="36" x2="322" y2="36" stroke="#cbd5e1" stroke-width="1.20"/>
+<text x="24" y="40" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">e</text>
+<line x1="52" y1="62" x2="322" y2="62" stroke="#cbd5e1" stroke-width="1.55"/>
+<text x="24" y="66" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">B</text>
+<line x1="52" y1="88" x2="322" y2="88" stroke="#cbd5e1" stroke-width="1.90"/>
+<text x="24" y="92" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">G</text>
+<line x1="52" y1="114" x2="322" y2="114" stroke="#cbd5e1" stroke-width="2.25"/>
+<text x="24" y="118" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">D</text>
+<line x1="52" y1="140" x2="322" y2="140" stroke="#cbd5e1" stroke-width="2.60"/>
+<text x="24" y="144" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">A</text>
+<line x1="52" y1="166" x2="322" y2="166" stroke="#cbd5e1" stroke-width="2.95"/>
+<text x="24" y="170" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">E</text>
+<circle cx="79.0" cy="166" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="169.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="241.0" cy="166" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="169.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b3</text>
+<circle cx="79.0" cy="140" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">4</text>
+<circle cx="133.0" cy="140" r="11" fill="#7c3aed" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b5</text>
+<circle cx="187.0" cy="140" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="79.0" cy="114" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b7</text>
+<circle cx="187.0" cy="114" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="79.0" cy="88" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b3</text>
+<circle cx="187.0" cy="88" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">4</text>
+<circle cx="241.0" cy="88" r="11" fill="#7c3aed" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b5</text>
+<circle cx="79.0" cy="62" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="241.0" cy="62" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b7</text>
+<circle cx="79.0" cy="36" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="241.0" cy="36" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b3</text>
+</svg>
+<div class="diagram-caption">Sin los puntos morados (b5) tienes la Pentatónica Menor pura (R - b3 - 4 - 5 - b7). Añade la b5 como nota de paso para el sonido Blues/Rock.</div>
+</div>
+
+        <h3>3.5 Escalas Menores Avanzadas: Menor Armónica</h3>
+        <p>En la música clásica, el flamenco y el metal neoclásico, la escala menor natural tiene un problema: su séptimo grado es <code>b7</code>, por lo que no tiene suficiente tensión para resolver con fuerza hacia la tónica. Para solucionarlo, subimos el séptimo grado medio tono (de <code>b7</code> a <code>7</code> natural), creando la <strong>Escala Menor Armónica</strong>: <span class="pill pill-r">R</span> — <span class="pill pill-s">2</span> — <span class="pill pill-c">b3</span> — <span class="pill pill-s">4</span> — <span class="pill pill-c">5</span> — <span class="pill pill-s">b6</span> — <span class="pill pill-p">7</span>.</p>
+
+        <div class="diagram-card">
+<div class="diagram-title">Escala Menor Armónica — Tensión Neoclásica y Flamenca (A Harmonic Minor)</div>
+<svg viewBox="0 0 400 200" class="fretboard-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="400" height="200" rx="10" fill="#0f172a"/>
+<rect x="52" y="36" width="324" height="130" fill="#1e293b" rx="4"/>
+<circle cx="133.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="241.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="349.0" cy="101.0" r="5" fill="#334155"/>
+<line x1="52" y1="36" x2="52" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="106" y1="36" x2="106" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="160" y1="36" x2="160" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="214" y1="36" x2="214" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="268" y1="36" x2="268" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="322" y1="36" x2="322" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="376" y1="36" x2="376" y2="166" stroke="#64748b" stroke-width="2"/>
+<text x="79.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">4</text>
+<text x="133.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">5</text>
+<text x="187.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">6</text>
+<text x="241.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">7</text>
+<text x="295.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">8</text>
+<text x="349.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">9</text>
+<line x1="52" y1="36" x2="376" y2="36" stroke="#cbd5e1" stroke-width="1.20"/>
+<text x="24" y="40" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">e</text>
+<line x1="52" y1="62" x2="376" y2="62" stroke="#cbd5e1" stroke-width="1.55"/>
+<text x="24" y="66" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">B</text>
+<line x1="52" y1="88" x2="376" y2="88" stroke="#cbd5e1" stroke-width="1.90"/>
+<text x="24" y="92" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">G</text>
+<line x1="52" y1="114" x2="376" y2="114" stroke="#cbd5e1" stroke-width="2.25"/>
+<text x="24" y="118" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">D</text>
+<line x1="52" y1="140" x2="376" y2="140" stroke="#cbd5e1" stroke-width="2.60"/>
+<text x="24" y="144" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">A</text>
+<line x1="52" y1="166" x2="376" y2="166" stroke="#cbd5e1" stroke-width="2.95"/>
+<text x="24" y="170" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">E</text>
+<circle cx="133.0" cy="166" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="169.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="241.0" cy="166" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="169.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">2</text>
+<circle cx="295.0" cy="166" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="169.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b3</text>
+<circle cx="133.0" cy="140" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">4</text>
+<circle cx="241.0" cy="140" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="295.0" cy="140" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b6</text>
+<circle cx="187.0" cy="114" r="11" fill="#7c3aed" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">7</text>
+<circle cx="241.0" cy="114" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="79.0" cy="88" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">2</text>
+<circle cx="133.0" cy="88" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b3</text>
+<circle cx="241.0" cy="88" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">4</text>
+<circle cx="133.0" cy="62" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="187.0" cy="62" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b6</text>
+<circle cx="79.0" cy="36" r="11" fill="#7c3aed" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">7</text>
+<circle cx="133.0" cy="36" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="241.0" cy="36" r="11" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+<text x="241.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">2</text>
+<circle cx="295.0" cy="36" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">b3</text>
+</svg>
+<div class="diagram-caption">El salto de 3 trastes entre b6 (traste 8 en cuerda A / traste 6 en cuerda B) y la 7ª Mayor (morado) crea su sonido exótico característico.</div>
+</div>
+
+        <h3>3.6 Los 7 Modos Griegos Explicados desde un Mismo Punto de Partida</h3>
+        <p>El error clásico al aprender los modos es pensar: <em>"Dórico es tocar C Mayor empezando en D"</em>. Eso te obliga a pensar en dos tonalidades a la vez. La forma profesional es estudiarlos <strong>en paralelo (desde la misma raíz R)</strong>, identificando su <strong>nota característica</strong> que le da su sabor único:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Modo</th>
+                    <th>Fórmula Interválica</th>
+                    <th>Nota Característica</th>
+                    <th>Carácter Musical y Uso</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Jónico (Mayor)</strong></td>
+                    <td>R - 2 - 3 - 4 - 5 - 6 - 7</td>
+                    <td><code>3</code> y <code>7</code> naturales</td>
+                    <td>Alegre, luminoso, estable (Pop, Rock clásico).</td>
+                </tr>
+                <tr>
+                    <td><strong>Dórico</strong></td>
+                    <td>R - 2 - b3 - 4 - 5 - <strong>6</strong> - b7</td>
+                    <td><strong>Sexta Mayor (6)</strong> en acorde menor</td>
+                    <td>Menor sofisticado y bailable (Santana, Pink Floyd, Funk).</td>
+                </tr>
+                <tr>
+                    <td><strong>Frigio</strong></td>
+                    <td>R - <strong>b2</strong> - b3 - 4 - 5 - b6 - b7</td>
+                    <td><strong>Segunda Menor (b2)</strong></td>
+                    <td>Oscuro, tenso, español/flamenco, Thrash Metal.</td>
+                </tr>
+                <tr>
+                    <td><strong>Lidio</strong></td>
+                    <td>R - 2 - 3 - <strong>#4</strong> - 5 - 6 - 7</td>
+                    <td><strong>Cuarta Aumentada (#4)</strong></td>
+                    <td>Etéreo, espacial, flotante (Steve Vai, Joe Satriani, cine).</td>
+                </tr>
+                <tr>
+                    <td><strong>Mixolidio</strong></td>
+                    <td>R - 2 - 3 - 4 - 5 - 6 - <strong>b7</strong></td>
+                    <td><strong>Séptima Menor (b7)</strong> en acorde mayor</td>
+                    <td>Mayor con actitud blues/rock (AC/DC, Guns N' Roses).</td>
+                </tr>
+                <tr>
+                    <td><strong>Eólico (Menor)</strong></td>
+                    <td>R - 2 - b3 - 4 - 5 - b6 - b7</td>
+                    <td><code>b3</code>, <code>b6</code>, <code>b7</code></td>
+                    <td>Épico, melancólico, dramático (Rock/Metal estándar).</td>
+                </tr>
+                <tr>
+                    <td><strong>Locrio</strong></td>
+                    <td>R - b2 - b3 - 4 - <strong>b5</strong> - b6 - b7</td>
+                    <td><strong>Quinta Disminuida (b5)</strong></td>
+                    <td>Inestable, disonante (sobre acordes m7b5 en Jazz/Metal).</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="box method">
+            <span class="box-title">🛠️ Métodos de Trabajo para Dominar Cualquier Escala (Sin Sonar Mecánico)</span>
+            Cuando aprendas una escala nueva, aplícale estos <strong>3 métodos de entrenamiento</strong> antes de pasar a otra:
+            <ol>
+                <li><strong>Método de Secuencias (Grupos de 3 y 4 notas):</strong> En lugar de subir <code>1-2-3-4-5...</code>, toca grupos escalonados: <code>1-2-3 / 2-3-4 / 3-4-5 / 4-5-6</code>. Esto entrena la independencia de dedos y crea motivos melódicos reales.</li>
+                <li><strong>Método de Saltos de Terceras Diatónicas:</strong> Toca cada nota de la escala seguida de su tercera dentro de la misma escala: <code>1-3 / 2-4 / 3-5 / 4-6 / 5-7 / 6-8</code>. Es la forma más rápida de escuchar los arpegios ocultos dentro de la escala.</li>
+                <li><strong>Método de Nota Pedal (Drone Note):</strong> Alterna cada nota de la escala con la nota raíz <code>R</code> (ej: <code>R-2-R-3-R-4-R-5-R-b7-R-8</code>). Educa tu oído para sentir el grado de tensión de cada intervalo contra la tónica.</li>
+            </ol>
+        </div>
+
+        <div class="box exercise">
+            <span class="box-title">🎸 Ejercicio 3.1: Secuencia de Terceras Diatónicas + Nota Pedal en A Minor Pentatonic</span>
+            Practica ambas rutinas con púa alternada estricta (abajo-arriba) a 70 BPM:
+            <pre class="tab">
+A) Saltos de Terceras en A Minor Pentatonic (Posición 1):
+e |---------------------------------------5---5-8-|
+B |-----------------------------5---5-8-5---8-----|
+G |-------------------5---5-7-5---7---------------|
+D |---------5---5-7-5---7-------------------------|
+A |---5-7-5---7-----------------------------------|
+E |-5---------------------------------------------|
+
+B) Nota Pedal en Cuerda 5 (A al aire como pedal mientras recorres la escala en Cuerda 3):
+G |---2---5---7---9---12---14---------------------|
+D |-----------------------------------------------|
+A |-0---0---0---0---0----0------------------------|
+    R   2   4   5   b7   8  (Escucha el color de cada intervalo sobre el bajo en A)</pre>
+        </div>
+    </section>
+
+    <!-- MÓDULO 4 -->
+    <section id="mod4" class="module">
+        <div class="module-header">
+            <span class="module-num">MÓDULO 4</span>
+            <h2>Construcción de Acordes, Inversiones y Sistema CAGED</h2>
+        </div>
+
+        <p>Un acorde es la superposición simultánea de 3 o más notas separadas por intervalos de tercera. Si sabes construir intervalos desde un punto de partida, sabes construir cualquier acorde del mundo sin necesitar un diccionario de acordes.</p>
+
+        <h3>4.1 Fórmulas de Tríadas (3 Notas) y Cuatríadas (4 Notas)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Tipo de Acorde</th>
+                    <th>Cifrado Ejemplo</th>
+                    <th>Fórmula Interválica</th>
+                    <th>Notas (Desde C)</th>
+                    <th>Cómo Transformarlo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Tríada Mayor</strong></td>
+                    <td><code>C</code></td>
+                    <td><span class="pill pill-r">R</span> - <span class="pill pill-c">3</span> - <span class="pill pill-c">5</span></td>
+                    <td>C - E - G</td>
+                    <td>Base mayor brillante.</td>
+                </tr>
+                <tr>
+                    <td><strong>Tríada Menor</strong></td>
+                    <td><code>Cm</code></td>
+                    <td><span class="pill pill-r">R</span> - <span class="pill pill-c">b3</span> - <span class="pill pill-c">5</span></td>
+                    <td>C - Eb - G</td>
+                    <td>Baja la <code>3</code> medio tono a <code>b3</code>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Tríada Disminuida</strong></td>
+                    <td><code>Cdim</code> / <code>C°</code></td>
+                    <td><span class="pill pill-r">R</span> - <span class="pill pill-c">b3</span> - <span class="pill pill-p">b5</span></td>
+                    <td>C - Eb - Gb</td>
+                    <td>Baja la <code>5</code> medio tono desde el menor.</td>
+                </tr>
+                <tr>
+                    <td><strong>Tríada Aumentada</strong></td>
+                    <td><code>Caug</code> / <code>C+</code></td>
+                    <td><span class="pill pill-r">R</span> - <span class="pill pill-c">3</span> - <span class="pill pill-p">#5</span></td>
+                    <td>C - E - G#</td>
+                    <td>Sube la <code>5</code> medio tono desde el mayor.</td>
+                </tr>
+                <tr>
+                    <td><strong>Mayor Séptima</strong></td>
+                    <td><code>Cmaj7</code></td>
+                    <td><span class="pill pill-r">R</span> - <span class="pill pill-c">3</span> - <span class="pill pill-c">5</span> - <span class="pill pill-s">7</span></td>
+                    <td>C - E - G - B</td>
+                    <td>Tríada mayor + 7ª Mayor.</td>
+                </tr>
+                <tr>
+                    <td><strong>Dominante Séptima</strong></td>
+                    <td><code>C7</code></td>
+                    <td><span class="pill pill-r">R</span> - <span class="pill pill-c">3</span> - <span class="pill pill-c">5</span> - <span class="pill pill-s">b7</span></td>
+                    <td>C - E - G - Bb</td>
+                    <td>Tríada mayor + 7ª Menor (tensión blues/jazz).</td>
+                </tr>
+                <tr>
+                    <td><strong>Menor Séptima</strong></td>
+                    <td><code>Cm7</code></td>
+                    <td><span class="pill pill-r">R</span> - <span class="pill pill-c">b3</span> - <span class="pill pill-c">5</span> - <span class="pill pill-s">b7</span></td>
+                    <td>C - Eb - G - Bb</td>
+                    <td>Tríada menor + 7ª Menor.</td>
+                </tr>
+                <tr>
+                    <td><strong>Semidisminuido</strong></td>
+                    <td><code>Cm7b5</code></td>
+                    <td><span class="pill pill-r">R</span> - <span class="pill pill-c">b3</span> - <span class="pill pill-p">b5</span> - <span class="pill pill-s">b7</span></td>
+                    <td>C - Eb - Gb - Bb</td>
+                    <td>Acorde del grado <code>vii°</code> en tonalidad mayor.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>4.2 Inversiones de Tríadas: El Arma Secreta de los Guitarristas</h3>
+        <p>En lugar de tocar siempre acordes enormes de 6 cuerdas con cejilla, los guitarristas experimentados tocan <strong>tríadas compactas en grupos de 3 cuerdas</strong> (por ejemplo, cuerdas 3, 2 y 1). Dependiendo de qué nota quede en la cuerda más grave de ese grupo, tendremos 3 inversiones que cubren todo el diapasón:</p>
+
+        <div class="diagram-card">
+<div class="diagram-title">Las 3 Inversiones de la Tríada de C Mayor en Cuerdas Agudas (G - B - e)</div>
+<svg viewBox="0 0 778 200" class="fretboard-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="778" height="200" rx="10" fill="#0f172a"/>
+<rect x="52" y="36" width="702" height="130" fill="#1e293b" rx="4"/>
+<circle cx="187.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="295.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="403.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="511.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="673.0" cy="75.0" r="5" fill="#334155"/>
+<circle cx="673.0" cy="127.0" r="5" fill="#334155"/>
+<line x1="52" y1="34" x2="52" y2="168" stroke="#f8fafc" stroke-width="5"/>
+<line x1="106" y1="36" x2="106" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="160" y1="36" x2="160" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="214" y1="36" x2="214" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="268" y1="36" x2="268" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="322" y1="36" x2="322" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="376" y1="36" x2="376" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="430" y1="36" x2="430" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="484" y1="36" x2="484" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="538" y1="36" x2="538" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="592" y1="36" x2="592" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="646" y1="36" x2="646" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="700" y1="36" x2="700" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="754" y1="36" x2="754" y2="166" stroke="#64748b" stroke-width="2"/>
+<text x="79.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">1</text>
+<text x="133.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">2</text>
+<text x="187.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">3</text>
+<text x="241.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">4</text>
+<text x="295.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">5</text>
+<text x="349.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">6</text>
+<text x="403.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">7</text>
+<text x="457.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">8</text>
+<text x="511.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">9</text>
+<text x="565.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">10</text>
+<text x="619.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">11</text>
+<text x="673.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">12</text>
+<text x="727.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">13</text>
+<line x1="52" y1="36" x2="754" y2="36" stroke="#cbd5e1" stroke-width="1.20"/>
+<text x="24" y="40" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">e</text>
+<line x1="52" y1="62" x2="754" y2="62" stroke="#cbd5e1" stroke-width="1.55"/>
+<text x="24" y="66" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">B</text>
+<line x1="52" y1="88" x2="754" y2="88" stroke="#cbd5e1" stroke-width="1.90"/>
+<text x="24" y="92" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">G</text>
+<line x1="52" y1="114" x2="754" y2="114" stroke="#cbd5e1" stroke-width="2.25"/>
+<text x="24" y="118" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">D</text>
+<line x1="52" y1="140" x2="754" y2="140" stroke="#cbd5e1" stroke-width="2.60"/>
+<text x="24" y="144" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">A</text>
+<line x1="52" y1="166" x2="754" y2="166" stroke="#cbd5e1" stroke-width="2.95"/>
+<text x="24" y="170" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">E</text>
+<circle cx="295.0" cy="88" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="295.0" cy="62" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+<circle cx="187.0" cy="36" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="511.0" cy="88" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="511.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+<circle cx="457.0" cy="62" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="457.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="457.0" cy="36" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="457.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="673.0" cy="88" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="673.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="727.0" cy="62" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="727.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="673.0" cy="36" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="673.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+</svg>
+<div class="diagram-caption">Izquierda (trastes 3-5): Posición Fundamental (R-3-5) | Centro (trastes 8-9): 1ª Inversión (3-5-R) | Derecha (trastes 12-13): 2ª Inversión (5-R-3).</div>
+</div>
+
+        <h3>4.3 El Sistema CAGED: Cómo Conectar Todo el Mástil</h3>
+        <p>Cualquier acorde mayor puede tocarse en 5 zonas conectadas del mástil utilizando las formas abiertas de <strong>C - A - G - E - D</strong> como plantillas móviles. Observa cómo las 5 formas de <strong>C Mayor</strong> encajan como piezas de rompecabezas desde el traste 0 hasta el 13:</p>
+
+        <div class="diagram-card">
+<div class="diagram-title">Sistema CAGED: Las 5 Formas del Acorde C Mayor Conectadas en Todo el Mástil</div>
+<svg viewBox="0 0 778 200" class="fretboard-svg" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="778" height="200" rx="10" fill="#0f172a"/>
+<rect x="52" y="36" width="702" height="130" fill="#1e293b" rx="4"/>
+<circle cx="187.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="295.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="403.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="511.0" cy="101.0" r="5" fill="#334155"/>
+<circle cx="673.0" cy="75.0" r="5" fill="#334155"/>
+<circle cx="673.0" cy="127.0" r="5" fill="#334155"/>
+<line x1="52" y1="34" x2="52" y2="168" stroke="#f8fafc" stroke-width="5"/>
+<line x1="106" y1="36" x2="106" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="160" y1="36" x2="160" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="214" y1="36" x2="214" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="268" y1="36" x2="268" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="322" y1="36" x2="322" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="376" y1="36" x2="376" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="430" y1="36" x2="430" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="484" y1="36" x2="484" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="538" y1="36" x2="538" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="592" y1="36" x2="592" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="646" y1="36" x2="646" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="700" y1="36" x2="700" y2="166" stroke="#64748b" stroke-width="2"/>
+<line x1="754" y1="36" x2="754" y2="166" stroke="#64748b" stroke-width="2"/>
+<text x="79.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">1</text>
+<text x="133.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">2</text>
+<text x="187.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">3</text>
+<text x="241.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">4</text>
+<text x="295.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">5</text>
+<text x="349.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">6</text>
+<text x="403.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">7</text>
+<text x="457.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">8</text>
+<text x="511.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">9</text>
+<text x="565.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">10</text>
+<text x="619.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">11</text>
+<text x="673.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">12</text>
+<text x="727.0" y="186" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">13</text>
+<line x1="52" y1="36" x2="754" y2="36" stroke="#cbd5e1" stroke-width="1.20"/>
+<text x="24" y="40" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">e</text>
+<line x1="52" y1="62" x2="754" y2="62" stroke="#cbd5e1" stroke-width="1.55"/>
+<text x="24" y="66" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">B</text>
+<line x1="52" y1="88" x2="754" y2="88" stroke="#cbd5e1" stroke-width="1.90"/>
+<text x="24" y="92" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">G</text>
+<line x1="52" y1="114" x2="754" y2="114" stroke="#cbd5e1" stroke-width="2.25"/>
+<text x="24" y="118" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">D</text>
+<line x1="52" y1="140" x2="754" y2="140" stroke="#cbd5e1" stroke-width="2.60"/>
+<text x="24" y="144" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">A</text>
+<line x1="52" y1="166" x2="754" y2="166" stroke="#cbd5e1" stroke-width="2.95"/>
+<text x="24" y="170" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">E</text>
+<circle cx="187.0" cy="140" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="187.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="133.0" cy="114" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="133.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+<circle cx="39" cy="88" r="10" fill="#059669" stroke="#f8fafc" stroke-width="1.5"/>
+<text x="39" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="79.0" cy="62" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="79.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="39" cy="36" r="10" fill="#059669" stroke="#f8fafc" stroke-width="1.5"/>
+<text x="39" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+<circle cx="295.0" cy="114" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="295.0" cy="88" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="295.0" cy="62" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="295.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+<circle cx="457.0" cy="166" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="457.0" y="169.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="403.0" cy="140" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="403.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+<circle cx="457.0" cy="36" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="457.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="565.0" cy="140" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="565.0" y="143.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="565.0" cy="114" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="565.0" y="117.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="511.0" cy="88" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="511.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+<circle cx="673.0" cy="88" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="673.0" y="91.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">5</text>
+<circle cx="727.0" cy="62" r="11" fill="#dc2626" stroke="#0f172a" stroke-width="1.5"/>
+<text x="727.0" y="65.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">R</text>
+<circle cx="673.0" cy="36" r="11" fill="#059669" stroke="#0f172a" stroke-width="1.5"/>
+<text x="673.0" y="39.5" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">3</text>
+</svg>
+<div class="diagram-caption">Observa cómo cada forma comparte notas exactas con la siguiente: Forma C (0-3) → A (3-5) → G (5-8) → E (8-10) → D (10-13).</div>
+</div>
+
+        <div class="box method">
+            <span class="box-title">🔄 Método de Trabajo 4.1: Mutación de Acordes en el Sitio</span>
+            Para interiorizar cómo se construyen los acordes, toma un acorde fijo y cambia una sola nota cada vez para recorrer toda la familia armónica:
+            <ol>
+                <li>Toca <strong>A Mayor</strong> (<code>x-0-2-2-2-0</code>). Identifica dónde está la <code>3</code> (cuerda 2, traste 2 = C#).</li>
+                <li>Baja esa nota 1 traste (<code>C# → C</code>): obtienes <strong>A Menor</strong> (<code>x-0-2-2-1-0</code>).</li>
+                <li>Vuelve a <strong>A Mayor</strong>. Ahora identifica la octava <code>R</code> en cuerda 3, traste 2 (<code>A</code>) y bájala 1 traste a <code>G#</code> (<code>7</code>): obtienes <strong>Amaj7</strong> (<code>x-0-2-1-2-0</code>).</li>
+                <li>Baja esa misma nota otro traste más a <code>G</code> al aire (<code>b7</code>): obtienes <strong>A7</strong> (<code>x-0-2-0-2-0</code>).</li>
+                <li>Mantén la cuerda 3 al aire (<code>b7</code>) y baja la cuerda 2 al traste 1 (<code>b3</code>): obtienes <strong>Am7</strong> (<code>x-0-2-0-1-0</code>).</li>
+            </ol>
+        </div>
+
+        <div class="box exercise">
+            <span class="box-title">🎸 Ejercicio 4.1: Mapa Horizontal de Tríadas (C Mayor en Cuerdas 1-2-3)</span>
+            Toca las 3 inversiones de C Mayor subiendo y bajando por el mástil, diciendo en voz alta cuál cuerda tiene la nota Raíz (R) en cada posición:
+            <pre class="tab">
+   Pos. Fundamental (R en G)   1ª Inv. (R en e)      2ª Inv. (R en B)      1ª Inv.         Pos. Fund.
+e |-----------3-----------------------8--------------------12------------------8---------------3---|
+B |-----------5-----------------------8--------------------13------------------8---------------5---|
+G |-----------5-----------------------9--------------------12------------------9---------------5---|
+   (Traste 3-5)                (Traste 8-9)          (Traste 12-13)       (Traste 8-9)    (Traste 3-5)</pre>
+        </div>
+
+        <h3>4.4 Explorador Interactivo de Inversiones (Acordes de 3 y 4 Notas)</h3>
+        <p>Selecciona cualquier acorde de <strong>3 notas (tríada)</strong> o de <strong>4 notas (cuatríada / séptima)</strong>, elige un <strong>juego de cuerdas</strong> y filtra por <strong>inversión</strong>. Observa cómo cambia la nota más grave del acorde (el bajo) a medida que subes por el mástil desde el traste 0 al 15. Haz clic en cualquiera de las tarjetas de posición para aislar ese voicing en el diapasón.</p>
+
+        <div class="lab-panel" id="mod4InversionLab">
+            <div class="lab-controls">
+                <div class="lab-group">
+                    <label for="m4RootSelect">1. Raíz del Acorde (Root)</label>
+                    <select id="m4RootSelect">
+                        <option value="0" selected>C</option>
+                        <option value="1">C# / Db</option>
+                        <option value="2">D</option>
+                        <option value="3">D# / Eb</option>
+                        <option value="4">E</option>
+                        <option value="5">F</option>
+                        <option value="6">F# / Gb</option>
+                        <option value="7">G</option>
+                        <option value="8">G# / Ab</option>
+                        <option value="9">A</option>
+                        <option value="10">A# / Bb</option>
+                        <option value="11">B</option>
+                    </select>
+                </div>
+
+                <div class="lab-group">
+                    <label for="m4ChordSelect">2. Acorde (3 o 4 Notas)</label>
+                    <select id="m4ChordSelect">
+                        <optgroup label="Acordes de 3 Notas (Tríadas)">
+                            <option value="maj" selected>Mayor (R - 3 - 5)</option>
+                            <option value="min">Menor (R - b3 - 5)</option>
+                            <option value="dim">Disminuido (R - b3 - b5)</option>
+                            <option value="aug">Aumentado (R - 3 - #5)</option>
+                            <option value="sus2">Sus2 (R - 2 - 5)</option>
+                            <option value="sus4">Sus4 (R - 4 - 5)</option>
+                        </optgroup>
+                        <optgroup label="Acordes de 4 Notas (Cuatríadas)">
+                            <option value="maj7">Mayor 7 — Maj7 (R - 3 - 5 - 7)</option>
+                            <option value="dom7">Dominante 7 — 7 (R - 3 - 5 - b7)</option>
+                            <option value="min7">Menor 7 — m7 (R - b3 - 5 - b7)</option>
+                            <option value="m7b5">Semidisminuido — m7b5 (R - b3 - b5 - b7)</option>
+                            <option value="dim7">Disminuido 7 — dim7 (R - b3 - b5 - bb7)</option>
+                            <option value="mmaj7">Menor Maj7 — m(Maj7) (R - b3 - 5 - 7)</option>
+                            <option value="maj6">Sexta Mayor — 6 (R - 3 - 5 - 6)</option>
+                            <option value="min6">Menor Sexta — m6 (R - b3 - 5 - 6)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="lab-group">
+                    <label for="m4StringSetSelect">3. Juego de Cuerdas</label>
+                    <select id="m4StringSetSelect"></select>
+                </div>
+
+                <div class="lab-group">
+                    <label for="m4InvSelect">4. Filtro de Inversión</label>
+                    <select id="m4InvSelect">
+                        <option value="all" selected>Todas las Inversiones</option>
+                        <option value="0">Posición Fundamental (Bajo en R)</option>
+                        <option value="1">1ª Inversión (Bajo en 3ª)</option>
+                        <option value="2">2ª Inversión (Bajo en 5ª)</option>
+                        <option value="3" id="m4Inv3Opt" disabled>3ª Inversión (Solo 4 notas)</option>
+                    </select>
+                </div>
+
+                <div class="lab-group">
+                    <label for="m4LabelSelect">5. Etiqueta en el Mástil</label>
+                    <select id="m4LabelSelect">
+                        <option value="intervals" selected>Intervalos (R, 3, 5, 7)</option>
+                        <option value="notes">Notas (C, E, G, B)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="lab-info">
+                <div><strong>Acorde:</strong> <span id="m4ChordTitle">C Mayor</span> &nbsp;|&nbsp; <strong>Fórmula:</strong> <span id="m4FormulaText">R - 3 - 5</span></div>
+                <div><strong>Notas:</strong> <span id="m4NotesText">C - E - G</span></div>
+            </div>
+
+            <div id="m4FretboardContainer"></div>
+
+            <div class="voicing-cards-grid" id="m4VoicingCards"></div>
+
+            <div class="legend">
+                <div class="legend-item"><span class="dot-sample" style="background:#dc2626;"></span> Raíz (R)</div>
+                <div class="legend-item"><span class="dot-sample" style="background:#059669;"></span> 3ª y 5ª del Acorde</div>
+                <div class="legend-item"><span class="dot-sample" style="background:#7c3aed;"></span> 7ª / 6ª / Suspensión</div>
+                <div class="legend-item"><span class="dot-sample" style="background:transparent; border:2px solid #fbbf24;"></span> Borde Dorado = Nota más grave (Bajo de la inversión)</div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- MÓDULO 5 -->
+    <section id="mod5" class="module">
+        <div class="module-header">
+            <span class="module-num">MÓDULO 5</span>
+            <h2>Armonía Funcional y Campo Armónico</h2>
+        </div>
+
+        <p>¿Por qué ciertos acordes suenan naturales juntos y otros chocan? Porque si tomas una escala mayor y construyes un acorde sobre cada una de sus 7 notas usando <strong>únicamente notas de esa misma escala</strong>, obtienes el <strong>Campo Armónico Mayor</strong>. Esta estructura de cualidades es universal para todas las tonalidades:</p>
+
+        <p style="font-size: 1.1rem; text-align: center; background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid var(--border);">
+            <strong>I (Maj7)</strong> — <strong>ii (m7)</strong> — <strong>iii (m7)</strong> — <strong>IV (Maj7)</strong> — <strong>V (7)</strong> — <strong>vi (m7)</strong> — <strong>vii° (m7b5)</strong>
+        </p>
+
+        <h3>5.1 Tabla de Referencia Rápida en las Tonalidades más Usadas en Guitarra</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Tonalidad</th>
+                    <th>I (Maj7)</th>
+                    <th>ii (m7)</th>
+                    <th>iii (m7)</th>
+                    <th>IV (Maj7)</th>
+                    <th>V (7)</th>
+                    <th>vi (m7)</th>
+                    <th>vii° (m7b5)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>C Mayor</strong></td><td>C / Cmaj7</td><td>Dm / Dm7</td><td>Em / Em7</td><td>F / Fmaj7</td><td>G / G7</td><td>Am / Am7</td><td>Bdim / Bm7b5</td></tr>
+                <tr><td><strong>G Mayor</strong></td><td>G / Gmaj7</td><td>Am / Am7</td><td>Bm / Bm7</td><td>C / Cmaj7</td><td>D / D7</td><td>Em / Em7</td><td>F#dim / F#m7b5</td></tr>
+                <tr><td><strong>D Mayor</strong></td><td>D / Dmaj7</td><td>Em / Em7</td><td>F#m / F#m7</td><td>G / Gmaj7</td><td>A / A7</td><td>Bm / Bm7</td><td>C#dim / C#m7b5</td></tr>
+                <tr><td><strong>A Mayor</strong></td><td>A / Amaj7</td><td>Bm / Bm7</td><td>C#m / C#m7</td><td>D / Dmaj7</td><td>E / E7</td><td>F#m / F#m7</td><td>G#dim / G#m7b5</td></tr>
+                <tr><td><strong>E Mayor</strong></td><td>E / Emaj7</td><td>F#m / F#m7</td><td>G#m / G#m7</td><td>A / Amaj7</td><td>B / B7</td><td>C#m / C#m7</td><td>D#dim / D#m7b5</td></tr>
+            </tbody>
+        </table>
+
+        <h3>5.2 Las Tres Funciones Armónicas: Reposo, Movimiento y Tensión</h3>
+        <ul>
+            <li><strong>Función Tónica (Reposo — Grados I, vi, iii):</strong> Son el "hogar" musical. Una canción suele empezar y terminar en el grado <code>I</code> (mayor) o en su relativa <code>vi</code> (menor).</li>
+            <li><strong>Función Subdominante (Alejamiento / Puente — Grados IV, ii):</strong> Sacan la música de casa sin crear tensión agresiva; preparan el camino hacia el dominante.</li>
+            <li><strong>Función Dominante (Tensión Máxima — Grados V7, vii°):</strong> Contienen el <strong>tritono</strong> (entre la 3ª y la b7ª del acorde V7). Ese tritono genera una necesidad magnética de resolver de vuelta al acorde <code>I</code>.</li>
+        </ul>
+
+        <div class="box exercise">
+            <span class="box-title">🎸 Ejercicio 5.1: Transporte Armónico en Tiempo Real</span>
+            Toca la progresión <strong>I — vi — IV — V</strong> primero en <strong>C Mayor</strong> (<code>C - Am - F - G</code>) y luego transpórtala inmediatamente usando la tabla a <strong>G Mayor</strong> (<code>G - Em - C - D</code>) y a <strong>A Mayor</strong> (<code>A - F#m - D - E</code>). Escucha cómo la emoción de la progresión es idéntica aunque cambie la altura.
+        </div>
+
+        <h3>5.3 Generador Interactivo de Tríadas de la Escala (Campo Armónico en el Mástil)</h3>
+        <p>Elige una <strong>tonalidad</strong> y una <strong>escala</strong> para generar automáticamente los <strong>7 grados armonizados en tríadas</strong>. Haz clic en cualquiera de las 7 tríadas (<code>I</code> a <code>VII</code>) para ver sus notas, su función armónica y todas sus inversiones en el mástil. Activa las <em>notas fantasma</em> para visualizar cómo cada tríada vive dentro de la escala completa.</p>
+
+        <div class="lab-panel" id="mod5ScaleTriadsLab">
+            <div class="lab-controls">
+                <div class="lab-group">
+                    <label for="m5KeySelect">1. Tonalidad (Key)</label>
+                    <select id="m5KeySelect">
+                        <option value="0" selected>C</option>
+                        <option value="1">C# / Db</option>
+                        <option value="2">D</option>
+                        <option value="3">D# / Eb</option>
+                        <option value="4">E</option>
+                        <option value="5">F</option>
+                        <option value="6">F# / Gb</option>
+                        <option value="7">G</option>
+                        <option value="8">G# / Ab</option>
+                        <option value="9">A</option>
+                        <option value="10">A# / Bb</option>
+                        <option value="11">B</option>
+                    </select>
+                </div>
+
+                <div class="lab-group">
+                    <label for="m5ScaleSelect">2. Escala Base</label>
+                    <select id="m5ScaleSelect">
+                        <option value="major" selected>Escala Mayor (Jónica)</option>
+                        <option value="minor_nat">Escala Menor Natural (Eólica)</option>
+                        <option value="minor_harm">Escala Menor Armónica</option>
+                        <option value="minor_mel">Escala Menor Melódica</option>
+                        <option value="dorian">Modo Dórico</option>
+                        <option value="mixolydian">Modo Mixolidio</option>
+                    </select>
+                </div>
+
+                <div class="lab-group">
+                    <label for="m5StringSetSelect">3. Juego de Cuerdas</label>
+                    <select id="m5StringSetSelect">
+                        <option value="all" selected>Todas las Cuerdas (Mapa Completo)</option>
+                        <option value="2,1,0">Cuerdas 1-2-3 (e - B - G) · Agudas</option>
+                        <option value="3,2,1">Cuerdas 2-3-4 (B - G - D) · Medias-Agudas</option>
+                        <option value="4,3,2">Cuerdas 3-4-5 (G - D - A) · Medias-Graves</option>
+                        <option value="5,4,3">Cuerdas 4-5-6 (D - A - E) · Graves</option>
+                    </select>
+                </div>
+
+                <div class="lab-group">
+                    <label for="m5LabelSelect">4. Etiqueta en el Diapasón</label>
+                    <select id="m5LabelSelect">
+                        <option value="notes" selected>Notas (C, E, G)</option>
+                        <option value="intervals">Intervalos de Tríada (R, 3, 5)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mod1-toolbar">
+                <div style="font-size:0.86rem; color:#cbd5e1;">
+                    <strong>Escala activa:</strong> <span id="m5ScaleNotesText" style="color:#38bdf8; font-family:monospace;">C - D - E - F - G - A - B</span>
+                </div>
+                <button type="button" class="mode-pill-btn active" id="m5GhostToggle">👁️ Notas Fantasma de la Escala: ON</button>
+            </div>
+
+            <div class="triad-degrees-grid" id="m5DegreeCards"></div>
+
+            <div class="lab-info">
+                <div><strong>Tríada Seleccionada:</strong> <span id="m5SelectedTriadTitle">Grado I — C Mayor</span></div>
+                <div><strong>Notas de la Tríada:</strong> <span id="m5SelectedTriadNotes">C - E - G</span> &nbsp;|&nbsp; <strong>Función:</strong> <span id="m5SelectedTriadFn">Tónica (Reposo)</span></div>
+            </div>
+
+            <div id="m5FretboardContainer"></div>
+
+            <div class="voicing-cards-grid" id="m5VoicingCards"></div>
+
+            <div class="legend">
+                <div class="legend-item"><span class="dot-sample" style="background:#dc2626;"></span> Raíz de la Tríada (R)</div>
+                <div class="legend-item"><span class="dot-sample" style="background:#059669;"></span> 3ª y 5ª de la Tríada</div>
+                <div class="legend-item"><span class="dot-sample" style="background:#1e3a5f; border:1px solid #475569;"></span> Resto de la Escala (Notas Fantasma)</div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- MÓDULO 6 -->
+    <section id="mod6" class="module">
+        <div class="module-header">
+            <span class="module-num">MÓDULO 6</span>
+            <h2>Integración Total: Uniendo Escalas, Acordes y Rutina de Práctica</h2>
+        </div>
+
+        <p>El salto de guitarrista intermedio a avanzado ocurre cuando dejas de ver las escalas y los acordes como dos mundos separados. <strong>Cada acorde está dibujado dentro de la escala que estás tocando.</strong></p>
+
+        <h3>6.1 Chord Tone Targeting (Apuntar a las Notas del Acorde)</h3>
+        <p>Imagina que suena una progresión en <strong>A Menor</strong>: <code>Am → F → C → G</code>. Aunque todas las notas de la escala de A Menor Natural funcionan sobre toda la progresión, tus frases sonarán 10 veces más melódicas si haces <strong>descansar (aterrizar)</strong> tus frases en una de las 3 notas del acorde que suena en ese instante:</p>
+        <ul>
+            <li>Cuando suena <strong>Am</strong>: aterriza en <code>A (R)</code>, <code>C (b3)</code> o <code>E (5)</code>.</li>
+            <li>Cuando suena <strong>F</strong>: aterriza en <code>F</code>, <code>A</code> o <code>C</code>.</li>
+            <li>Cuando suena <strong>C</strong>: aterriza en <code>C</code>, <code>E</code> o <code>G</code>.</li>
+            <li>Cuando suena <strong>G</strong>: aterriza en <code>G</code>, <code>B</code> o <code>D</code> (¡fíjate que la nota <code>B</code> resuelve a medio tono hacia <code>C</code> cuando vuelve a empezar el <code>Am</code>!).</li>
+        </ul>
+
+        <h3>6.2 Plan de Estudio Diario Estructurado (30 Minutos de Alto Impacto)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Bloque</th>
+                    <th>Duración</th>
+                    <th>Enfoque Técnico y Teórico</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Calentamiento y Mástil</strong></td>
+                    <td>5 min</td>
+                    <td>Regla de 1 nota por día + localización de octavas en las 6 cuerdas con metrónomo (60-80 BPM).</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Brújula de Intervalos</strong></td>
+                    <td>5 min</td>
+                    <td>Elegir una raíz aleatoria y tocar/cantar los intervalos <code>b3, 3, 4, 5, b7, 7</code> desde ese punto.</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Escalas y Secuencias</strong></td>
+                    <td>10 min</td>
+                    <td>Practicar una escala (Mayor, Pentatónica o Modo) aplicando grupos de 3/4 notas o saltos de terceras.</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Aplicación Musical</strong></td>
+                    <td>10 min</td>
+                    <td>Poner un <em>backing track</em> (o grabar 2 acordes) e improvisar apuntando a las notas de cada acorde.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- MÓDULO 7: LABORATORIO INTERACTIVO -->
+    <section id="mod7" class="module">
+        <div class="module-header">
+            <span class="module-num">MÓDULO 7</span>
+            <h2>Laboratorio Interactivo del Mástil (Punto de Partida Dinámico)</h2>
+        </div>
+        <p>Utiliza este simulador interactivo para practicar lo aprendido: selecciona cualquier <strong>Punto de Partida (Nota Raíz)</strong>, elige un <strong>Intervalo, Escala o Acorde</strong>, y alterna entre ver los <strong>Intervalos</strong> o los <strong>Nombres de las Notas</strong> en todo el diapasón.</p>
+
+        <div class="lab-panel">
+            <div class="lab-controls">
+                <div class="lab-group">
+                    <label for="rootSelect">1. Punto de Partida (Root)</label>
+                    <select id="rootSelect">
+                        <option value="0">C</option>
+                        <option value="1">C# / Db</option>
+                        <option value="2">D</option>
+                        <option value="3">D# / Eb</option>
+                        <option value="4">E</option>
+                        <option value="5">F</option>
+                        <option value="6">F# / Gb</option>
+                        <option value="7">G</option>
+                        <option value="8">G# / Ab</option>
+                        <option value="9" selected>A</option>
+                        <option value="10">A# / Bb</option>
+                        <option value="11">B</option>
+                    </select>
+                </div>
+
+                <div class="lab-group">
+                    <label for="patternSelect">2. Escala, Intervalo o Acorde</label>
+                    <select id="patternSelect">
+                        <optgroup label="Mapeo del Mástil">
+                            <option value="octaves">Solo Raíz y Octavas (R)</option>
+                            <option value="triad_maj">Tríada Mayor (R - 3 - 5)</option>
+                            <option value="triad_min">Tríada Menor (R - b3 - 5)</option>
+                            <option value="arp_maj7">Arpegio Maj7 (R - 3 - 5 - 7)</option>
+                            <option value="arp_dom7">Arpegio Dominante 7 (R - 3 - 5 - b7)</option>
+                            <option value="arp_min7">Arpegio Menor 7 (R - b3 - 5 - b7)</option>
+                        </optgroup>
+                        <optgroup label="Escalas Esenciales">
+                            <option value="penta_min" selected>Escala Pentatónica Menor</option>
+                            <option value="blues">Escala de Blues (con b5)</option>
+                            <option value="penta_maj">Escala Pentatónica Mayor</option>
+                            <option value="major">Escala Mayor (Jónica)</option>
+                            <option value="minor_nat">Escala Menor Natural (Eólica)</option>
+                            <option value="minor_harm">Escala Menor Armónica</option>
+                            <option value="minor_mel">Escala Menor Melódica</option>
+                        </optgroup>
+                        <optgroup label="Modos Griegos">
+                            <option value="dorian">Modo Dórico (Menor con 6)</option>
+                            <option value="phrygian">Modo Frigio (Menor con b2)</option>
+                            <option value="lydian">Modo Lidio (Mayor con #4)</option>
+                            <option value="mixolydian">Modo Mixolidio (Mayor con b7)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="lab-group">
+                    <label for="displayMode">3. Etiqueta en el Diapasón</label>
+                    <select id="displayMode">
+                        <option value="intervals" selected>Mostrar Intervalos (R, b3, 5...)</option>
+                        <option value="notes">Mostrar Notas (A, C, E...)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="lab-info" id="labInfoBox">
+                <div><strong>Fórmula:</strong> <span id="formulaDisplay">R - b3 - 4 - 5 - b7</span></div>
+                <div><strong>Notas Activas:</strong> <span id="notesDisplay">A - C - D - E - G</span></div>
+            </div>
+
+            <div id="interactiveFretboardContainer"></div>
+
+            <div class="legend">
+                <div class="legend-item"><span class="dot-sample" style="background:#dc2626;"></span> Raíz / Punto de Partida (R)</div>
+                <div class="legend-item"><span class="dot-sample" style="background:#059669;"></span> Notas de Acorde / Estructura (3, b3, 5)</div>
+                <div class="legend-item"><span class="dot-sample" style="background:#2563eb;"></span> Notas de Escala / Tensión</div>
+                <div class="legend-item"><span class="dot-sample" style="background:#7c3aed;"></span> Nota Característica / Blue Note</div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+(function() {
+    const NOTE_NAMES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+    // Standard tuning open string MIDI/pitch classes from string 1 (high e) to string 6 (low E)
+    const STRING_TUNING = [4, 11, 7, 2, 9, 4]; // e(4), B(11), G(7), D(2), A(9), E(4)
+    const STRING_LABELS = ["e", "B", "G", "D", "A", "E"];
+
+    const PATTERNS = {
+        octaves: {
+            intervals: [0],
+            labels: {0: "R"},
+            roles: {0: "root"}
+        },
+        triad_maj: {
+            intervals: [0, 4, 7],
+            labels: {0: "R", 4: "3", 7: "5"},
+            roles: {0: "root", 4: "chord", 7: "chord"}
+        },
+        triad_min: {
+            intervals: [0, 3, 7],
+            labels: {0: "R", 3: "b3", 7: "5"},
+            roles: {0: "root", 3: "chord", 7: "chord"}
+        },
+        arp_maj7: {
+            intervals: [0, 4, 7, 11],
+            labels: {0: "R", 4: "3", 7: "5", 11: "7"},
+            roles: {0: "root", 4: "chord", 7: "chord", 11: "blue"}
+        },
+        arp_dom7: {
+            intervals: [0, 4, 7, 10],
+            labels: {0: "R", 4: "3", 7: "5", 10: "b7"},
+            roles: {0: "root", 4: "chord", 7: "chord", 10: "blue"}
+        },
+        arp_min7: {
+            intervals: [0, 3, 7, 10],
+            labels: {0: "R", 3: "b3", 7: "5", 10: "b7"},
+            roles: {0: "root", 3: "chord", 7: "chord", 10: "blue"}
+        },
+        penta_min: {
+            intervals: [0, 3, 5, 7, 10],
+            labels: {0: "R", 3: "b3", 5: "4", 7: "5", 10: "b7"},
+            roles: {0: "root", 3: "chord", 5: "scale", 7: "chord", 10: "scale"}
+        },
+        blues: {
+            intervals: [0, 3, 5, 6, 7, 10],
+            labels: {0: "R", 3: "b3", 5: "4", 6: "b5", 7: "5", 10: "b7"},
+            roles: {0: "root", 3: "chord", 5: "scale", 6: "blue", 7: "chord", 10: "scale"}
+        },
+        penta_maj: {
+            intervals: [0, 2, 4, 7, 9],
+            labels: {0: "R", 2: "2", 4: "3", 7: "5", 9: "6"},
+            roles: {0: "root", 2: "scale", 4: "chord", 7: "chord", 9: "scale"}
+        },
+        major: {
+            intervals: [0, 2, 4, 5, 7, 9, 11],
+            labels: {0: "R", 2: "2", 4: "3", 5: "4", 7: "5", 9: "6", 11: "7"},
+            roles: {0: "root", 2: "scale", 4: "chord", 5: "scale", 7: "chord", 9: "scale", 11: "scale"}
+        },
+        minor_nat: {
+            intervals: [0, 2, 3, 5, 7, 8, 10],
+            labels: {0: "R", 2: "2", 3: "b3", 5: "4", 7: "5", 8: "b6", 10: "b7"},
+            roles: {0: "root", 2: "scale", 3: "chord", 5: "scale", 7: "chord", 8: "scale", 10: "scale"}
+        },
+        minor_harm: {
+            intervals: [0, 2, 3, 5, 7, 8, 11],
+            labels: {0: "R", 2: "2", 3: "b3", 5: "4", 7: "5", 8: "b6", 11: "7"},
+            roles: {0: "root", 2: "scale", 3: "chord", 5: "scale", 7: "chord", 8: "scale", 11: "blue"}
+        },
+        minor_mel: {
+            intervals: [0, 2, 3, 5, 7, 9, 11],
+            labels: {0: "R", 2: "2", 3: "b3", 5: "4", 7: "5", 9: "6", 11: "7"},
+            roles: {0: "root", 2: "scale", 3: "chord", 5: "scale", 7: "chord", 9: "blue", 11: "blue"}
+        },
+        dorian: {
+            intervals: [0, 2, 3, 5, 7, 9, 10],
+            labels: {0: "R", 2: "2", 3: "b3", 5: "4", 7: "5", 9: "6", 10: "b7"},
+            roles: {0: "root", 2: "scale", 3: "chord", 5: "scale", 7: "chord", 9: "blue", 10: "scale"}
+        },
+        phrygian: {
+            intervals: [0, 1, 3, 5, 7, 8, 10],
+            labels: {0: "R", 1: "b2", 3: "b3", 5: "4", 7: "5", 8: "b6", 10: "b7"},
+            roles: {0: "root", 1: "blue", 3: "chord", 5: "scale", 7: "chord", 8: "scale", 10: "scale"}
+        },
+        lydian: {
+            intervals: [0, 2, 4, 6, 7, 9, 11],
+            labels: {0: "R", 2: "2", 4: "3", 6: "#4", 7: "5", 9: "6", 11: "7"},
+            roles: {0: "root", 2: "scale", 4: "chord", 6: "blue", 7: "chord", 9: "scale", 11: "scale"}
+        },
+        mixolydian: {
+            intervals: [0, 2, 4, 5, 7, 9, 10],
+            labels: {0: "R", 2: "2", 4: "3", 5: "4", 7: "5", 9: "6", 10: "b7"},
+            roles: {0: "root", 2: "scale", 4: "chord", 5: "scale", 7: "chord", 9: "scale", 10: "blue"}
+        }
+    };
+
+    const COLOR_MAP = {
+        root: "#dc2626",
+        chord: "#059669",
+        scale: "#2563eb",
+        blue: "#7c3aed"
+    };
+
+    function renderInteractiveBoard() {
+        const root = parseInt(document.getElementById("rootSelect").value, 10);
+        const patternKey = document.getElementById("patternSelect").value;
+        const displayMode = document.getElementById("displayMode").value;
+        const pat = PATTERNS[patternKey];
+
+        // Update info bar
+        const formulaStr = pat.intervals.map(iv => pat.labels[iv]).join(" - ");
+        const notesStr = pat.intervals.map(iv => NOTE_NAMES[(root + iv) % 12]).join(" - ");
+        document.getElementById("formulaDisplay").textContent = formulaStr;
+        document.getElementById("notesDisplay").textContent = notesStr;
+
+        const numFrets = 15;
+        const leftPad = 48;
+        const rightPad = 20;
+        const topPad = 28;
+        const bottomPad = 30;
+        const fretW = 54;
+        const stringH = 28;
+        const width = leftPad + numFrets * fretW + rightPad;
+        const height = topPad + 5 * stringH + bottomPad;
+
+        let svg = `<svg viewBox="0 0 ${width} ${height}" class="fretboard-svg" xmlns="http://www.w3.org/2000/svg">`;
+        svg += `<rect x="0" y="0" width="${width}" height="${height}" rx="8" fill="#020617"/>`;
+        svg += `<rect x="${leftPad}" y="${topPad}" width="${numFrets * fretW}" height="${5 * stringH}" fill="#1e293b" rx="4"/>`;
+
+        // Fret markers
+        const singleDots = [3, 5, 7, 9, 15];
+        for (let f = 1; f <= numFrets; f++) {
+            const cx = leftPad + (f - 0.5) * fretW;
+            if (singleDots.includes(f)) {
+                svg += `<circle cx="${cx}" cy="${topPad + 2.5 * stringH}" r="5" fill="#334155"/>`;
+            } else if (f === 12) {
+                svg += `<circle cx="${cx}" cy="${topPad + 1.5 * stringH}" r="5" fill="#334155"/>`;
+                svg += `<circle cx="${cx}" cy="${topPad + 3.5 * stringH}" r="5" fill="#334155"/>`;
+            }
+        }
+
+        // Frets & Nut
+        for (let f = 0; f <= numFrets; f++) {
+            const x = leftPad + f * fretW;
+            if (f === 0) {
+                svg += `<line x1="${x}" y1="${topPad - 2}" x2="${x}" y2="${topPad + 5 * stringH + 2}" stroke="#f8fafc" stroke-width="5"/>`;
+            } else {
+                svg += `<line x1="${x}" y1="${topPad}" x2="${x}" y2="${topPad + 5 * stringH}" stroke="#64748b" stroke-width="2"/>`;
+                svg += `<text x="${x - fretW / 2}" y="${topPad + 5 * stringH + 20}" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">${f}</text>`;
+            }
+        }
+
+        // Strings
+        for (let s = 0; s < 6; s++) {
+            const y = topPad + s * stringH;
+            const sw = (1.2 + s * 0.35).toFixed(2);
+            svg += `<line x1="${leftPad}" y1="${y}" x2="${leftPad + numFrets * fretW}" y2="${y}" stroke="#cbd5e1" stroke-width="${sw}"/>`;
+            svg += `<text x="${leftPad - 30}" y="${y + 4}" fill="#94a3b8" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">${STRING_LABELS[s]}</text>`;
+        }
+
+        // Active Notes across frets 0 to 15
+        for (let s = 0; s < 6; s++) {
+            const openNote = STRING_TUNING[s];
+            const y = topPad + s * stringH;
+            for (let f = 0; f <= numFrets; f++) {
+                const notePitch = (openNote + f) % 12;
+                const interval = (notePitch - root + 12) % 12;
+                if (pat.intervals.includes(interval)) {
+                    const role = pat.roles[interval];
+                    const fillC = COLOR_MAP[role];
+                    const labelText = displayMode === "intervals" ? pat.labels[interval] : NOTE_NAMES[notePitch];
+                    const cx = f === 0 ? leftPad - 13 : leftPad + (f - 0.5) * fretW;
+                    const r = f === 0 ? 10 : 11.5;
+                    const strokeC = f === 0 ? "#f8fafc" : "#0f172a";
+                    svg += `<circle cx="${cx}" cy="${y}" r="${r}" fill="${fillC}" stroke="${strokeC}" stroke-width="1.5"/>`;
+                    svg += `<text x="${cx}" y="${y + 3.8}" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">${labelText}</text>`;
+                }
+            }
+        }
+
+        svg += `</svg>`;
+        document.getElementById("interactiveFretboardContainer").innerHTML = svg;
+    }
+
+    document.getElementById("rootSelect").addEventListener("change", renderInteractiveBoard);
+    document.getElementById("patternSelect").addEventListener("change", renderInteractiveBoard);
+    document.getElementById("displayMode").addEventListener("change", renderInteractiveBoard);
+
+    renderInteractiveBoard();
+})();
+</script>
+
+
+<script>
+(function() {
+    const NOTES_SHARP = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    const NOTES_FLAT  = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+    const BUTTON_LABELS = ["C", "C# / Db", "D", "D# / Eb", "E", "F", "F# / Gb", "G", "G# / Ab", "A", "A# / Bb", "B"];
+    const NATURAL_FLAGS = [true, false, true, false, true, true, false, true, false, true, false, true];
+
+    // Strings 0..5 from top (high e) to bottom (low E)
+    const STRING_TUNING = [4, 11, 7, 2, 9, 4];
+    const STRING_NAMES = ["e (1ª)", "B (2ª)", "G (3ª)", "D (4ª)", "A (5ª)", "E (6ª)"];
+    const STRING_SHORT = ["e", "B", "G", "D", "A", "E"];
+
+    let selectedPitch = 0; // Default: C
+    let viewMode = "all";  // 'all' | 'anchors' | 'quiz'
+    let preferFlats = false;
+    let foundPositions = new Set(); // "s-f" strings in quiz mode
+    let wrongFlash = null; // {s, f, noteName}
+    let quizRevealed = false;
+
+    const btnGrid = document.getElementById("mod1NoteButtons");
+    const coordsBar = document.getElementById("mod1CoordsBar");
+    const boardContainer = document.getElementById("mod1FretboardContainer");
+    const revealBtn = document.getElementById("mod1RevealBtn");
+    const accBtn = document.getElementById("mod1AccidentalBtn");
+
+    function getNoteLabel(pitch) {
+        return preferFlats ? NOTES_FLAT[pitch] : NOTES_SHARP[pitch];
+    }
+
+    function buildNoteButtons() {
+        btnGrid.innerHTML = "";
+        for (let p = 0; p < 12; p++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "note-btn" + (NATURAL_FLAGS[p] ? "" : " accidental") + (p === selectedPitch ? " active" : "");
+            btn.textContent = BUTTON_LABELS[p];
+            btn.dataset.pitch = p;
+            btn.addEventListener("click", () => {
+                selectedPitch = p;
+                resetQuizState();
+                updateAll();
+            });
+            btnGrid.appendChild(btn);
+        }
+    }
+
+    function resetQuizState() {
+        foundPositions.clear();
+        wrongFlash = null;
+        quizRevealed = false;
+    }
+
+    function getTargetPositions() {
+        const targets = [];
+        for (let s = 0; s < 6; s++) {
+            for (let f = 0; f <= 15; f++) {
+                if ((STRING_TUNING[s] + f) % 12 === selectedPitch) {
+                    targets.push({ s, f });
+                }
+            }
+        }
+        return targets;
+    }
+
+    function renderCoordsBar(targets) {
+        const noteName = getNoteLabel(selectedPitch);
+        if (viewMode === "quiz") {
+            const total = targets.length;
+            const foundCount = foundPositions.size;
+            let statusMsg = `Haz clic en el mástil para ubicar todas las notas <strong>${noteName}</strong> (Trastes 0 al 15).`;
+            if (wrongFlash) {
+                statusMsg = `❌ Cuerda ${STRING_SHORT[wrongFlash.s]}, Traste ${wrongFlash.f} es <strong>${wrongFlash.noteName}</strong>. ¡Sigue buscando <strong>${noteName}</strong>!`;
+            } else if (foundCount === total && total > 0) {
+                statusMsg = `🎉 ¡Excelente! Encontraste las ${total} ubicaciones de <strong>${noteName}</strong> en todo el mástil.`;
+            } else if (foundCount > 0) {
+                statusMsg = `✅ ¡Bien! Llevas ${foundCount} de ${total} ubicaciones de <strong>${noteName}</strong>.`;
+            }
+            coordsBar.innerHTML = `
+                <div class="quiz-feedback">${statusMsg}</div>
+                <div class="coord-chip">Progreso: <strong>${foundCount} / ${total}</strong></div>
+            `;
+            return;
+        }
+
+        // Order from 6th string (index 5) to 1st string (index 0)
+        const chips = [];
+        for (let s = 5; s >= 0; s--) {
+            if (viewMode === "anchors" && s < 4) continue;
+            const frets = targets.filter(t => t.s === s).map(t => t.f);
+            chips.push(`<span class="coord-chip">${STRING_NAMES[s]}: <strong>Traste ${frets.join(" y ")}</strong></span>`);
+        }
+        coordsBar.innerHTML = chips.join("");
+    }
+
+    function renderFretboard() {
+        const targets = getTargetPositions();
+        renderCoordsBar(targets);
+
+        const numFrets = 15;
+        const leftPad = 50;
+        const rightPad = 20;
+        const topPad = 28;
+        const bottomPad = 30;
+        const fretW = 54;
+        const stringH = 29;
+        const width = leftPad + numFrets * fretW + rightPad;
+        const height = topPad + 5 * stringH + bottomPad;
+
+        const getX = (f) => (f === 0 ? leftPad - 14 : leftPad + (f - 0.5) * fretW);
+        const getY = (s) => topPad + s * stringH;
+
+        let svg = `<svg viewBox="0 0 ${width} ${height}" class="fretboard-svg" xmlns="http://www.w3.org/2000/svg" style="user-select:none;">`;
+        svg += `<rect x="0" y="0" width="${width}" height="${height}" rx="8" fill="#020617"/>`;
+        svg += `<rect x="${leftPad}" y="${topPad}" width="${numFrets * fretW}" height="${5 * stringH}" fill="#1e293b" rx="4"/>`;
+
+        // Inlay dots
+        const singleDots = [3, 5, 7, 9, 15];
+        for (let f = 1; f <= numFrets; f++) {
+            const cx = leftPad + (f - 0.5) * fretW;
+            if (singleDots.includes(f)) {
+                svg += `<circle cx="${cx}" cy="${topPad + 2.5 * stringH}" r="5" fill="#334155"/>`;
+            } else if (f === 12) {
+                svg += `<circle cx="${cx}" cy="${topPad + 1.5 * stringH}" r="5" fill="#334155"/>`;
+                svg += `<circle cx="${cx}" cy="${topPad + 3.5 * stringH}" r="5" fill="#334155"/>`;
+            }
+        }
+
+        // Frets & Nut
+        for (let f = 0; f <= numFrets; f++) {
+            const x = leftPad + f * fretW;
+            if (f === 0) {
+                svg += `<line x1="${x}" y1="${topPad - 2}" x2="${x}" y2="${topPad + 5 * stringH + 2}" stroke="#f8fafc" stroke-width="5"/>`;
+                svg += `<text x="${leftPad - 14}" y="${topPad + 5 * stringH + 20}" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">0</text>`;
+            } else {
+                svg += `<line x1="${x}" y1="${topPad}" x2="${x}" y2="${topPad + 5 * stringH}" stroke="#64748b" stroke-width="2"/>`;
+                svg += `<text x="${x - fretW / 2}" y="${topPad + 5 * stringH + 20}" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">${f}</text>`;
+            }
+        }
+
+        // Strings
+        for (let s = 0; s < 6; s++) {
+            const y = getY(s);
+            const sw = (1.2 + s * 0.35).toFixed(2);
+            const isAnchorStr = (s === 4 || s === 5);
+            const strColor = (viewMode === "anchors" && !isAnchorStr) ? "#475569" : "#cbd5e1";
+            svg += `<line x1="${leftPad}" y1="${y}" x2="${leftPad + numFrets * fretW}" y2="${y}" stroke="${strColor}" stroke-width="${sw}"/>`;
+            svg += `<text x="${leftPad - 34}" y="${y + 4}" fill="${isAnchorStr ? '#f87171' : '#94a3b8'}" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">${STRING_SHORT[s]}</text>`;
+        }
+
+        // Geometric octave connector lines in 'all' mode
+        if (viewMode === "all") {
+            const pairs = [
+                [5, 3, 2], // E6 -> D4 (+2)
+                [4, 2, 2], // A5 -> G3 (+2)
+                [3, 1, 3], // D4 -> B2 (+3)
+                [2, 0, 3], // G3 -> e1 (+3)
+            ];
+            pairs.forEach(([sFrom, sTo, shift]) => {
+                targets.filter(t => t.s === sFrom).forEach(t1 => {
+                    const t2 = targets.find(t => t.s === sTo && t.f === t1.f + shift);
+                    if (t2) {
+                        svg += `<line x1="${getX(t1.f)}" y1="${getY(t1.s)}" x2="${getX(t2.f)}" y2="${getY(t2.s)}" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+                    }
+                });
+            });
+        }
+
+        // Render Notes based on mode
+        const label = getNoteLabel(selectedPitch);
+        targets.forEach(({ s, f }) => {
+            const isAnchor = (s === 4 || s === 5);
+            if (viewMode === "anchors" && !isAnchor) return;
+
+            const key = `${s}-${f}`;
+            if (viewMode === "quiz" && !quizRevealed && !foundPositions.has(key)) {
+                return;
+            }
+
+            const cx = getX(f);
+            const cy = getY(s);
+            const fill = (viewMode === "quiz")
+                ? (foundPositions.has(key) ? "#10b981" : "#f59e0b")
+                : (isAnchor ? "#dc2626" : "#059669");
+            const stroke = f === 0 ? "#f8fafc" : "#0f172a";
+            const r = f === 0 ? 10.5 : 12;
+
+            svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>`;
+            svg += `<text x="${cx}" y="${cy + 3.8}" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">${label}</text>`;
+        });
+
+        // Wrong guess flash in Quiz mode
+        if (viewMode === "quiz" && wrongFlash) {
+            const cx = getX(wrongFlash.f);
+            const cy = getY(wrongFlash.s);
+            svg += `<circle cx="${cx}" cy="${cy}" r="12" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>`;
+            svg += `<text x="${cx}" y="${cy + 3.8}" fill="#ffffff" font-size="9.5" font-weight="bold" font-family="sans-serif" text-anchor="middle">${wrongFlash.noteName}</text>`;
+        }
+
+        // Invisible clickable hitboxes for Quiz mode (or direct inspection)
+        if (viewMode === "quiz") {
+            for (let s = 0; s < 6; s++) {
+                const yTop = getY(s) - stringH / 2;
+                for (let f = 0; f <= numFrets; f++) {
+                    const xLeft = f === 0 ? leftPad - 26 : leftPad + (f - 1) * fretW;
+                    const wBox = f === 0 ? 26 : fretW;
+                    svg += `<rect x="${xLeft}" y="${yTop}" width="${wBox}" height="${stringH}" fill="transparent" style="cursor:pointer;" data-string="${s}" data-fret="${f}"/>`;
+                }
+            }
+        }
+
+        svg += `</svg>`;
+        boardContainer.innerHTML = svg;
+    }
+
+    function updateAll() {
+        document.querySelectorAll("#mod1NoteButtons .note-btn").forEach(btn => {
+            btn.classList.toggle("active", parseInt(btn.dataset.pitch, 10) === selectedPitch);
+        });
+        document.querySelectorAll("#mod1ModeTabs .mode-pill-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.mode === viewMode);
+        });
+        revealBtn.style.display = (viewMode === "quiz") ? "inline-block" : "none";
+        accBtn.textContent = preferFlats ? "Notación: Bemoles (b)" : "Notación: Sostenidos (#)";
+        renderFretboard();
+    }
+
+    // Event Listeners
+    document.querySelectorAll("#mod1ModeTabs .mode-pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            viewMode = btn.dataset.mode;
+            resetQuizState();
+            updateAll();
+        });
+    });
+
+    accBtn.addEventListener("click", () => {
+        preferFlats = !preferFlats;
+        updateAll();
+    });
+
+    document.getElementById("mod1RandomBtn").addEventListener("click", () => {
+        let next = Math.floor(Math.random() * 12);
+        if (next === selectedPitch) next = (next + 5) % 12;
+        selectedPitch = next;
+        resetQuizState();
+        updateAll();
+    });
+
+    revealBtn.addEventListener("click", () => {
+        quizRevealed = true;
+        wrongFlash = null;
+        renderFretboard();
+    });
+
+    boardContainer.addEventListener("click", (e) => {
+        if (viewMode !== "quiz") return;
+        const hit = e.target.closest("[data-fret]");
+        if (!hit) return;
+        const s = parseInt(hit.dataset.string, 10);
+        const f = parseInt(hit.dataset.fret, 10);
+        const pitchAtPos = (STRING_TUNING[s] + f) % 12;
+        if (pitchAtPos === selectedPitch) {
+            foundPositions.add(`${s}-${f}`);
+            wrongFlash = null;
+        } else {
+            wrongFlash = { s, f, noteName: getNoteLabel(pitchAtPos) };
+        }
+        renderFretboard();
+    });
+
+    buildNoteButtons();
+    updateAll();
+})();
+</script>
+
+
+<script>
+(function() {
+    const NOTE_NAMES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+    const STRING_TUNING = [4, 11, 7, 2, 9, 4]; // 0:e, 1:B, 2:G, 3:D, 4:A, 5:E
+    const STRING_SHORT = ["e", "B", "G", "D", "A", "E"];
+
+    const CHORD_DEFS = {
+        maj:   { name: "Mayor",           size: 3, intervals: [0, 4, 7],     labels: ["R", "3", "5"] },
+        min:   { name: "Menor",           size: 3, intervals: [0, 3, 7],     labels: ["R", "b3", "5"] },
+        dim:   { name: "Disminuido",      size: 3, intervals: [0, 3, 6],     labels: ["R", "b3", "b5"] },
+        aug:   { name: "Aumentado",       size: 3, intervals: [0, 4, 8],     labels: ["R", "3", "#5"] },
+        sus2:  { name: "Sus2",            size: 3, intervals: [0, 2, 7],     labels: ["R", "2", "5"] },
+        sus4:  { name: "Sus4",            size: 3, intervals: [0, 5, 7],     labels: ["R", "4", "5"] },
+        maj7:  { name: "Mayor 7 (Maj7)",  size: 4, intervals: [0, 4, 7, 11], labels: ["R", "3", "5", "7"] },
+        dom7:  { name: "Dominante 7 (7)", size: 4, intervals: [0, 4, 7, 10], labels: ["R", "3", "5", "b7"] },
+        min7:  { name: "Menor 7 (m7)",    size: 4, intervals: [0, 3, 7, 10], labels: ["R", "b3", "5", "b7"] },
+        m7b5:  { name: "Semidism. (m7b5)",size: 4, intervals: [0, 3, 6, 10], labels: ["R", "b3", "b5", "b7"] },
+        dim7:  { name: "Dism. 7 (dim7)",  size: 4, intervals: [0, 3, 6, 9],  labels: ["R", "b3", "b5", "bb7"] },
+        mmaj7: { name: "Menor Maj7",      size: 4, intervals: [0, 3, 7, 11], labels: ["R", "b3", "5", "7"] },
+        maj6:  { name: "Sexta Mayor (6)", size: 4, intervals: [0, 4, 7, 9],  labels: ["R", "3", "5", "6"] },
+        min6:  { name: "Menor Sexta (m6)",size: 4, intervals: [0, 3, 7, 9],  labels: ["R", "b3", "5", "6"] }
+    };
+
+    const STRING_SETS_3 = [
+        { value: "2,1,0", label: "Cuerdas 1-2-3 (e - B - G) · Agudas" },
+        { value: "3,2,1", label: "Cuerdas 2-3-4 (B - G - D) · Medias-Agudas" },
+        { value: "4,3,2", label: "Cuerdas 3-4-5 (G - D - A) · Medias-Graves" },
+        { value: "5,4,3", label: "Cuerdas 4-5-6 (D - A - E) · Graves" },
+        { value: "all",   label: "Todas las Cuerdas (Mapa Completo)" }
+    ];
+
+    const STRING_SETS_4 = [
+        { value: "3,2,1,0", label: "Cuerdas 1-2-3-4 (e - B - G - D) · Drop 2 Agudas" },
+        { value: "4,3,2,1", label: "Cuerdas 2-3-4-5 (B - G - D - A) · Drop 2 Medias" },
+        { value: "5,4,3,2", label: "Cuerdas 3-4-5-6 (G - D - A - E) · Drop 2 Graves" },
+        { value: "5,3,2,1", label: "Cuerdas 2-3-4-6 (B - G - D - E) · Drop 3 (Bajo 6ª)" },
+        { value: "4,2,1,0", label: "Cuerdas 1-2-3-5 (e - B - G - A) · Drop 3 (Bajo 5ª)" },
+        { value: "all",     label: "Todas las Cuerdas (Mapa Completo)" }
+    ];
+
+    const INV_NAMES_SHORT = ["Fund.", "1ª Inv", "2ª Inv", "3ª Inv"];
+    const INV_NAMES_LONG  = ["Posición Fundamental", "1ª Inversión", "2ª Inversión", "3ª Inversión"];
+
+    function findCleanVoicings(root, intervals, stringSet) {
+        const n = intervals.length;
+        const candsPerStr = stringSet.map(s => {
+            const arr = [];
+            for (let f = 0; f <= 15; f++) {
+                const pitch = (STRING_TUNING[s] + f) % 12;
+                const iv = (pitch - root + 12) % 12;
+                const degIdx = intervals.indexOf(iv);
+                if (degIdx !== -1) {
+                    arr.push({ s, f, degIdx, iv, pitch });
+                }
+            }
+            return arr;
+        });
+
+        const raw = [];
+        function backtrack(idx, current) {
+            if (idx === stringSet.length) {
+                const degSet = new Set(current.map(x => x.degIdx));
+                if (degSet.size !== n) return;
+                const frets = current.map(x => x.f);
+                const fretted = frets.filter(f => f > 0);
+                let span = 0;
+                if (fretted.length > 0) {
+                    const minF = Math.min(...fretted);
+                    const maxF = Math.max(...fretted);
+                    span = maxF - minF;
+                    if (span > 4) return;
+                    if (frets.includes(0) && maxF > 4) return;
+                }
+                // Bass note is on the largest string index (lowest pitch string)
+                const bassNote = current.reduce((acc, cur) => (cur.s > acc.s ? cur : acc), current[0]);
+                raw.push({
+                    notes: [...current].sort((a, b) => b.s - a.s), // low string to high string
+                    inversion: bassNote.degIdx,
+                    bassNote,
+                    minFret: Math.min(...frets),
+                    maxFret: Math.max(...frets),
+                    span
+                });
+                return;
+            }
+            for (const cand of candsPerStr[idx]) {
+                backtrack(idx + 1, [...current, cand]);
+            }
+        }
+        backtrack(0, []);
+
+        const bestMap = new Map();
+        raw.forEach(v => {
+            const key = `${v.bassNote.f}-${v.inversion}`;
+            if (!bestMap.has(key) || v.span < bestMap.get(key).span) {
+                bestMap.set(key, v);
+            }
+        });
+        return Array.from(bestMap.values()).sort((a, b) => (a.minFret - b.minFret) || (a.maxFret - b.maxFret));
+    }
+
+    function renderVoicingFretboard(containerEl, opts) {
+        const {
+            root, intervals, labels, labelMode,
+            activeStrings, voicings, highlightedVoicingIdx,
+            ghostScaleIntervals
+        } = opts;
+
+        const numFrets = 15;
+        const leftPad = 50;
+        const rightPad = 20;
+        const topPad = 32;
+        const bottomPad = 30;
+        const fretW = 54;
+        const stringH = 29;
+        const width = leftPad + numFrets * fretW + rightPad;
+        const height = topPad + 5 * stringH + bottomPad;
+
+        const getX = (f) => (f === 0 ? leftPad - 14 : leftPad + (f - 0.5) * fretW);
+        const getY = (s) => topPad + s * stringH;
+
+        let svg = `<svg viewBox="0 0 ${width} ${height}" class="fretboard-svg" xmlns="http://www.w3.org/2000/svg">`;
+        svg += `<rect x="0" y="0" width="${width}" height="${height}" rx="8" fill="#020617"/>`;
+        svg += `<rect x="${leftPad}" y="${topPad}" width="${numFrets * fretW}" height="${5 * stringH}" fill="#1e293b" rx="4"/>`;
+
+        // Fret markers
+        const singleDots = [3, 5, 7, 9, 15];
+        for (let f = 1; f <= numFrets; f++) {
+            const cx = leftPad + (f - 0.5) * fretW;
+            if (singleDots.includes(f)) {
+                svg += `<circle cx="${cx}" cy="${topPad + 2.5 * stringH}" r="5" fill="#334155"/>`;
+            } else if (f === 12) {
+                svg += `<circle cx="${cx}" cy="${topPad + 1.5 * stringH}" r="5" fill="#334155"/>`;
+                svg += `<circle cx="${cx}" cy="${topPad + 3.5 * stringH}" r="5" fill="#334155"/>`;
+            }
+        }
+
+        // Frets & Nut
+        for (let f = 0; f <= numFrets; f++) {
+            const x = leftPad + f * fretW;
+            if (f === 0) {
+                svg += `<line x1="${x}" y1="${topPad - 2}" x2="${x}" y2="${topPad + 5 * stringH + 2}" stroke="#f8fafc" stroke-width="5"/>`;
+                svg += `<text x="${leftPad - 14}" y="${topPad + 5 * stringH + 20}" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">0</text>`;
+            } else {
+                svg += `<line x1="${x}" y1="${topPad}" x2="${x}" y2="${topPad + 5 * stringH}" stroke="#64748b" stroke-width="2"/>`;
+                svg += `<text x="${x - fretW / 2}" y="${topPad + 5 * stringH + 20}" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">${f}</text>`;
+            }
+        }
+
+        // Strings
+        for (let s = 0; s < 6; s++) {
+            const y = getY(s);
+            const sw = (1.2 + s * 0.35).toFixed(2);
+            const isStrActive = !activeStrings || activeStrings.includes(s);
+            svg += `<line x1="${leftPad}" y1="${y}" x2="${leftPad + numFrets * fretW}" y2="${y}" stroke="${isStrActive ? '#cbd5e1' : '#334155'}" stroke-width="${sw}"/>`;
+            svg += `<text x="${leftPad - 34}" y="${y + 4}" fill="${isStrActive ? '#e2e8f0' : '#475569'}" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">${STRING_SHORT[s]}</text>`;
+        }
+
+        // Ghost parent scale notes if requested (for Module 5)
+        if (ghostScaleIntervals && ghostScaleIntervals.length > 0) {
+            for (let s = 0; s < 6; s++) {
+                for (let f = 0; f <= numFrets; f++) {
+                    const pitch = (STRING_TUNING[s] + f) % 12;
+                    const ivFromChordRoot = (pitch - root + 12) % 12;
+                    if (!intervals.includes(ivFromChordRoot) && ghostScaleIntervals.includes(pitch)) {
+                        const cx = getX(f);
+                        const cy = getY(s);
+                        svg += `<circle cx="${cx}" cy="${cy}" r="8.5" fill="#172554" stroke="#334155" stroke-width="1"/>`;
+                        svg += `<text x="${cx}" y="${cy + 3.2}" fill="#64748b" font-size="8.5" font-family="sans-serif" text-anchor="middle">${NOTE_NAMES[pitch]}</text>`;
+                    }
+                }
+            }
+        }
+
+        // If we have structured voicings on a specific string set
+        if (voicings && voicings.length > 0) {
+            voicings.forEach((v, vIdx) => {
+                const isDimmed = (highlightedVoicingIdx !== null && highlightedVoicingIdx !== vIdx);
+                const opacity = isDimmed ? 0.22 : 1.0;
+
+                // Draw subtle grouping box & inversion tag
+                const xs = v.notes.map(n => getX(n.f));
+                const ys = v.notes.map(n => getY(n.s));
+                const minX = Math.min(...xs) - 15;
+                const maxX = Math.max(...xs) + 15;
+                const minY = Math.min(...ys) - 14;
+                const maxY = Math.max(...ys) + 14;
+
+                svg += `<g opacity="${opacity}">`;
+                svg += `<rect x="${minX}" y="${minY}" width="${maxX - minX}" height="${maxY - minY}" rx="8" fill="rgba(56, 189, 248, 0.06)" stroke="${highlightedVoicingIdx === vIdx ? '#38bdf8' : '#475569'}" stroke-width="1.3" stroke-dasharray="3 2"/>`;
+                svg += `<text x="${(minX + maxX) / 2}" y="${minY - 4}" fill="#38bdf8" font-size="9.5" font-weight="bold" font-family="sans-serif" text-anchor="middle">${INV_NAMES_SHORT[v.inversion]}</text>`;
+
+                v.notes.forEach(n => {
+                    const cx = getX(n.f);
+                    const cy = getY(n.s);
+                    const isBass = (n.s === v.bassNote.s && n.f === v.bassNote.f);
+                    const fill = n.degIdx === 0 ? "#dc2626" : (n.degIdx <= 2 ? "#059669" : "#7c3aed");
+                    const textVal = labelMode === "notes" ? NOTE_NAMES[n.pitch] : labels[n.degIdx];
+                    svg += `<circle cx="${cx}" cy="${cy}" r="11.5" fill="${fill}" stroke="${isBass ? '#fbbf24' : '#0f172a'}" stroke-width="${isBass ? '2.4' : '1.5'}"/>`;
+                    svg += `<text x="${cx}" y="${cy + 3.8}" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">${textVal}</text>`;
+                });
+                svg += `</g>`;
+            });
+        } else {
+            // "All strings" full map mode
+            for (let s = 0; s < 6; s++) {
+                if (activeStrings && !activeStrings.includes(s)) continue;
+                for (let f = 0; f <= numFrets; f++) {
+                    const pitch = (STRING_TUNING[s] + f) % 12;
+                    const iv = (pitch - root + 12) % 12;
+                    const degIdx = intervals.indexOf(iv);
+                    if (degIdx !== -1) {
+                        const cx = getX(f);
+                        const cy = getY(s);
+                        const fill = degIdx === 0 ? "#dc2626" : (degIdx <= 2 ? "#059669" : "#7c3aed");
+                        const textVal = labelMode === "notes" ? NOTE_NAMES[pitch] : labels[degIdx];
+                        svg += `<circle cx="${cx}" cy="${cy}" r="11.5" fill="${fill}" stroke="${f === 0 ? '#f8fafc' : '#0f172a'}" stroke-width="1.5"/>`;
+                        svg += `<text x="${cx}" y="${cy + 3.8}" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif" text-anchor="middle">${textVal}</text>`;
+                    }
+                }
+            }
+        }
+
+        svg += `</svg>`;
+        containerEl.innerHTML = svg;
+    }
+
+    // =========================================================
+    // MODULE 4: 3-NOTE & 4-NOTE CHORD INVERSIONS EXPLORER
+    // =========================================================
+    const m4RootSel = document.getElementById("m4RootSelect");
+    const m4ChordSel = document.getElementById("m4ChordSelect");
+    const m4StrSel = document.getElementById("m4StringSetSelect");
+    const m4InvSel = document.getElementById("m4InvSelect");
+    const m4LblSel = document.getElementById("m4LabelSelect");
+    const m4Inv3Opt = document.getElementById("m4Inv3Opt");
+    const m4Board = document.getElementById("m4FretboardContainer");
+    const m4Cards = document.getElementById("m4VoicingCards");
+
+    let m4LastSize = null;
+    let m4HighlightedIdx = null;
+
+    function syncM4StringOptions(size) {
+        if (m4LastSize === size) return;
+        m4LastSize = size;
+        const list = size === 3 ? STRING_SETS_3 : STRING_SETS_4;
+        m4StrSel.innerHTML = list.map(opt => `<option value="${opt.value}">${opt.label}</option>`).join("");
+        if (size === 3) {
+            m4Inv3Opt.disabled = true;
+            m4Inv3Opt.textContent = "3ª Inversión (Solo 4 notas)";
+            if (m4InvSel.value === "3") m4InvSel.value = "all";
+        } else {
+            m4Inv3Opt.disabled = false;
+            m4Inv3Opt.textContent = "3ª Inversión (Bajo en 7ª / 6ª)";
+        }
+    }
+
+    function updateM4Lab() {
+        const root = parseInt(m4RootSel.value, 10);
+        const chordKey = m4ChordSel.value;
+        const chord = CHORD_DEFS[chordKey];
+        syncM4StringOptions(chord.size);
+
+        const strVal = m4StrSel.value;
+        const invFilter = m4InvSel.value;
+        const labelMode = m4LblSel.value;
+
+        document.getElementById("m4ChordTitle").textContent = `${NOTE_NAMES[root]} ${chord.name}`;
+        document.getElementById("m4FormulaText").textContent = chord.labels.join(" - ");
+        document.getElementById("m4NotesText").textContent = chord.intervals.map(iv => NOTE_NAMES[(root + iv) % 12]).join(" - ");
+
+        if (strVal === "all") {
+            m4HighlightedIdx = null;
+            renderVoicingFretboard(m4Board, {
+                root,
+                intervals: chord.intervals,
+                labels: chord.labels,
+                labelMode,
+                activeStrings: null,
+                voicings: null,
+                highlightedVoicingIdx: null
+            });
+            m4Cards.innerHTML = `<div style="grid-column:1/-1; color:#94a3b8; font-size:0.86rem; background:#1e293b; padding:10px 14px; border-radius:8px;">💡 Selecciona un <strong>Juego de Cuerdas específico</strong> (ej. Cuerdas 1-2-3 o 1-2-3-4) para ver las posiciones exactas de cada inversión y filtrarlas una por una.</div>`;
+            return;
+        }
+
+        const stringSet = strVal.split(",").map(Number);
+        let voicings = findCleanVoicings(root, chord.intervals, stringSet);
+        if (invFilter !== "all") {
+            const targetInv = parseInt(invFilter, 10);
+            voicings = voicings.filter(v => v.inversion === targetInv);
+        }
+
+        if (m4HighlightedIdx !== null && m4HighlightedIdx >= voicings.length) {
+            m4HighlightedIdx = null;
+        }
+
+        renderVoicingFretboard(m4Board, {
+            root,
+            intervals: chord.intervals,
+            labels: chord.labels,
+            labelMode,
+            activeStrings: stringSet,
+            voicings,
+            highlightedVoicingIdx: m4HighlightedIdx
+        });
+
+        m4Cards.innerHTML = voicings.map((v, idx) => {
+            const tabStr = v.notes.map(n => `${STRING_SHORT[n.s]}:${n.f}`).join(" · ");
+            const bassNoteName = NOTE_NAMES[v.bassNote.pitch];
+            const bassInterval = chord.labels[v.inversion];
+            return `
+                <div class="voicing-card ${m4HighlightedIdx === idx ? 'active' : ''}" data-vidx="${idx}">
+                    <div class="vc-header">
+                        <span>${INV_NAMES_LONG[v.inversion]}</span>
+                        <span>Trastes ${v.minFret}–${v.maxFret}</span>
+                    </div>
+                    <div class="vc-frets">${tabStr}</div>
+                    <div class="vc-sub">Bajo en ${STRING_SHORT[v.bassNote.s]}: <strong>${bassNoteName} (${bassInterval})</strong></div>
+                </div>
+            `;
+        }).join("");
+
+        m4Cards.querySelectorAll(".voicing-card").forEach(card => {
+            card.addEventListener("click", () => {
+                const idx = parseInt(card.dataset.vidx, 10);
+                m4HighlightedIdx = (m4HighlightedIdx === idx) ? null : idx;
+                updateM4Lab();
+            });
+        });
+    }
+
+    [m4RootSel, m4ChordSel, m4StrSel, m4InvSel, m4LblSel].forEach(el => {
+        el.addEventListener("change", () => {
+            m4HighlightedIdx = null;
+            updateM4Lab();
+        });
+    });
+
+    // =========================================================
+    // MODULE 5: SCALE HARMONIZED TRIADS GENERATOR
+    // =========================================================
+    const HARMONIC_SCALES = {
+        major:      { name: "Escala Mayor",       intervals: [0, 2, 4, 5, 7, 9, 11], funcs: ["Tónica", "Subdom.", "Tónica", "Subdom.", "Dominante", "Tónica", "Dominante"] },
+        minor_nat:  { name: "Menor Natural",      intervals: [0, 2, 3, 5, 7, 8, 10], funcs: ["Tónica", "Subdom.", "Tónica", "Subdom.", "Dominante", "Subdom.", "Dominante"] },
+        minor_harm: { name: "Menor Armónica",     intervals: [0, 2, 3, 5, 7, 8, 11], funcs: ["Tónica", "Subdom.", "Tónica", "Subdom.", "Dominante", "Subdom.", "Dominante"] },
+        minor_mel:  { name: "Menor Melódica",     intervals: [0, 2, 3, 5, 7, 9, 11], funcs: ["Tónica", "Subdom.", "Tónica", "Subdom.", "Dominante", "Tónica", "Dominante"] },
+        dorian:     { name: "Modo Dórico",        intervals: [0, 2, 3, 5, 7, 9, 10], funcs: ["Tónica", "Subdom.", "Tónica", "Subdom.", "Dominante", "Subdom.", "Dominante"] },
+        mixolydian: { name: "Modo Mixolidio",     intervals: [0, 2, 4, 5, 7, 9, 10], funcs: ["Tónica", "Subdom.", "Dominante", "Subdom.", "Tónica", "Tónica", "Subdom."] }
+    };
+
+    const ROMAN_BASE = ["I", "II", "III", "IV", "V", "VI", "VII"];
+
+    const m5KeySel = document.getElementById("m5KeySelect");
+    const m5ScaleSel = document.getElementById("m5ScaleSelect");
+    const m5StrSel = document.getElementById("m5StringSetSelect");
+    const m5LblSel = document.getElementById("m5LabelSelect");
+    const m5GhostBtn = document.getElementById("m5GhostToggle");
+    const m5CardsGrid = document.getElementById("m5DegreeCards");
+    const m5Board = document.getElementById("m5FretboardContainer");
+    const m5VoicingsGrid = document.getElementById("m5VoicingCards");
+
+    let m5SelectedDegree = 0; // 0..6
+    let m5ShowGhost = true;
+    let m5HighlightedVoicingIdx = null;
+
+    function buildScaleTriads(keyRoot, scaleKey) {
+        const sc = HARMONIC_SCALES[scaleKey];
+        const ivs = sc.intervals;
+        return ivs.map((rOff, d) => {
+            const tOff = ivs[(d + 2) % 7];
+            const fOff = ivs[(d + 4) % 7];
+            const thirdSize = (tOff - rOff + 12) % 12;
+            const fifthSize = (fOff - rOff + 12) % 12;
+            const rPitch = (keyRoot + rOff) % 12;
+            const tPitch = (keyRoot + tOff) % 12;
+            const fPitch = (keyRoot + fOff) % 12;
+            const rName = NOTE_NAMES[rPitch];
+            const base = ROMAN_BASE[d];
+
+            let quality, suffix, roman, labels;
+            if (thirdSize === 4 && fifthSize === 7) {
+                quality = "Mayor"; suffix = ""; roman = base; labels = ["R", "3", "5"];
+            } else if (thirdSize === 3 && fifthSize === 7) {
+                quality = "Menor"; suffix = "m"; roman = base.toLowerCase(); labels = ["R", "b3", "5"];
+            } else if (thirdSize === 3 && fifthSize === 6) {
+                quality = "Disminuida"; suffix = "dim"; roman = base.toLowerCase() + "°"; labels = ["R", "b3", "b5"];
+            } else {
+                quality = "Aumentada"; suffix = "aug"; roman = base + "+"; labels = ["R", "3", "#5"];
+            }
+
+            const fn = sc.funcs[d];
+            const fnClass = fn === "Tónica" ? "fn-tonic" : (fn === "Subdom." ? "fn-subdom" : "fn-dom");
+
+            return {
+                degree: d,
+                roman,
+                symbol: `${rName}${suffix}`,
+                quality,
+                rootPitch: rPitch,
+                intervals: [0, thirdSize, fifthSize],
+                labels,
+                notes: [NOTE_NAMES[rPitch], NOTE_NAMES[tPitch], NOTE_NAMES[fPitch]],
+                fn,
+                fnClass
+            };
+        });
+    }
+
+    function updateM5Lab() {
+        const keyRoot = parseInt(m5KeySel.value, 10);
+        const scaleKey = m5ScaleSel.value;
+        const strVal = m5StrSel.value;
+        const labelMode = m5LblSel.value;
+        const sc = HARMONIC_SCALES[scaleKey];
+
+        const scalePitches = sc.intervals.map(iv => (keyRoot + iv) % 12);
+        document.getElementById("m5ScaleNotesText").textContent = scalePitches.map(p => NOTE_NAMES[p]).join(" - ");
+
+        const triads = buildScaleTriads(keyRoot, scaleKey);
+        const activeTriad = triads[m5SelectedDegree];
+
+        // Render 7 degree cards
+        m5CardsGrid.innerHTML = triads.map(t => `
+            <div class="degree-card ${t.degree === m5SelectedDegree ? 'active' : ''}" data-deg="${t.degree}">
+                <div class="deg-roman">Grado ${t.roman}</div>
+                <div class="deg-chord">${t.symbol}</div>
+                <div class="deg-notes">${t.notes.join(" - ")}</div>
+                <div><span class="deg-badge ${t.fnClass}">${t.fn}</span></div>
+            </div>
+        `).join("");
+
+        m5CardsGrid.querySelectorAll(".degree-card").forEach(card => {
+            card.addEventListener("click", () => {
+                m5SelectedDegree = parseInt(card.dataset.deg, 10);
+                m5HighlightedVoicingIdx = null;
+                updateM5Lab();
+            });
+        });
+
+        document.getElementById("m5SelectedTriadTitle").textContent = `Grado ${activeTriad.roman} — ${activeTriad.symbol} (${activeTriad.quality})`;
+        document.getElementById("m5SelectedTriadNotes").textContent = activeTriad.notes.join(" - ");
+        document.getElementById("m5SelectedTriadFn").textContent = activeTriad.fn;
+
+        const ghostList = m5ShowGhost ? scalePitches : [];
+
+        if (strVal === "all") {
+            m5HighlightedVoicingIdx = null;
+            renderVoicingFretboard(m5Board, {
+                root: activeTriad.rootPitch,
+                intervals: activeTriad.intervals,
+                labels: activeTriad.labels,
+                labelMode,
+                activeStrings: null,
+                voicings: null,
+                highlightedVoicingIdx: null,
+                ghostScaleIntervals: ghostList
+            });
+            m5VoicingsGrid.innerHTML = `<div style="grid-column:1/-1; color:#94a3b8; font-size:0.86rem; background:#1e293b; padding:10px 14px; border-radius:8px;">💡 Selecciona un <strong>Juego de Cuerdas</strong> (ej. Cuerdas 1-2-3 o 2-3-4) para ver las 3 inversiones exactas de <strong>${activeTriad.symbol}</strong> a lo largo del mástil.</div>`;
+            return;
+        }
+
+        const stringSet = strVal.split(",").map(Number);
+        const voicings = findCleanVoicings(activeTriad.rootPitch, activeTriad.intervals, stringSet);
+
+        if (m5HighlightedVoicingIdx !== null && m5HighlightedVoicingIdx >= voicings.length) {
+            m5HighlightedVoicingIdx = null;
+        }
+
+        renderVoicingFretboard(m5Board, {
+            root: activeTriad.rootPitch,
+            intervals: activeTriad.intervals,
+            labels: activeTriad.labels,
+            labelMode,
+            activeStrings: stringSet,
+            voicings,
+            highlightedVoicingIdx: m5HighlightedVoicingIdx,
+            ghostScaleIntervals: ghostList
+        });
+
+        m5VoicingsGrid.innerHTML = voicings.map((v, idx) => {
+            const tabStr = v.notes.map(n => `${STRING_SHORT[n.s]}:${n.f}`).join(" · ");
+            const bassNoteName = NOTE_NAMES[v.bassNote.pitch];
+            const bassInterval = activeTriad.labels[v.inversion];
+            return `
+                <div class="voicing-card ${m5HighlightedVoicingIdx === idx ? 'active' : ''}" data-vidx="${idx}">
+                    <div class="vc-header">
+                        <span>${INV_NAMES_LONG[v.inversion]}</span>
+                        <span>Trastes ${v.minFret}–${v.maxFret}</span>
+                    </div>
+                    <div class="vc-frets">${tabStr}</div>
+                    <div class="vc-sub">Bajo en ${STRING_SHORT[v.bassNote.s]}: <strong>${bassNoteName} (${bassInterval})</strong></div>
+                </div>
+            `;
+        }).join("");
+
+        m5VoicingsGrid.querySelectorAll(".voicing-card").forEach(card => {
+            card.addEventListener("click", () => {
+                const idx = parseInt(card.dataset.vidx, 10);
+                m5HighlightedVoicingIdx = (m5HighlightedVoicingIdx === idx) ? null : idx;
+                updateM5Lab();
+            });
+        });
+    }
+
+    [m5KeySel, m5ScaleSel, m5StrSel, m5LblSel].forEach(el => {
+        el.addEventListener("change", () => {
+            m5HighlightedVoicingIdx = null;
+            updateM5Lab();
+        });
+    });
+
+    m5GhostBtn.addEventListener("click", () => {
+        m5ShowGhost = !m5ShowGhost;
+        m5GhostBtn.classList.toggle("active", m5ShowGhost);
+        m5GhostBtn.textContent = m5ShowGhost
+            ? "👁️ Notas Fantasma de la Escala: ON"
+            : "👁️ Notas Fantasma de la Escala: OFF";
+        updateM5Lab();
+    });
+
+    // Initialize both labs
+    updateM4Lab();
+    updateM5Lab();
+})();
+</script>
+
+</body>
+</html>

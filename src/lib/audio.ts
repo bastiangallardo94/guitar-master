@@ -7,6 +7,8 @@ let toneModule: ToneModule | null = null;
 let synth: PolySynth<Synth> | null = null;
 let metronomeLoop: import("tone").Loop | null = null;
 let metronomeClick: import("tone").Synth | null = null;
+let rhythmLoop: import("tone").Loop | null = null;
+let rhythmClick: import("tone").Synth | null = null;
 let metronomeBeat = 0;
 let droneSynth: PolySynth<Synth> | null = null;
 let masterVolume = (() => {
@@ -225,6 +227,7 @@ export async function startMetronome(options: {
 }): Promise<void> {
   const Tone = await getTone();
   await stopMetronome();
+  await stopRhythmTrainer();
 
   if (!metronomeClick) {
     metronomeClick = new Tone.Synth({
@@ -265,6 +268,55 @@ export async function stopMetronome(): Promise<void> {
     metronomeLoop = null;
   }
   metronomeBeat = 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Rhythm trainer                                                     */
+/* ------------------------------------------------------------------ */
+
+export async function startRhythmTrainer(options: {
+  bpm: number;
+  pattern: number[];
+  onStep: (step: number) => void;
+}): Promise<void> {
+  const Tone = await getTone();
+  await stopMetronome();
+  await stopRhythmTrainer();
+
+  if (!rhythmClick) {
+    rhythmClick = new Tone.Synth({
+      oscillator: { type: "triangle" },
+      envelope: { attack: 0.001, decay: 0.04, sustain: 0, release: 0.03 },
+    }).toDestination();
+    rhythmClick.volume.value = -16;
+  }
+
+  let step = 0;
+  const transport = Tone.getTransport();
+  transport.bpm.value = options.bpm;
+
+  rhythmLoop = new Tone.Loop((time) => {
+    const current = step % 16;
+    if (options.pattern.includes(current)) {
+      const accent = current % 4 === 0;
+      rhythmClick?.triggerAttackRelease(accent ? "C6" : "C5", "32n", time);
+    }
+    Tone.getDraw().schedule(() => options.onStep(current), time);
+    step += 1;
+  }, "16n");
+
+  rhythmLoop.start(0);
+  transport.start();
+}
+
+export async function stopRhythmTrainer(): Promise<void> {
+  if (!toneModule) return;
+  if (rhythmLoop) {
+    rhythmLoop.dispose();
+    rhythmLoop = null;
+  }
+  toneModule.getTransport().stop();
+  toneModule.getTransport().cancel();
 }
 
 /* ------------------------------------------------------------------ */
@@ -310,5 +362,6 @@ export async function stopDrone(): Promise<void> {
 
 export async function stopAllAudio(): Promise<void> {
   await stopMetronome();
+  await stopRhythmTrainer();
   await stopDrone();
 }

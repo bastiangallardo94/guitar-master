@@ -1,12 +1,18 @@
 import {
+  Activity,
   AudioWaveform,
+  BookOpen,
   Compass,
+  Drum,
+  FileMusic,
   FlaskConical,
   Layers,
+  ListMusic,
   Map,
   Music2,
   Ruler,
   Target,
+  Wand2,
   type LucideIcon,
 } from "lucide-react";
 
@@ -19,6 +25,12 @@ export const MODULE_ICONS: Record<string, LucideIcon> = {
   mod5: AudioWaveform,
   mod6: Target,
   mod7: FlaskConical,
+  mod8: Drum,
+  mod9: FileMusic,
+  mod10: Wand2,
+  mod11: Activity,
+  mod12: ListMusic,
+  mod13: BookOpen,
 };
 
 export const MODULE_LABELS: Record<string, string> = {
@@ -30,4 +42,10 @@ export const MODULE_LABELS: Record<string, string> = {
   mod5: "05",
   mod6: "06",
   mod7: "07",
+  mod8: "08",
+  mod9: "09",
+  mod10: "10",
+  mod11: "11",
+  mod12: "12",
+  mod13: "13",
 };

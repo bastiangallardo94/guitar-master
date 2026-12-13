@@ -8,13 +8,16 @@ Aplicación web en React que convierte la guía **«Dominando el Mástil»** (in
 
 ### Contenido y navegación
 
-- **8 capítulos** (metodología + 7 módulos) con el contenido completo de la guía original, incluida la nueva sección **2.3 La Brújula Inversa: de las cuerdas agudas a las graves**.
+- **14 capítulos** (metodología + 13 módulos) con el contenido de la guía original ampliado con ritmo, análisis de canciones, improvisación, técnica, repertorio y lectura.
 - **Índice lateral jerárquico** con apartados desplegables.
 - **Índice completo** (`/indice`) con todos los capítulos y sus apartados en una vista.
+- **Song Lab** (`/canciones`): biblioteca de canciones, chart por secciones, tonalidad automática o forzada, grados romanos, funciones, cadencias, excepciones, escala sugerida, capo, transposición, audio y chart imprimible.
 - **Tabla de contenido por página** con seguimiento de scroll.
 - **Búsqueda local** en todo el contenido (`⌘K` / `Ctrl K`), sin backend.
 - **Compartir** cualquier capítulo con enlace profundo.
 - **Tablaturas interactivas**: componente con reproducción nota a nota, copia y resaltado.
+- **Entrenador de ritmo** con patrones editables, subdivisión y metrónomo.
+- **Analizador de progresiones** y **entrenamiento auditivo armónico** dentro del contenido.
 - **Impresión / PDF** con estilos de impresión.
 
 ### Laboratorios interactivos
@@ -105,16 +108,18 @@ src/lib/music.ts                Teoría musical, patrones, voicings, spelling y 
 src/lib/content.ts              Carga de contenido, índice y buscador
 src/lib/audio.ts                Motor de audio con Tone.js (notas, acordes, metrónomo, drone)
 src/lib/tuner.ts                Detección de pitch con micrófono
+src/lib/song-analysis.ts        Parser de acordes, tonalidad, grados, funciones y excepciones
+src/lib/songs.ts                Biblioteca local de canciones y ejemplos
 src/lib/practice.tsx            Sesiones, rachas, objetivos, repasos y voicings
 src/lib/srs.ts                  Algoritmo de repetición espaciada
 src/lib/midi.ts                 Entrada MIDI opcional
 src/lib/app-state.tsx           Progreso de capítulos y tema (localStorage)
 src/components/fretboard/       Renderizador SVG reutilizable del diapasón
 src/components/labs/            Laboratorios interactivos
-src/components/tools/           Rutina diaria, metrónomo, drone, afinador, oído, retos y repaso
+src/components/tools/           Rutina diaria, metrónomo, ritmo, drone, afinador, oído, retos, repaso y analizador
 src/components/content/         Render del contenido y montaje de laboratorios
 src/components/layout/          Shell, sidebar, topbar y búsqueda
-src/pages/                      Inicio, módulo, índice, entrenamiento, herramientas, progreso y 404
+src/pages/                      Inicio, módulo, índice, entrenamiento, herramientas, canciones, progreso y 404
 ```
 
 ## Cómo se mantiene el contenido
@@ -127,6 +132,8 @@ El HTML original se conserva en `source/`. Un script lo divide en secciones, asi
 <!--LAB:inversions-->
 <!--LAB:harmonic-field-->
 <!--LAB:practice-timer-->
+<!--LAB:rhythm-trainer-->
+<!--LAB:progression-analyzer-->
 <!--LAB:fretboard-lab-->
 ```
 
@@ -137,6 +144,8 @@ npm run content:extract
 ```
 
 Los textos, tablas, cajas de método/ejercicio, tablaturas y diagramas SVG se conservan tal cual; la app aporta la capa de navegación, los laboratorios y las herramientas. Si prefieres editar directamente, puedes modificar los archivos de `src/content/` (ten en cuenta que el script los sobrescribe).
+
+El análisis de canciones es **simbólico**: trabaja sobre los acordes que escribes o pegas. La detección automática desde audio (Basic Pitch, CREPE, Essentia o APIs externas) queda como fase posterior para no depender de modelos pesados ni de derechos de audio.
 
 ## Analítica opcional
 

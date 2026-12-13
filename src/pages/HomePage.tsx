@@ -6,6 +6,7 @@ import {
   Clock3,
   Dumbbell,
   Ear,
+  FileMusic,
   FlaskConical,
   Gauge,
   Guitar,
@@ -370,7 +371,7 @@ export function HomePage() {
             </p>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <Link to="/entrenamiento" className="tool-home-card group">
               <div className="flex items-start justify-between gap-3">
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-[var(--accent)] text-[#1c1208]">
@@ -418,6 +419,32 @@ export function HomePage() {
               </div>
               <span className="mt-4 inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent)]">
                 Abrir herramientas <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+
+            <Link to="/canciones" className="tool-home-card group">
+              <div className="flex items-start justify-between gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[var(--surface-2)] text-[var(--accent)]">
+                  <FileMusic className="h-5 w-5" />
+                </span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+                  Análisis
+                </span>
+              </div>
+              <h3 className="mt-4 font-display text-xl font-semibold text-[var(--ink)]">
+                Canciones
+              </h3>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--muted)]">
+                Pega los acordes, detecta tonalidad, grados romanos, excepciones y guarda tu chart.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3 text-[11px] text-[var(--muted)]">
+                <span className="inline-flex items-center gap-1">Tonalidad</span>
+                <span className="inline-flex items-center gap-1">Grados</span>
+                <span className="inline-flex items-center gap-1">Capo</span>
+                <span className="inline-flex items-center gap-1">Chart</span>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent)]">
+                Abrir Song Lab <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </Link>
 

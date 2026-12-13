@@ -7,6 +7,12 @@ import mod4Html from "../content/mod4.html?raw";
 import mod5Html from "../content/mod5.html?raw";
 import mod6Html from "../content/mod6.html?raw";
 import mod7Html from "../content/mod7.html?raw";
+import mod8Html from "../content/mod8.html?raw";
+import mod9Html from "../content/mod9.html?raw";
+import mod10Html from "../content/mod10.html?raw";
+import mod11Html from "../content/mod11.html?raw";
+import mod12Html from "../content/mod12.html?raw";
+import mod13Html from "../content/mod13.html?raw";
 
 export interface OutlineItem {
   id: string;
@@ -41,6 +47,12 @@ export const SECTION_CONTENT: Record<string, string> = {
   mod5: mod5Html,
   mod6: mod6Html,
   mod7: mod7Html,
+  mod8: mod8Html,
+  mod9: mod9Html,
+  mod10: mod10Html,
+  mod11: mod11Html,
+  mod12: mod12Html,
+  mod13: mod13Html,
 };
 
 export const MODULE_DESCRIPTIONS: Record<string, string> = {
@@ -52,6 +64,12 @@ export const MODULE_DESCRIPTIONS: Record<string, string> = {
   mod5: "Campo armónico, funciones y las 7 tríadas de la escala en el mástil.",
   mod6: "Chord tone targeting y una rutina diaria de 30 minutos.",
   mod7: "Simulador libre: elige raíz, patrón y visualiza todo el diapasón.",
+  mod8: "Pulso, subdivisión, rasgueo, muteo, síncopa y groove.",
+  mod9: "Método ESCUCHA: tonalidad, acordes, grados, cadencias y excepciones.",
+  mod10: "Motivos, notas guía, aproximaciones y transcripción.",
+  mod11: "Púa, legato, bends, vibrato, dinámica y control.",
+  mod12: "Canciones, estilos y plan de repertorio por niveles.",
+  mod13: "Ritmo, notación, lectura y transcripción de oído.",
 };
 
 export const MODULE_TAGS: Record<string, string[]> = {
@@ -63,6 +81,12 @@ export const MODULE_TAGS: Record<string, string[]> = {
   mod5: ["Armonía", "Campo armónico"],
   mod6: ["Práctica", "Improvisación"],
   mod7: ["Laboratorio", "Simulador"],
+  mod8: ["Ritmo", "Groove"],
+  mod9: ["Análisis", "Canciones"],
+  mod10: ["Improvisación", "Fraseo"],
+  mod11: ["Técnica", "Expresión"],
+  mod12: ["Repertorio", "Estilos"],
+  mod13: ["Lectura", "Transcripción"],
 };
 
 export function getSection(id: string | undefined): SectionMeta | undefined {
@@ -91,7 +115,9 @@ export type LabId =
   | "harmonic-field"
   | "fretboard-lab"
   | "interval-compass"
-  | "practice-timer";
+  | "practice-timer"
+  | "rhythm-trainer"
+  | "progression-analyzer";
 
 export function splitContent(html: string): ContentPart[] {
   const parts: ContentPart[] = [];

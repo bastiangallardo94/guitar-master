@@ -202,6 +202,196 @@
       "words": 39,
       "readingMinutes": 1,
       "outline": []
+    },
+    {
+      "id": "mod8",
+      "sourceId": "mod8",
+      "number": "MÓDULO 8",
+      "title": "Ritmo, Compás y Acompañamiento",
+      "words": 592,
+      "readingMinutes": 3,
+      "outline": [
+        {
+          "id": "8-1-pulso-subdivision-y-compas",
+          "title": "8.1 Pulso, subdivisión y compás",
+          "level": 3
+        },
+        {
+          "id": "8-2-rasgueo-muteo-y-dinamica",
+          "title": "8.2 Rasgueo, muteo y dinámica",
+          "level": 3
+        },
+        {
+          "id": "8-3-sincopa-contratiempo-y-groove",
+          "title": "8.3 Síncopa, contratiempo y groove",
+          "level": 3
+        },
+        {
+          "id": "8-4-aplicacion-del-ritmo-a-la-cancion",
+          "title": "8.4 Aplicación: del ritmo a la canción",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "mod9",
+      "sourceId": "mod9",
+      "number": "MÓDULO 9",
+      "title": "Análisis de Canciones: Del Oído al Chart",
+      "words": 772,
+      "readingMinutes": 4,
+      "outline": [
+        {
+          "id": "9-1-metodo-escucha-siete-pasos",
+          "title": "9.1 Método ESCUCHA: siete pasos",
+          "level": 3
+        },
+        {
+          "id": "9-2-como-encontrar-la-tonalidad",
+          "title": "9.2 Cómo encontrar la tonalidad",
+          "level": 3
+        },
+        {
+          "id": "9-3-grados-romanos-funciones-y-cadencias",
+          "title": "9.3 Grados romanos, funciones y cadencias",
+          "level": 3
+        },
+        {
+          "id": "9-4-excepciones-cuando-el-acorde-no-pertenece-al-campo",
+          "title": "9.4 Excepciones: cuando el acorde no pertenece al campo",
+          "level": 3
+        },
+        {
+          "id": "9-5-plantilla-para-analizar-una-cancion-completa",
+          "title": "9.5 Plantilla para analizar una canción completa",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "mod10",
+      "sourceId": "mod10",
+      "number": "MÓDULO 10",
+      "title": "Improvisación y Lenguaje Melódico",
+      "words": 430,
+      "readingMinutes": 2,
+      "outline": [
+        {
+          "id": "10-1-del-mapa-al-fraseo",
+          "title": "10.1 Del mapa al fraseo",
+          "level": 3
+        },
+        {
+          "id": "10-2-notas-guia-y-chord-tone-targeting",
+          "title": "10.2 Notas guía y chord tone targeting",
+          "level": 3
+        },
+        {
+          "id": "10-3-aproximaciones-y-enclosures",
+          "title": "10.3 Aproximaciones y enclosures",
+          "level": 3
+        },
+        {
+          "id": "10-4-transcripcion-y-vocabulario",
+          "title": "10.4 Transcripción y vocabulario",
+          "level": 3
+        },
+        {
+          "id": "10-5-rutina-de-improvisacion",
+          "title": "10.5 Rutina de improvisación",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "mod11",
+      "sourceId": "mod11",
+      "number": "MÓDULO 11",
+      "title": "Técnica y Expresión",
+      "words": 256,
+      "readingMinutes": 1,
+      "outline": [
+        {
+          "id": "11-1-mano-derecha-ataque-y-pua",
+          "title": "11.1 Mano derecha: ataque y púa",
+          "level": 3
+        },
+        {
+          "id": "11-2-mano-izquierda-legato-y-expresion",
+          "title": "11.2 Mano izquierda: legato y expresión",
+          "level": 3
+        },
+        {
+          "id": "11-3-metronomo-tecnico",
+          "title": "11.3 Metrónomo técnico",
+          "level": 3
+        },
+        {
+          "id": "11-4-expresion-y-tono",
+          "title": "11.4 Expresión y tono",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "mod12",
+      "sourceId": "mod12",
+      "number": "MÓDULO 12",
+      "title": "Repertorio y Estilos",
+      "words": 324,
+      "readingMinutes": 2,
+      "outline": [
+        {
+          "id": "12-1-como-elegir-canciones",
+          "title": "12.1 Cómo elegir canciones",
+          "level": 3
+        },
+        {
+          "id": "12-2-ficha-de-cancion",
+          "title": "12.2 Ficha de canción",
+          "level": 3
+        },
+        {
+          "id": "12-3-estilos-y-vocabulario",
+          "title": "12.3 Estilos y vocabulario",
+          "level": 3
+        },
+        {
+          "id": "12-4-plan-de-repertorio-de-12-semanas",
+          "title": "12.4 Plan de repertorio de 12 semanas",
+          "level": 3
+        }
+      ]
+    },
+    {
+      "id": "mod13",
+      "sourceId": "mod13",
+      "number": "MÓDULO 13",
+      "title": "Lectura, Notación y Transcripción",
+      "words": 321,
+      "readingMinutes": 2,
+      "outline": [
+        {
+          "id": "13-1-leer-ritmo-antes-que-notas",
+          "title": "13.1 Leer ritmo antes que notas",
+          "level": 3
+        },
+        {
+          "id": "13-2-lectura-en-las-primeras-posiciones",
+          "title": "13.2 Lectura en las primeras posiciones",
+          "level": 3
+        },
+        {
+          "id": "13-3-la-escalera-de-transcripcion",
+          "title": "13.3 La escalera de transcripción",
+          "level": 3
+        },
+        {
+          "id": "13-4-dictado-y-lectura-diaria",
+          "title": "13.4 Dictado y lectura diaria",
+          "level": 3
+        }
+      ]
     }
   ]
 }

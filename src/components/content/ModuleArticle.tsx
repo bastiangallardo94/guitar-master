@@ -37,6 +37,16 @@ const LABS: Record<LabId, LazyExoticComponent<ComponentType>> = {
       default: module.PracticeTimer,
     })),
   ),
+  "rhythm-trainer": lazy(() =>
+    import("../tools/RhythmTrainer").then((module) => ({
+      default: module.RhythmTrainer,
+    })),
+  ),
+  "progression-analyzer": lazy(() =>
+    import("../tools/ProgressionAnalyzer").then((module) => ({
+      default: module.ProgressionAnalyzer,
+    })),
+  ),
 };
 
 function HtmlBlock({ html }: { html: string }) {

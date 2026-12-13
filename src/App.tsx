@@ -20,6 +20,9 @@ const TrainingPage = lazy(() =>
 const ToolsPage = lazy(() =>
   import("./pages/ToolsPage").then((module) => ({ default: module.ToolsPage })),
 );
+const SongLabPage = lazy(() =>
+  import("./pages/SongLabPage").then((module) => ({ default: module.SongLabPage })),
+);
 const ProgressPage = lazy(() =>
   import("./pages/ProgressPage").then((module) => ({ default: module.ProgressPage })),
 );
@@ -49,6 +52,7 @@ export default function App() {
                 <Route path="indice" element={<IndexPage />} />
                 <Route path="entrenamiento" element={<TrainingPage />} />
                 <Route path="herramientas" element={<ToolsPage />} />
+                <Route path="canciones" element={<SongLabPage />} />
                 <Route path="progreso" element={<ProgressPage />} />
                 <Route path=":sectionId" element={<ModulePage />} />
                 <Route path="*" element={<NotFoundPage />} />

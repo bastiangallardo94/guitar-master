@@ -19,6 +19,7 @@ export function AppShell() {
     "/indice": "Índice completo",
     "/entrenamiento": "Entrenamiento",
     "/herramientas": "Herramientas",
+    "/canciones": "Canciones",
     "/progreso": "Progreso",
   };
   const staticPageLabel = staticPageLabels[location.pathname];

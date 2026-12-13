@@ -73,6 +73,14 @@ export function getSectionIndex(id: string | undefined): number {
   return sections.findIndex((section) => section.id === id);
 }
 
+/** Compact title for navigation: drops the subtitle after ":" and trailing parentheses. */
+export function shortTitle(section: SectionMeta): string {
+  return section.title
+    .split(":")[0]
+    .replace(/\s*\([^)]*\)\s*$/, "")
+    .trim();
+}
+
 export type ContentPart =
   | { kind: "html"; html: string }
   | { kind: "lab"; lab: LabId };

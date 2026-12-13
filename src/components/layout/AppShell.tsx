@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { ChevronRight, Menu, Moon, Search, Sun, X } from "lucide-react";
-import { getSection } from "../../lib/content";
+import { getSection, shortTitle } from "../../lib/content";
 import { useProgress, useTheme } from "../../lib/app-state";
 import { Sidebar } from "./Sidebar";
 import { SearchDialog } from "./SearchDialog";
@@ -108,7 +108,7 @@ export function AppShell() {
                     <span className="mr-1.5 hidden text-[var(--muted)] sm:inline">
                       {MODULE_LABELS[activeSection.id]}
                     </span>
-                    {activeSection.title.split(":")[0]}
+                    {shortTitle(activeSection)}
                   </span>
                 </>
               )}

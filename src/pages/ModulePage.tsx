@@ -16,6 +16,7 @@ import {
   getSection,
   getSectionIndex,
   sections,
+  shortTitle,
 } from "../lib/content";
 import { useProgress } from "../lib/app-state";
 import { ModuleArticle } from "../components/content/ModuleArticle";
@@ -56,12 +57,33 @@ export function ModulePage() {
       return;
     }
     const id = decodeURIComponent(location.hash.slice(1));
-    const timer = window.setTimeout(() => {
+    let cancelled = false;
+
+    const scrollToTarget = () => {
+      if (cancelled) return;
       const element = document.getElementById(id);
-      element?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!element) return;
+      const top = element.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
       setActiveHeading(id);
-    }, 90);
-    return () => window.clearTimeout(timer);
+    };
+
+    const timers = [
+      window.setTimeout(scrollToTarget, 0),
+      window.setTimeout(scrollToTarget, 180),
+      window.setTimeout(scrollToTarget, 500),
+    ];
+
+    document.fonts?.ready
+      .then(() => {
+        window.setTimeout(scrollToTarget, 60);
+      })
+      .catch(() => undefined);
+
+    return () => {
+      cancelled = true;
+      timers.forEach((timer) => window.clearTimeout(timer));
+    };
   }, [location.hash, section, tocItems]);
 
   useEffect(() => {
@@ -197,7 +219,7 @@ export function ModulePage() {
                   <span className="module-nav-label">
                     <ArrowLeft className="h-3.5 w-3.5" /> Anterior
                   </span>
-                  <span className="module-nav-title">{previous.title}</span>
+                  <span className="module-nav-title">{shortTitle(previous)}</span>
                   <span className="module-nav-meta">
                     {MODULE_LABELS[previous.id]} · {previous.readingMinutes} min
                   </span>
@@ -217,7 +239,7 @@ export function ModulePage() {
                   <span className="module-nav-label sm:justify-end">
                     Siguiente <ArrowRight className="h-3.5 w-3.5" />
                   </span>
-                  <span className="module-nav-title">{next.title}</span>
+                  <span className="module-nav-title">{shortTitle(next)}</span>
                   <span className="module-nav-meta">
                     {MODULE_LABELS[next.id]} · {next.readingMinutes} min
                   </span>

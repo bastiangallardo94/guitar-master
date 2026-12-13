@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ChevronDown, Guitar, Home, Search, CheckCircle2, Circle, ListTree } from "lucide-react";
-import { sections, MODULE_DESCRIPTIONS } from "../../lib/content";
+import { sections, MODULE_DESCRIPTIONS, shortTitle } from "../../lib/content";
 import { useProgress } from "../../lib/app-state";
 import { MODULE_ICONS, MODULE_LABELS } from "../module-icons";
 
@@ -143,7 +143,7 @@ export function Sidebar({
                           isActive ? "text-white" : "text-[var(--sidebar-ink)]"
                         }`}
                       >
-                        {section.title.split(":")[0]}
+                        {shortTitle(section)}
                       </span>
                       <span className="mt-0.5 block truncate text-[11px] leading-tight text-[var(--sidebar-muted)]">
                         {description}

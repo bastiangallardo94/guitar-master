@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Clock3, ListTree } from "lucide-react";
-import { MODULE_DESCRIPTIONS, sections } from "../lib/content";
+import { MODULE_DESCRIPTIONS, sections, shortTitle } from "../lib/content";
 import { useProgress } from "../lib/app-state";
 import { MODULE_ICONS, MODULE_LABELS } from "../components/module-icons";
 
@@ -66,7 +66,7 @@ export function IndexPage() {
                   </div>
                   <h2 className="mt-0.5 font-display text-lg font-semibold leading-snug text-[var(--ink)]">
                     <Link to={`/${section.id}`} className="hover:text-[var(--accent)]">
-                      {section.title.split(":")[0]}
+                      {shortTitle(section)}
                     </Link>
                   </h2>
                   <p className="mt-1 text-[12px] leading-relaxed text-[var(--muted)]">

@@ -187,7 +187,7 @@ export function NoteTrainer() {
 
       {mode === "quiz" ? (
         <div className="quiz-bar">
-          <div className={`quiz-feedback ${quizDone ? "success" : ""}`}>
+          <div className={`quiz-feedback ${quizDone ? "success" : ""}`} role="status" aria-live="polite">
             {wrong ? (
               <>
                 ❌ Cuerda <strong>{STRING_LABELS[wrong.string]}</strong>, traste{" "}

@@ -19,6 +19,7 @@ import {
   SECTION_CONTENT,
   manifest,
   sections,
+  shortTitle,
 } from "../lib/content";
 import { useProgress } from "../lib/app-state";
 import { MODULE_ICONS, MODULE_LABELS } from "../components/module-icons";
@@ -274,7 +275,7 @@ export function HomePage() {
                     </span>
                   </div>
                   <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-[var(--ink)]">
-                    {section.title.split(":")[0]}
+                    {shortTitle(section)}
                   </h3>
                   <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--muted)]">
                     {MODULE_DESCRIPTIONS[section.id]}
@@ -397,7 +398,7 @@ export function HomePage() {
                   {completedCount === total
                     ? "Vuelve al laboratorio y aplícalo"
                     : lastVisited
-                      ? `Continúa con ${sections.find((section) => section.id === lastVisited)?.title.split(":")[0]}`
+                      ? `Continúa con ${shortTitle(sections.find((section) => section.id === lastVisited) ?? sections[0])}`
                       : "Empieza por el método de los 4 pilares"}
                 </p>
               </div>

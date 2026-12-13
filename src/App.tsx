@@ -6,9 +6,11 @@ import { ModulePage } from "./pages/ModulePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
 export default function App() {
+  const basename = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+
   return (
     <AppProviders>
-      <BrowserRouter>
+      <BrowserRouter basename={basename}>
         <Routes>
           <Route element={<AppShell />}>
             <Route index element={<HomePage />} />

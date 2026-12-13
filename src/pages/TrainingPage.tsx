@@ -2,6 +2,7 @@ import { useSearchParams } from "react-router-dom";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
+  AudioLines,
   Ear,
   Repeat2,
   Target,
@@ -14,11 +15,13 @@ import { DailyWorkout } from "../components/tools/DailyWorkout";
 import { EarTrainer } from "../components/tools/EarTrainer";
 import { IntervalChallenge } from "../components/tools/IntervalChallenge";
 import { ReviewDeck } from "../components/tools/ReviewDeck";
+import { HarmonyEarTrainer } from "../components/tools/HarmonyEarTrainer";
 import { VolumeControl } from "../components/tools/VolumeControl";
 
 const VIEW_TABS = [
   { id: "rutina", label: "Rutina de hoy", icon: Timer },
   { id: "oido", label: "Oído", icon: Ear },
+  { id: "armonia", label: "Armonía", icon: AudioLines },
   { id: "retos", label: "Retos", icon: Target },
   { id: "repaso", label: "Repaso", icon: Repeat2 },
 ];
@@ -107,6 +110,9 @@ export function TrainingPage() {
 
       <TabPanel id="oido" active={view}>
         <EarTrainer />
+      </TabPanel>
+      <TabPanel id="armonia" active={view}>
+        <HarmonyEarTrainer />
       </TabPanel>
       <TabPanel id="retos" active={view}>
         <IntervalChallenge />

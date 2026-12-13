@@ -34,6 +34,7 @@ Aplicación web en React que convierte la guía **«Dominando el Mástil»** (in
 - **Rutina diaria con 4 ejercicios visuales**: notas, intervalo, escala y acorde del día, cada uno con su mapa en el mástil, audio y tarea concreta.
 - Marcar bloques, progreso diario y **registro automático de la sesión**.
 - **Entrenamiento auditivo** por intervalos (ascendente, descendente o armónico).
+- **Oído armónico**: calidades de acordes y progresiones comunes (I–V–vi–IV, ii–V–I, andaluza…).
 - **Reto de intervalos** con corrección automática en el mástil, pistas y **entrada MIDI** opcional.
 - **Repaso espaciado** con algoritmo SM-2.
 

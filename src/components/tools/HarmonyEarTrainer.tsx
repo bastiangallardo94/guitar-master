@@ -7,13 +7,13 @@ import { LabField, LabShell } from "../labs/LabUI";
 type Mode = "chords" | "progressions";
 
 const CHORD_TYPES = [
-  { id: "maj", label: "Mayor", intervals: [0, 4, 7] },
-  { id: "min", label: "Menor", intervals: [0, 3, 7] },
-  { id: "dim", label: "Disminuido", intervals: [0, 3, 6] },
-  { id: "aug", label: "Aumentado", intervals: [0, 4, 8] },
-  { id: "maj7", label: "Maj7", intervals: [0, 4, 7, 11] },
-  { id: "min7", label: "m7", intervals: [0, 3, 7, 10] },
-  { id: "dom7", label: "Dominante 7", intervals: [0, 4, 7, 10] },
+  { id: "maj", label: "Mayor", formula: "R · 3 · 5", intervals: [0, 4, 7] },
+  { id: "min", label: "Menor", formula: "R · b3 · 5", intervals: [0, 3, 7] },
+  { id: "dim", label: "Disminuido", formula: "R · b3 · b5", intervals: [0, 3, 6] },
+  { id: "aug", label: "Aumentado", formula: "R · 3 · #5", intervals: [0, 4, 8] },
+  { id: "maj7", label: "Maj7", formula: "R · 3 · 5 · 7", intervals: [0, 4, 7, 11] },
+  { id: "min7", label: "m7", formula: "R · b3 · 5 · b7", intervals: [0, 3, 7, 10] },
+  { id: "dom7", label: "Dominante 7", formula: "R · 3 · 5 · b7", intervals: [0, 4, 7, 10] },
 ] as const;
 
 const PROGRESSIONS = [
@@ -188,9 +188,7 @@ export function HarmonyEarTrainer() {
                 disabled={Boolean(answer)}
               >
                 <span className="ear-answer-short">{item.label}</span>
-                <span className="ear-answer-name">
-                  {item.intervals.map((value) => `${value}`).join(" - ")}
-                </span>
+                <span className="ear-answer-name">{item.formula}</span>
               </button>
             ))
           : PROGRESSIONS.map((item) => (

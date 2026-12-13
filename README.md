@@ -93,6 +93,8 @@ El repositorio incluye `.github/workflows/deploy.yml`. En cada push a `main`:
 
 Recuerda activar **Settings → Pages → Source: GitHub Actions** si es la primera vez. Para otro dominio o subcarpeta, cambia `BASE_PATH` (o usa `/` en la raíz).
 
+> Nota: GitHub Pages no permite reescrituras SPA reales. Los enlaces profundos (`/mod4`) funcionan porque `404.html` es una copia de la app, pero la respuesta HTTP puede ser 404 antes de que React tome el control. Si necesitas URLs limpias con estado 200, despliega en Netlify o Vercel: ya hay `_redirects` y `vercel.json` preparados para ello.
+
 ## Próximos pasos
 
 Las propuestas de librerías y funcionalidades (audio, metrónomo, PWA, cuentas, ejercicios con corrección automática, etc.) están en [`PROPUESTAS.md`](./PROPUESTAS.md).

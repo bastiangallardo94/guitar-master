@@ -70,7 +70,8 @@ Propuestas:
   - **Playwright** para los flujos de laboratorios, búsqueda, progreso y navegación.
 - **Accesibilidad**: navegación por teclado del diapasón (hoy los botones de nota son accesibles; el mástil del quiz usa clics). Añadir `aria-live` al feedback y celdas enfocables.
 - **Analítica privacy-first** (Plausible/Umami) para saber qué módulos se completan y dónde se abandona.
-- **Internacionalización de notación**: sosteneridos/bemoles, latino/americano y cifrado inglés/español.
+- **Internacionalización de notación**: sostenidos/bemoles, latino/americano y cifrado inglés/español.
+- **Ortografía enharmónica contextual**: hoy se usa una tabla fija de nombres (p. ej. `Ab` en vez de `G#` al mostrar La Mayor). Un pequeño motor de deletreo por tonalidad haría los diagramas y fórmulas más correctos sin cambiar la lógica de intervalos.
 - **Compartir progreso** con una tarjeta Open Graph generada (`satori` + `resvg`) para redes.
 
 ## 6. Orden sugerido de implementación

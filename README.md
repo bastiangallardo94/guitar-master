@@ -154,6 +154,3 @@ Recuerda activar **Settings → Pages → Source: GitHub Actions** si es la prim
 
 > Nota: GitHub Pages no permite reescrituras SPA reales. Los enlaces profundos (`/mod4`) funcionan porque `404.html` es una copia de la app, pero la respuesta HTTP puede ser 404 antes de que React tome el control. Si necesitas URLs limpias con estado 200, despliega en Netlify o Vercel: ya hay `_redirects` y `vercel.json` preparados. La PWA, una vez instalada, también sirve las rutas desde caché.
 
-## Estado de las propuestas
-
-En [`PROPUESTAS.md`](./PROPUESTAS.md) está el detalle de lo implementado y de lo que queda pendiente por depender de servicios externos (cuentas/sincronización con Supabase, analítica con cuenta propia, notación con alphaTab/VexFlow, i18n completa).

@@ -39,6 +39,7 @@ interface FretboardProps {
   numFrets?: number;
   ariaLabel?: string;
   className?: string;
+  compact?: boolean;
 }
 
 const LEFT_PAD = 50;
@@ -61,6 +62,7 @@ export function Fretboard({
   numFrets = NUM_FRETS,
   ariaLabel = "Diapasón de guitarra",
   className = "",
+  compact = false,
 }: FretboardProps) {
   const id = useId().replace(/:/g, "");
   const width = LEFT_PAD + numFrets * FRET_W + RIGHT_PAD;
@@ -79,7 +81,7 @@ export function Fretboard({
   ];
 
   return (
-    <div className={`fretboard-scroll ${className}`}>
+    <div className={`fretboard-scroll ${compact ? "fretboard-compact" : ""} ${className}`}>
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className="fretboard-svg"

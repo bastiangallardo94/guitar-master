@@ -14,7 +14,8 @@ Aplicación web en React que convierte la guía **«Dominando el Mástil»** (in
 - **Tabla de contenido por página** con seguimiento de scroll.
 - **Búsqueda local** en todo el contenido (`⌘K` / `Ctrl K`), sin backend.
 - **Compartir** cualquier capítulo con enlace profundo.
-- **Impresión / PDF** con estilos de impresión y **copiar tablaturas** con un clic.
+- **Tablaturas interactivas**: componente con reproducción nota a nota, copia y resaltado.
+- **Impresión / PDF** con estilos de impresión.
 
 ### Laboratorios interactivos
 
@@ -25,15 +26,21 @@ Aplicación web en React que convierte la guía **«Dominando el Mástil»** (in
 - Laboratorio libre del mástil con 18 patrones (Módulo 7).
 - **Sesión guiada de 30 minutos** integrada en el Módulo 6.
 
-### Audio y entrenamiento (`/entrenamiento`)
+### Entrenamiento diario (`/entrenamiento`)
 
-- **Audio real con Tone.js**: clic en cualquier nota del diapasón, intervalos, escalas, acordes y progresiones.
-- **Metrónomo** con BPM, acentos, compases y tap tempo.
-- **Drone armónico** con tónica sola o tónica + quinta.
-- **Afinador cromático** con micrófono, detección de nota y cents.
+- **Rutina diaria con 4 ejercicios visuales**: notas, intervalo, escala y acorde del día, cada uno con su mapa en el mástil, audio y tarea concreta.
+- Marcar bloques, progreso diario y **registro automático de la sesión**.
 - **Entrenamiento auditivo** por intervalos (ascendente, descendente o armónico).
 - **Reto de intervalos** con corrección automática en el mástil, pistas y **entrada MIDI** opcional.
 - **Repaso espaciado** con algoritmo SM-2.
+
+### Herramientas (`/herramientas`)
+
+- **Afinador cromático** con micrófono, detección de nota y cents.
+- **Metrónomo** con BPM, acentos, compases y tap tempo.
+- **Drone armónico** con tónica sola o tónica + quinta.
+- **Mástiles con filtros**: escalas, tríadas, arpegios, inversiones y campo armónico, con etiquetas de intervalos/notas, juegos de cuerdas, audio y guardado de voicings.
+- **Audio real con Tone.js** en todos los diapasones y herramientas.
 
 ### Progreso (`/progreso`)
 
@@ -104,10 +111,10 @@ src/lib/midi.ts                 Entrada MIDI opcional
 src/lib/app-state.tsx           Progreso de capítulos y tema (localStorage)
 src/components/fretboard/       Renderizador SVG reutilizable del diapasón
 src/components/labs/            Laboratorios interactivos
-src/components/tools/           Metrónomo, drone, afinador, oído, retos y repaso
+src/components/tools/           Rutina diaria, metrónomo, drone, afinador, oído, retos y repaso
 src/components/content/         Render del contenido y montaje de laboratorios
 src/components/layout/          Shell, sidebar, topbar y búsqueda
-src/pages/                      Inicio, módulo, índice, entrenamiento, progreso y 404
+src/pages/                      Inicio, módulo, índice, entrenamiento, herramientas, progreso y 404
 ```
 
 ## Cómo se mantiene el contenido

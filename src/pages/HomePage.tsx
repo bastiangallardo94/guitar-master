@@ -7,6 +7,7 @@ import {
   Dumbbell,
   Ear,
   FlaskConical,
+  Gauge,
   Guitar,
   Layers,
   ListTree,
@@ -17,6 +18,7 @@ import {
   Repeat2,
   Sparkles,
   Target,
+  Wrench,
 } from "lucide-react";
 import {
   MODULE_DESCRIPTIONS,
@@ -368,7 +370,7 @@ export function HomePage() {
             </p>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-3">
             <Link to="/entrenamiento" className="tool-home-card group">
               <div className="flex items-start justify-between gap-3">
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-[var(--accent)] text-[#1c1208]">
@@ -382,13 +384,37 @@ export function HomePage() {
                 Entrenamiento
               </h3>
               <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--muted)]">
-                Sesión guiada de 30 minutos, metrónomo, drone, afinador, oído y repaso.
+                Rutina diaria con cuatro ejercicios visuales, oído, retos y repaso espaciado.
               </p>
               <div className="mt-4 flex flex-wrap gap-3 text-[11px] text-[var(--muted)]">
                 <span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" /> Hoy {Math.round(todayMinutes)} min</span>
                 <span className="inline-flex items-center gap-1"><Repeat2 className="h-3.5 w-3.5" /> {dueReviewCount} repasos</span>
-                <span className="inline-flex items-center gap-1"><Mic className="h-3.5 w-3.5" /> Afinador</span>
                 <span className="inline-flex items-center gap-1"><Ear className="h-3.5 w-3.5" /> Oído</span>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent)]">
+                Abrir entrenamiento <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+
+            <Link to="/herramientas" className="tool-home-card group">
+              <div className="flex items-start justify-between gap-3">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[var(--surface-2)] text-[var(--accent)]">
+                  <Wrench className="h-5 w-5" />
+                </span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+                  Práctica
+                </span>
+              </div>
+              <h3 className="mt-4 font-display text-xl font-semibold text-[var(--ink)]">
+                Herramientas
+              </h3>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--muted)]">
+                Afinador, metrónomo, drone y mástiles con filtros de escalas, tríadas e inversiones.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3 text-[11px] text-[var(--muted)]">
+                <span className="inline-flex items-center gap-1"><Mic className="h-3.5 w-3.5" /> Afinador</span>
+                <span className="inline-flex items-center gap-1"><Gauge className="h-3.5 w-3.5" /> Tempo</span>
+                <span className="inline-flex items-center gap-1"><Layers className="h-3.5 w-3.5" /> Mástil</span>
               </div>
               <span className="mt-4 inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent)]">
                 Abrir herramientas <ArrowRight className="h-3.5 w-3.5" />

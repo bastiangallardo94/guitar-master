@@ -18,6 +18,7 @@ export function AppShell() {
   const staticPageLabels: Record<string, string> = {
     "/indice": "Índice completo",
     "/entrenamiento": "Entrenamiento",
+    "/herramientas": "Herramientas",
     "/progreso": "Progreso",
   };
   const staticPageLabel = staticPageLabels[location.pathname];

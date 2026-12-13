@@ -194,6 +194,26 @@ export async function playTabNote(
   await playNoteAt(string, fret, "8n");
 }
 
+export async function playTabSequence(
+  notes: { string: number; fret: number }[],
+  stepSeconds = 0.32,
+): Promise<void> {
+  if (notes.length === 0) return;
+  try {
+    const { Tone, synth: instrument } = await getSynth();
+    const now = Tone.now() + 0.05;
+    notes.forEach((note, index) => {
+      instrument.triggerAttackRelease(
+        midiToNote(midiForPosition(note.string, note.fret)),
+        "8n",
+        now + index * stepSeconds,
+      );
+    });
+  } catch {
+    /* ignore */
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Metronome                                                          */
 /* ------------------------------------------------------------------ */

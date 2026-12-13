@@ -1,4 +1,13 @@
-import { lazy, Suspense, useEffect, useRef, type ComponentType, type LazyExoticComponent } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  type ComponentType,
+  type LazyExoticComponent,
+} from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { Tablature } from "./Tablature";
 import { splitContent, SECTION_CONTENT, type LabId } from "../../lib/content";
 
 const LABS: Record<LabId, LazyExoticComponent<ComponentType>> = {
@@ -37,6 +46,11 @@ function HtmlBlock({ html }: { html: string }) {
     const container = ref.current;
     if (!container) return;
 
+    // The content is static HTML. Resetting it on every run keeps the effect
+    // idempotent under React StrictMode while allowing us to mount React tab
+    // components inside the original nested markup (e.g. inside a box).
+    container.innerHTML = html;
+
     // Wrap wide tables so they can scroll on small screens.
     container.querySelectorAll("table").forEach((table) => {
       if (table.parentElement?.classList.contains("table-wrap")) return;
@@ -46,43 +60,30 @@ function HtmlBlock({ html }: { html: string }) {
       wrapper.appendChild(table);
     });
 
-    // Add a copy button to every tab block.
+    const roots: Root[] = [];
+    const mounts: HTMLElement[] = [];
     container.querySelectorAll<HTMLPreElement>("pre.tab").forEach((pre) => {
-      if (pre.parentElement?.classList.contains("tab-wrap")) return;
-      const wrapper = document.createElement("div");
-      wrapper.className = "tab-wrap";
-      pre.parentNode?.insertBefore(wrapper, pre);
-      wrapper.appendChild(pre);
-
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "copy-tab-btn";
-      button.textContent = "Copiar";
-      button.setAttribute("aria-label", "Copiar tablatura");
-      button.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(pre.textContent ?? "");
-          button.textContent = "¡Copiado!";
-          button.classList.add("copied");
-          window.setTimeout(() => {
-            button.textContent = "Copiar";
-            button.classList.remove("copied");
-          }, 1600);
-        } catch {
-          button.textContent = "No disponible";
-        }
-      });
-      wrapper.appendChild(button);
+      const text = pre.textContent ?? "";
+      const mount = document.createElement("div");
+      mount.className = "tab-mount";
+      pre.replaceWith(mount);
+      const root = createRoot(mount);
+      root.render(<Tablature text={text} />);
+      roots.push(root);
+      mounts.push(mount);
     });
+
+    return () => {
+      // Unmounting synchronously during another render triggers a React warning.
+      // Detach the containers first and let the roots unmount on the next tick.
+      mounts.forEach((mount) => mount.remove());
+      window.setTimeout(() => {
+        roots.forEach((root) => root.unmount());
+      }, 0);
+    };
   }, [html]);
 
-  return (
-    <div
-      ref={ref}
-      className="prose-guide"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
+  return <div ref={ref} className="prose-guide" />;
 }
 
 export function ModuleArticle({ sectionId }: { sectionId: string }) {

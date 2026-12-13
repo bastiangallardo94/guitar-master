@@ -29,12 +29,20 @@ export interface PracticeGoals {
   weeklySessions: number;
 }
 
+export interface DailyState {
+  date: string;
+  completed: string[];
+  finished: boolean;
+  loggedMinutes: number;
+}
+
 interface PracticeData {
   sessions: PracticeSession[];
   reviews: Record<string, ReviewState>;
   goals: PracticeGoals;
   savedVoicings: SavedVoicing[];
   earStats: { correct: number; total: number };
+  daily: DailyState;
 }
 
 interface PracticeContextValue extends PracticeData {
@@ -44,7 +52,11 @@ interface PracticeContextValue extends PracticeData {
   saveVoicing: (voicing: Omit<SavedVoicing, "id" | "createdAt">) => void;
   removeVoicing: (id: string) => void;
   setGoals: (goals: PracticeGoals) => void;
+  toggleDailyBlock: (blockId: string) => void;
+  finishDailyWorkout: (minutes: number) => void;
+  resetDaily: () => void;
   resetPractice: () => void;
+  daily: DailyState;
   totalMinutes: number;
   totalSessions: number;
   todayMinutes: number;
@@ -61,6 +73,7 @@ const DEFAULT_DATA: PracticeData = {
   goals: { weeklyMinutes: 90, weeklySessions: 5 },
   savedVoicings: [],
   earStats: { correct: 0, total: 0 },
+  daily: { date: "", completed: [], finished: false, loggedMinutes: 0 },
 };
 
 const PracticeContext = createContext<PracticeContextValue | null>(null);
@@ -96,6 +109,15 @@ function readPractice(): PracticeData {
         correct: parsed.earStats?.correct ?? 0,
         total: parsed.earStats?.total ?? 0,
       },
+      daily:
+        parsed.daily && typeof parsed.daily === "object"
+          ? {
+              date: parsed.daily.date ?? "",
+              completed: Array.isArray(parsed.daily.completed) ? parsed.daily.completed : [],
+              finished: Boolean(parsed.daily.finished),
+              loggedMinutes: parsed.daily.loggedMinutes ?? 0,
+            }
+          : DEFAULT_DATA.daily,
     };
   } catch {
     return DEFAULT_DATA;
@@ -180,12 +202,56 @@ export function PracticeProvider({ children }: { children: ReactNode }) {
     setData((current) => ({ ...current, goals }));
   }, []);
 
+  const toggleDailyBlock = useCallback((blockId: string) => {
+    setData((current) => {
+      const today = localDateKey();
+      const base: DailyState =
+        current.daily.date === today
+          ? current.daily
+          : { date: today, completed: [], finished: false, loggedMinutes: 0 };
+      const completed = base.completed.includes(blockId)
+        ? base.completed.filter((id) => id !== blockId)
+        : [...base.completed, blockId];
+      return { ...current, daily: { ...base, completed } };
+    });
+  }, []);
+
+  const finishDailyWorkout = useCallback(
+    (minutes: number) => {
+      const today = localDateKey();
+      if (data.daily.date === today && data.daily.finished) return;
+      logSession(minutes, "guided", "Entrenamiento diario");
+      setData((current) => {
+        const base: DailyState =
+          current.daily.date === today
+            ? current.daily
+            : { date: today, completed: [], finished: false, loggedMinutes: 0 };
+        return {
+          ...current,
+          daily: { ...base, finished: true, loggedMinutes: minutes },
+        };
+      });
+    },
+    [data.daily, logSession],
+  );
+
+  const resetDaily = useCallback(() => {
+    setData((current) => ({
+      ...current,
+      daily: { date: localDateKey(), completed: [], finished: false, loggedMinutes: 0 },
+    }));
+  }, []);
+
   const resetPractice = useCallback(() => {
     setData(DEFAULT_DATA);
   }, []);
 
   const value = useMemo<PracticeContextValue>(() => {
     const today = localDateKey();
+    const daily: DailyState =
+      data.daily.date === today
+        ? data.daily
+        : { date: today, completed: [], finished: false, loggedMinutes: 0 };
     const todayMinutes = data.sessions
       .filter((session) => session.date === today)
       .reduce((total, session) => total + session.minutes, 0);
@@ -232,7 +298,11 @@ export function PracticeProvider({ children }: { children: ReactNode }) {
       saveVoicing,
       removeVoicing,
       setGoals,
+      toggleDailyBlock,
+      finishDailyWorkout,
+      resetDaily,
       resetPractice,
+      daily,
       totalMinutes,
       totalSessions: data.sessions.length,
       todayMinutes,
@@ -253,6 +323,9 @@ export function PracticeProvider({ children }: { children: ReactNode }) {
     saveVoicing,
     removeVoicing,
     setGoals,
+    toggleDailyBlock,
+    finishDailyWorkout,
+    resetDaily,
     resetPractice,
   ]);
 

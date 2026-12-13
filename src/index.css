@@ -792,6 +792,201 @@ input {
   color: #6ee7b7;
 }
 
+/* Interactive tablature */
+.tab-mount {
+  margin: 1.25rem 0;
+}
+
+.tab-component {
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid #243247;
+  background:
+    radial-gradient(circle at 100% 0, rgba(251, 146, 60, 0.09), transparent 38%),
+    linear-gradient(160deg, #0b1220, #080d16);
+  box-shadow: 0 18px 45px rgba(8, 13, 22, 0.2);
+  color: #e2e8f0;
+}
+
+.tab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  padding: 9px 12px;
+}
+
+.tab-toolbar-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tab-badge {
+  border-radius: 999px;
+  border: 1px solid rgba(251, 146, 60, 0.35);
+  background: rgba(251, 146, 60, 0.12);
+  padding: 2px 7px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fdba74;
+}
+
+.tab-meta {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: #94a3b8;
+}
+
+.tab-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.tab-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #cbd5e1;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.tab-action:hover:not(:disabled) {
+  border-color: rgba(251, 146, 60, 0.5);
+  background: rgba(251, 146, 60, 0.12);
+  color: #fff7ed;
+}
+
+.tab-action:disabled {
+  opacity: 0.75;
+}
+
+.tab-body {
+  overflow-x: auto;
+  padding: 12px 12px 6px;
+  scrollbar-color: #334155 transparent;
+}
+
+.tab-body-inner {
+  min-width: 500px;
+}
+
+.tab-caption {
+  margin: 4px 0 6px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #94a3b8;
+  white-space: pre-wrap;
+}
+
+.tab-system {
+  padding: 2px 0 6px;
+}
+
+.tab-system + .tab-system {
+  margin-top: 8px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.18);
+  padding-top: 10px;
+}
+
+.tab-system-label {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.tab-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 1.5em;
+}
+
+.tab-string-label {
+  width: 1.1ch;
+  flex-shrink: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #fdba74;
+}
+
+.tab-row-line {
+  display: block;
+  white-space: pre;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  color: #94a3b8;
+}
+
+.tab-pipe {
+  color: #475569;
+}
+
+.tab-fret {
+  color: #fbbf24;
+  cursor: pointer;
+  border-radius: 3px;
+  background: linear-gradient(
+    transparent 18%,
+    rgba(251, 146, 60, 0.2) 18%,
+    rgba(251, 146, 60, 0.2) 82%,
+    transparent 82%
+  );
+  transition:
+    color 120ms ease,
+    background 120ms ease;
+}
+
+.tab-fret:hover,
+.tab-fret:focus-visible {
+  color: #111827;
+  background: #fbbf24;
+  outline: none;
+}
+
+.tab-hint {
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  padding: 7px 12px 9px;
+  font-size: 9.5px;
+  color: #64748b;
+}
+
+.tab-fallback {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tab-fallback pre {
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
 /* Fretboard */
 .fretboard-scroll {
   overflow-x: auto;
@@ -805,6 +1000,10 @@ input {
   width: 100%;
   min-width: 620px;
   height: auto;
+}
+
+.fretboard-compact .fretboard-svg {
+  min-width: 0;
 }
 
 .fretboard-hit {
@@ -1562,8 +1761,308 @@ input {
 }
 
 /* ------------------------------------------------------------------ */
+/* Tabs                                                                */
+/* ------------------------------------------------------------------ */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  padding: 4px;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--muted);
+  transition:
+    background 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.tab-btn:hover {
+  color: var(--ink);
+}
+
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.09);
+}
+
+.dark .tab-btn.active {
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.tab-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Daily workout                                                       */
+/* ------------------------------------------------------------------ */
+
+.daily-workout {
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 100% 0, var(--accent-soft), transparent 32%),
+    var(--surface);
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.daily-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.daily-score {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  padding: 10px 12px;
+}
+
+.daily-ring {
+  position: relative;
+  width: 48px;
+  height: 48px;
+}
+
+.daily-ring svg {
+  width: 48px;
+  height: 48px;
+}
+
+.daily-ring span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.daily-progress-track {
+  height: 6px;
+  overflow: hidden;
+  margin: 14px 0;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.daily-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #f59e0b);
+  transition: width 300ms ease;
+}
+
+.daily-finished-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(5, 150, 105, 0.35);
+  background: color-mix(in srgb, #059669 7%, var(--surface));
+  padding: 10px 12px;
+  color: #047857;
+}
+
+.dark .daily-finished-banner {
+  color: #6ee7b7;
+}
+
+.daily-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 1000px) {
+  .daily-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.daily-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 13px;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    opacity 160ms ease;
+}
+
+.daily-card.done {
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+.daily-card.locked {
+  opacity: 0.88;
+}
+
+.daily-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.daily-block-badge {
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: var(--muted);
+}
+
+.daily-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 3px 7px;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--muted);
+  transition:
+    border-color 140ms ease,
+    background 140ms ease,
+    color 140ms ease;
+}
+
+.daily-done:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.daily-done.active {
+  border-color: rgba(5, 150, 105, 0.4);
+  background: rgba(5, 150, 105, 0.1);
+  color: #047857;
+}
+
+.dark .daily-done.active {
+  color: #6ee7b7;
+}
+
+.daily-done:disabled {
+  cursor: default;
+}
+
+.daily-tag {
+  margin-top: 9px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.daily-title {
+  margin-top: 1px;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.daily-focus {
+  margin-top: 4px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.daily-board {
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.daily-board .fretboard-scroll {
+  margin: 0;
+}
+
+.daily-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+
+.daily-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+/* ------------------------------------------------------------------ */
 /* Training tools                                                      */
 /* ------------------------------------------------------------------ */
+
+.volume-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 6px 9px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.volume-control input {
+  width: 84px;
+  accent-color: var(--accent);
+}
+
+.volume-control.compact input {
+  width: 64px;
+}
 
 .tool-hint {
   margin-top: 10px;
@@ -2329,8 +2828,39 @@ input[type="range"] {
   .prose-guide .box,
   .prose-guide .diagram-card,
   .prose-guide .table-wrap,
-  .lab-panel {
+  .lab-panel,
+  .tab-component {
     break-inside: avoid;
+  }
+
+  .tab-component {
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #111;
+    box-shadow: none;
+  }
+
+  .tab-toolbar {
+    border-color: #ddd;
+  }
+
+  .tab-badge,
+  .tab-action {
+    border-color: #ccc;
+    background: #fff;
+    color: #333;
+  }
+
+  .tab-row-line,
+  .tab-caption,
+  .tab-meta,
+  .tab-hint {
+    color: #333;
+  }
+
+  .tab-fret {
+    color: #92400e;
+    background: none;
   }
 
   .lab-panel {

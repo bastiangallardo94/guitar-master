@@ -14,6 +14,9 @@
 | Entrenamiento auditivo de intervalos | ✅ Implementado |
 | Retos de intervalos con corrección automática y pistas | ✅ Implementado |
 | Entrada MIDI opcional | ✅ Implementado |
+| Rutina diaria con 4 ejercicios visuales y registro de sesión | ✅ Implementado |
+| Página de Herramientas con afinador, metrónomo, drone y mástiles filtrables | ✅ Implementado |
+| Tablaturas interactivas con reproducción y copia | ✅ Implementado |
 | Sesión guiada de 30 minutos y registro de sesiones | ✅ Implementado |
 | Racha, historial, estadísticas y objetivos semanales | ✅ Implementado |
 | Repetición espaciada SM-2 | ✅ Implementado |

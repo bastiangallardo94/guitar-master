@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   BookOpenText,
   ExternalLink,
@@ -17,6 +17,8 @@ import {
   transposeChordText,
 } from "../lib/chordpro";
 import { transposeChordSymbol } from "../lib/song-analysis";
+import { Tablature } from "../components/content/Tablature";
+import { importSongbookSongToSongLab } from "../lib/songbook-bridge";
 
 function ChordLyricLine({
   chordPro,
@@ -80,6 +82,7 @@ function InstrumentalLine({ text, semitones }: { text: string; semitones: number
 }
 
 function SongSheet({ song }: { song: SongbookSong }) {
+  const navigate = useNavigate();
   const [transpose, setTranspose] = useState(0);
   const [autoScroll, setAutoScroll] = useState(false);
   const [speed, setSpeed] = useState(2);
@@ -99,6 +102,11 @@ function SongSheet({ song }: { song: SongbookSong }) {
   }, [autoScroll, speed]);
 
   const transposedKey = transpose ? transposeChordSymbol(song.key, transpose) : song.key;
+
+  const analyzeInSongLab = () => {
+    const imported = importSongbookSongToSongLab(song);
+    navigate(`/canciones?song=${encodeURIComponent(imported.id)}`);
+  };
 
   return (
     <article className="songbook-sheet">
@@ -216,9 +224,9 @@ function SongSheet({ song }: { song: SongbookSong }) {
           <button type="button" className="action-btn" onClick={() => window.print()}>
             <Printer className="h-3.5 w-3.5" /> Imprimir
           </button>
-          <Link to="/canciones" className="action-btn">
+          <button type="button" className="action-btn" onClick={analyzeInSongLab}>
             <BookOpenText className="h-3.5 w-3.5" /> Analizar en Song Lab
-          </Link>
+          </button>
         </div>
       </div>
 
@@ -243,6 +251,16 @@ function SongSheet({ song }: { song: SongbookSong }) {
                     text={line.text}
                     semitones={transpose}
                   />
+                );
+              }
+              if (line.type === "tab") {
+                return (
+                  <div key={`${section.id}-tab-${index}`} className="songbook-tab-block">
+                    {line.caption && (
+                      <p className="songbook-tab-caption">{line.caption}</p>
+                    )}
+                    <Tablature text={line.text} />
+                  </div>
                 );
               }
               return (

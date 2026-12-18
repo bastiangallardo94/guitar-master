@@ -12,7 +12,8 @@ Aplicación web en React que convierte la guía **«Dominando el Mástil»** (in
 - **Índice lateral jerárquico** con apartados desplegables.
 - **Índice completo** (`/indice`) con todos los capítulos y sus apartados en una vista.
 - **Song Lab** (`/canciones`): biblioteca de canciones, chart por secciones, tonalidad automática o forzada, grados romanos, funciones, cadencias, excepciones, escala sugerida, capo, transposición, audio y chart imprimible.
-- **Cancionero** (`/cancionero`): las canciones que estamos tocando con letra, acordes alineados por palabra, transporte, auto-scroll, impresión y enlace directo a YouTube. Incluye Trátame Suavemente, Escapar, La Calle es su Lugar (Ana) y Quién Fuera.
+- **Cancionero** (`/cancionero`): las canciones que estamos tocando con letra, acordes alineados por palabra, tablaturas interactivas, transporte, auto-scroll, impresión y enlace directo a YouTube. Incluye Trátame Suavemente, Escapar, La Calle es su Lugar (Ana) —con tabs de intro, bajada, solo y break— y Quién Fuera.
+- **Cancionero → Song Lab**: cada canción se puede importar a Song Lab para analizar tonalidad, grados, funciones, cadencias y excepciones; el enlace queda en `?song=songbook-…` y permite volver al cancionero.
 - **Tabla de contenido por página** con seguimiento de scroll.
 - **Búsqueda local** en todo el contenido (`⌘K` / `Ctrl K`), sin backend.
 - **Compartir** cualquier capítulo con enlace profundo.
@@ -114,7 +115,8 @@ src/lib/tuner.ts                Detección de pitch con micrófono
 src/lib/song-analysis.ts        Parser de acordes, tonalidad, grados, funciones y excepciones
 src/lib/songs.ts                Biblioteca local de canciones y ejemplos
 src/lib/chordpro.ts             Parser de letras con acordes [C] y transposición
-src/data/songbook.ts            Cancionero: letras, acordes, secciones y YouTube
+src/data/songbook.ts            Cancionero: letras, acordes, tabs, secciones y YouTube
+src/lib/songbook-bridge.ts      Conversión de una canción del cancionero a Song Lab
 src/lib/practice.tsx            Sesiones, rachas, objetivos, repasos y voicings
 src/lib/srs.ts                  Algoritmo de repetición espaciada
 src/lib/midi.ts                 Entrada MIDI opcional

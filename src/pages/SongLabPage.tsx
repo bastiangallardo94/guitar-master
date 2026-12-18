@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowLeftRight,
   Music2,
@@ -23,6 +24,7 @@ import {
 import { createBlankSong, loadSongs, saveSongs } from "../lib/songs";
 import { NOTE_NAMES } from "../lib/music";
 import { playProgression } from "../lib/audio";
+import { songbookIdFromSongLab } from "../lib/songbook-bridge";
 
 const MODES: { id: KeyMode; label: string }[] = [
   { id: "major", label: "Mayor" },
@@ -36,13 +38,37 @@ function KeyBadge({ label }: { label: string }) {
 }
 
 export function SongLabPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedSongId = searchParams.get("song");
   const [songs, setSongs] = useState<Song[]>(() => loadSongs());
-  const [activeId, setActiveId] = useState<string>(() => songs[0]?.id ?? "");
+  const [activeId, setActiveId] = useState<string>(() =>
+    requestedSongId && songs.some((song) => song.id === requestedSongId)
+      ? requestedSongId
+      : songs[0]?.id ?? "",
+  );
   const activeSong = songs.find((song) => song.id === activeId) ?? songs[0];
+  const songbookId = activeSong ? songbookIdFromSongLab(activeSong.id) : null;
 
   useEffect(() => {
     saveSongs(songs);
   }, [songs]);
+
+  useEffect(() => {
+    if (
+      requestedSongId &&
+      requestedSongId !== activeId &&
+      songs.some((song) => song.id === requestedSongId)
+    ) {
+      setActiveId(requestedSongId);
+    }
+  }, [requestedSongId, activeId, songs]);
+
+  const selectSong = (id: string) => {
+    setActiveId(id);
+    const next = new URLSearchParams(searchParams);
+    next.set("song", id);
+    setSearchParams(next, { replace: true });
+  };
 
   const analysis = useMemo(
     () =>
@@ -98,7 +124,7 @@ export function SongLabPage() {
   const newSong = () => {
     const song = createBlankSong();
     setSongs((current) => [song, ...current]);
-    setActiveId(song.id);
+    selectSong(song.id);
   };
 
   const deleteSong = () => {
@@ -108,11 +134,11 @@ export function SongLabPage() {
     if (remaining.length === 0) {
       const blank = createBlankSong();
       setSongs([blank]);
-      setActiveId(blank.id);
+      selectSong(blank.id);
       return;
     }
     setSongs(remaining);
-    setActiveId(remaining[0].id);
+    selectSong(remaining[0].id);
   };
 
   const transpose = (semitones: number) => {
@@ -170,6 +196,14 @@ export function SongLabPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          {songbookId && (
+            <Link
+              to={`/cancionero?song=${encodeURIComponent(songbookId)}`}
+              className="action-btn"
+            >
+              Ver en Cancionero
+            </Link>
+          )}
           <button type="button" className="action-btn" onClick={newSong}>
             <Plus className="h-3.5 w-3.5" /> Nueva canción
           </button>
@@ -198,7 +232,7 @@ export function SongLabPage() {
                   key={song.id}
                   type="button"
                   className={`song-library-item ${song.id === activeSong.id ? "active" : ""}`}
-                  onClick={() => setActiveId(song.id)}
+                  onClick={() => selectSong(song.id)}
                 >
                   <span className="min-w-0 flex-1 text-left">
                     <span className="block truncate text-[12px] font-semibold text-[var(--ink)]">

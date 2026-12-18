@@ -1,7 +1,8 @@
 export type SongbookLine =
   | { type: "lyric"; chordPro: string }
   | { type: "chords"; text: string }
-  | { type: "note"; text: string };
+  | { type: "note"; text: string }
+  | { type: "tab"; text: string; caption?: string };
 
 export interface SongbookSection {
   id: string;
@@ -28,6 +29,11 @@ export interface SongbookSong {
 const lyric = (chordPro: string): SongbookLine => ({ type: "lyric", chordPro });
 const chords = (text: string): SongbookLine => ({ type: "chords", text });
 const note = (text: string): SongbookLine => ({ type: "note", text });
+const tab = (text: string, caption?: string): SongbookLine => ({
+  type: "tab",
+  text: text.trim(),
+  caption,
+});
 
 export const SONGBOOK_SONGS: SongbookSong[] = [
   {
@@ -232,13 +238,22 @@ export const SONGBOOK_SONGS: SongbookSong[] = [
     notes: [
       "Chart basado en el PDF para el pre-estribillo y el estribillo; los versos usan Bm–A–Em–F#m.",
       "El PDF llama “Pre-Estribillo” al bloque de A7sus4 / G/A; aquí se mantiene esa armonía.",
+      "Incluye tablaturas de riff de intro, bajada del estribillo, solo y break.",
     ],
     sources: ["La Calle es su Lugar.pdf", "LaCuerda", "Rock.com.ar"],
     sections: [
       {
         id: "intro",
         name: "Intro",
-        lines: [chords("Bm   A   F#m   Em   F#m")],
+        lines: [
+          chords("Bm   A   F#m   Em   F#m"),
+          tab(`e|---------------0-----2--|
+B|----3-2-------3-----2---|
+G|---4---------0-----2----|
+D|--4----4-5-2------4-----|
+A|-2----------------------|
+E|------------------------|`, "Riff de intro (arpegio Bm · Em · F#m)"),
+        ],
       },
       {
         id: "verso-1",
@@ -278,6 +293,12 @@ export const SONGBOOK_SONGS: SongbookSong[] = [
           lyric("[G]puede ser feliz igual"),
           lyric("[Bm]Ana, Ana, Ana"),
           lyric("[G]puede ser feliz igual"),
+          tab(`e|----0---0---0---0--|
+B|---0---0---0---0---|
+G|--6---4---2---0----|
+D|-7---5---4---2-----|
+A|-------------------|
+E|-------------------|`, "Bajada de “puede ser feliz igual”"),
         ],
       },
       {
@@ -308,6 +329,55 @@ export const SONGBOOK_SONGS: SongbookSong[] = [
           lyric("[G]puede ser feliz igual"),
           lyric("[Bm]Ana, Ana, Ana"),
           lyric("[G]puede ser feliz igual"),
+          tab(`e|----0---0---0---0--|
+B|---0---0---0---0---|
+G|--6---4---2---0----|
+D|-7---5---4---2-----|
+A|-------------------|
+E|-------------------|`, "Bajada de “puede ser feliz igual”"),
+        ],
+      },
+      {
+        id: "solo",
+        name: "Solo de guitarra",
+        lines: [
+          note("Solo con armónicos naturales, tapping y vibrato (usa palanca si tienes)."),
+          tab(`e|-----12*----------------|
+B|--7*-----5*---7*---7*V--|
+G|----7*-----------7*-----|
+D|------------------------|
+A|------------------------|
+E|------------------------|`, "Armónicos naturales"),
+          tab(`e|------------------------------------------------|
+B|-10p2h3h5-10p2h3h5h10-10p2h3h5h10--10p5---------|
+G|------------------------------------------------|
+D|------------------------------------------------|
+A|------------------------------------------------|
+E|------------------------------------------------|`, "Tapping en cuerda B"),
+          tab(`e|-----9-10-12-14p10h14p10h14p10h14p10V--|
+B|--10-----------------------------------|
+G|---------------------------------------|
+D|---------------------------------------|
+A|---------------------------------------|
+E|---------------------------------------|`, "Línea descendente con vibrato"),
+          tab(`e|-----9-10-12-9h10p9V--|
+B|--10------------------|
+G|----------------------|
+D|----------------------|
+A|----------------------|
+E|----------------------|`, "Resolución"),
+        ],
+      },
+      {
+        id: "break",
+        name: "Break",
+        lines: [
+          tab(`e|---------------------------------|
+B|---------------------------------|
+G|----4-4-2----4------4-4-2--------|
+D|-2-2------4-5---2-2-------4-5-2--|
+A|---------------------------------|
+E|---------------------------------|`, "Break · repetir varias veces"),
         ],
       },
       {

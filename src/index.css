@@ -2222,6 +2222,21 @@ input {
   color: var(--muted);
 }
 
+.songbook-tab-block {
+  margin: 10px 0 15px;
+}
+
+.songbook-tab-caption {
+  margin: 0 0 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.songbook-tab-block .tab-component {
+  border-color: #243247;
+}
+
 @media (max-width: 1023px) {
   .songbook-list {
     position: sticky;

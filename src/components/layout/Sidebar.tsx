@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ChevronDown, Guitar, Home, Search, CheckCircle2, Circle, ListTree, Dumbbell, BarChart3, Wrench, Library, BookOpenText } from "lucide-react";
+import { ChevronDown, Guitar, Home, Search, CheckCircle2, Circle, ListTree, Dumbbell, BarChart3, Wrench, Library, BookOpenText, RefreshCw } from "lucide-react";
 import { sections, MODULE_DESCRIPTIONS, shortTitle } from "../../lib/content";
 import { useProgress } from "../../lib/app-state";
 import { MODULE_ICONS, MODULE_LABELS } from "../module-icons";
+import { useAppUpdate } from "./UpdateManager";
 
 export function Sidebar({
   onNavigate,
@@ -14,6 +15,7 @@ export function Sidebar({
 }) {
   const location = useLocation();
   const { isComplete, percent, completedCount } = useProgress();
+  const { needRefresh, applying, checkState, checkForUpdate, applyUpdate } = useAppUpdate();
   const activeId = location.pathname.split("/")[1] ?? "";
   const [expanded, setExpanded] = useState<string | null>(activeId || null);
 
@@ -271,6 +273,52 @@ export function Sidebar({
         <p className="mt-2 text-[10.5px] leading-relaxed text-[var(--sidebar-muted)]">
           Marca cada módulo como completado para seguir tu avance.
         </p>
+
+        <div className="sidebar-update">
+          <button
+            type="button"
+            className={`sidebar-update-btn ${needRefresh ? "available" : ""}`}
+            onClick={() => {
+              if (needRefresh) applyUpdate();
+              else checkForUpdate();
+            }}
+            disabled={applying || checkState === "checking"}
+          >
+            {checkState === "checking" || applying ? (
+              <RefreshCw className="h-3 w-3 animate-spin" />
+            ) : (
+              <RefreshCw className="h-3 w-3" />
+            )}
+            {needRefresh
+              ? applying
+                ? "Actualizando…"
+                : "Actualizar ahora"
+              : checkState === "checking"
+                ? "Buscando…"
+                : "Buscar actualización"}
+          </button>
+          {needRefresh ? (
+            <span className="sidebar-update-status available" role="status" aria-live="polite">
+              Nueva versión disponible
+            </span>
+          ) : checkState === "latest" ? (
+            <span className="sidebar-update-status" role="status" aria-live="polite">
+              Estás al día
+            </span>
+          ) : checkState === "offline" ? (
+            <span className="sidebar-update-status" role="status" aria-live="polite">
+              Sin conexión
+            </span>
+          ) : checkState === "unsupported" ? (
+            <span className="sidebar-update-status" role="status" aria-live="polite">
+              No disponible en este navegador
+            </span>
+          ) : checkState === "error" ? (
+            <span className="sidebar-update-status" role="status" aria-live="polite">
+              No se pudo comprobar
+            </span>
+          ) : null}
+        </div>
       </div>
     </div>
   );

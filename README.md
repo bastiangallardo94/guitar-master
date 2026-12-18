@@ -60,6 +60,7 @@ Aplicación web en React que convierte la guía **«Dominando el Mástil»** (in
 - **Tema claro / oscuro** con detección del sistema y persistencia.
 - **Diseño responsive**, diapasón desplazable en móvil y menú lateral tipo drawer.
 - **PWA instalable y offline** con `vite-plugin-pwa`.
+- **Aviso y botón de actualización**: detecta una nueva versión del service worker, muestra un aviso no modal con «Actualizar ahora» y añade «Buscar actualización» en la barra lateral. Comprueba al recuperar foco, red o pestaña visible y cada 15 minutos; si se descarta, no vuelve a interrumpir hasta una nueva versión o una búsqueda manual.
 - **Code splitting** de rutas, laboratorios y del motor de audio.
 - **Tests** de teoría musical, afinador y repetición espaciada con Vitest.
 - **Analítica opcional** privacy-first con Plausible (solo si defines `VITE_PLAUSIBLE_DOMAIN`).

@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AppProviders } from "./lib/app-state";
 import { PracticeProvider } from "./lib/practice";
+import { UpdateProvider } from "./components/layout/UpdateManager";
 import { AppShell } from "./components/layout/AppShell";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
@@ -47,7 +48,8 @@ export default function App() {
   return (
     <AppProviders>
       <PracticeProvider>
-        <BrowserRouter basename={basename}>
+        <UpdateProvider>
+          <BrowserRouter basename={basename}>
           <Suspense fallback={<PageFallback />}>
             <Routes>
               <Route element={<AppShell />}>
@@ -63,7 +65,8 @@ export default function App() {
               </Route>
             </Routes>
           </Suspense>
-        </BrowserRouter>
+          </BrowserRouter>
+        </UpdateProvider>
       </PracticeProvider>
     </AppProviders>
   );

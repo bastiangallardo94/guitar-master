@@ -5,6 +5,7 @@ import { getSection, shortTitle } from "../../lib/content";
 import { useProgress, useTheme } from "../../lib/app-state";
 import { Sidebar } from "./Sidebar";
 import { SearchDialog } from "./SearchDialog";
+import { UpdateBanner } from "./UpdateManager";
 import { MODULE_LABELS } from "../module-icons";
 
 export function AppShell() {
@@ -185,6 +186,7 @@ export function AppShell() {
       </div>
 
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <UpdateBanner />
     </div>
   );
 }

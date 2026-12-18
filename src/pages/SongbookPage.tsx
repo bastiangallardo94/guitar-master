@@ -18,14 +18,17 @@ import {
 } from "../lib/chordpro";
 import { transposeChordSymbol } from "../lib/song-analysis";
 import { Tablature } from "../components/content/Tablature";
+import { ChordVoicingsDialog } from "../components/songbook/ChordVoicingsDialog";
 import { importSongbookSongToSongLab } from "../lib/songbook-bridge";
 
 function ChordLyricLine({
   chordPro,
   semitones,
+  onChordClick,
 }: {
   chordPro: string;
   semitones: number;
+  onChordClick: (chord: string) => void;
 }) {
   const parsed = useMemo(
     () => parseChordProLine(transposeChordProLine(chordPro, semitones)),
@@ -36,9 +39,16 @@ function ChordLyricLine({
     return (
       <div className="songbook-chord-row">
         {parsed.chords.map((chord, index) => (
-          <span key={`${chord}-${index}`} className="songbook-chord-chip">
+          <button
+            key={`${chord}-${index}`}
+            type="button"
+            className="songbook-chord-chip songbook-chord-chip-btn"
+            onClick={() => onChordClick(chord)}
+            title={`Ver versiones de ${chord}`}
+            aria-label={`Ver versiones del acorde ${chord}`}
+          >
             {chord}
-          </span>
+          </button>
         ))}
       </div>
     );
@@ -49,7 +59,21 @@ function ChordLyricLine({
       {parsed.tokens.map((token, index) =>
         token.isWord ? (
           <span key={`${token.text}-${index}`} className="cl-word">
-            <span className="cl-chord">{token.chord ?? "\u00A0"}</span>
+            {token.chord ? (
+              <button
+                type="button"
+                className="cl-chord songbook-chord-link"
+                onClick={() => onChordClick(token.chord as string)}
+                title={`Ver versiones de ${token.chord}`}
+                aria-label={`Ver versiones del acorde ${token.chord}`}
+              >
+                {token.chord}
+              </button>
+            ) : (
+              <span className="cl-chord cl-chord-empty" aria-hidden="true">
+                {"\u00A0"}
+              </span>
+            )}
             <span className="cl-text">{token.text}</span>
           </span>
         ) : (
@@ -60,7 +84,15 @@ function ChordLyricLine({
   );
 }
 
-function InstrumentalLine({ text, semitones }: { text: string; semitones: number }) {
+function InstrumentalLine({
+  text,
+  semitones,
+  onChordClick,
+}: {
+  text: string;
+  semitones: number;
+  onChordClick: (chord: string) => void;
+}) {
   const transposed = transposeChordText(text, semitones);
   const tokens = transposed.split(/\s+/).filter(Boolean);
   return (
@@ -72,9 +104,16 @@ function InstrumentalLine({ text, semitones }: { text: string; semitones: number
             {token}
           </span>
         ) : (
-          <span key={`${token}-${index}`} className="songbook-chord-chip">
+          <button
+            key={`${token}-${index}`}
+            type="button"
+            className="songbook-chord-chip songbook-chord-chip-btn"
+            onClick={() => onChordClick(token)}
+            title={`Ver versiones de ${token}`}
+            aria-label={`Ver versiones del acorde ${token}`}
+          >
             {token}
-          </span>
+          </button>
         );
       })}
     </div>
@@ -86,12 +125,19 @@ function SongSheet({ song }: { song: SongbookSong }) {
   const [transpose, setTranspose] = useState(0);
   const [autoScroll, setAutoScroll] = useState(false);
   const [speed, setSpeed] = useState(2);
+  const [activeChord, setActiveChord] = useState<string | null>(null);
 
   useEffect(() => {
     setTranspose(0);
     setAutoScroll(false);
+    setActiveChord(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [song.id]);
+
+  const openChord = (chord: string) => {
+    setAutoScroll(false);
+    setActiveChord(chord);
+  };
 
   useEffect(() => {
     if (!autoScroll) return;
@@ -241,6 +287,7 @@ function SongSheet({ song }: { song: SongbookSong }) {
                     key={`${section.id}-line-${index}`}
                     chordPro={line.chordPro}
                     semitones={transpose}
+                    onChordClick={openChord}
                   />
                 );
               }
@@ -250,6 +297,7 @@ function SongSheet({ song }: { song: SongbookSong }) {
                     key={`${section.id}-chords-${index}`}
                     text={line.text}
                     semitones={transpose}
+                    onChordClick={openChord}
                   />
                 );
               }
@@ -272,6 +320,10 @@ function SongSheet({ song }: { song: SongbookSong }) {
           </section>
         ))}
       </div>
+
+      {activeChord && (
+        <ChordVoicingsDialog symbol={activeChord} onClose={() => setActiveChord(null)} />
+      )}
     </article>
   );
 }

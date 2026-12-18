@@ -18,6 +18,15 @@ export function parseChordProLine(line: string): ParsedChordProLine {
   const chords: string[] = [];
   const pending: string[] = [];
 
+  // Los acordes que quedan sin palabra (al final de la línea o antes de otro
+  // acorde separado por un espacio) se convierten en "acordes colgantes":
+  // palabras vacías que conservan su posición en la línea.
+  const flushPending = () => {
+    while (pending.length > 0) {
+      tokens.push({ text: "", isWord: true, chord: pending.shift() ?? null });
+    }
+  };
+
   for (const part of parts) {
     if (/^\[[^\]]+\]$/.test(part)) {
       const chord = part.slice(1, -1).trim();
@@ -28,6 +37,9 @@ export function parseChordProLine(line: string): ParsedChordProLine {
     const pieces = part.split(/(\s+)/).filter(Boolean);
     for (const piece of pieces) {
       if (/^\s+$/.test(piece)) {
+        // Si había un acorde pendiente, pertenece al hueco anterior: se
+        // muestra colgante antes del espacio para no perder la separación.
+        flushPending();
         tokens.push({ text: piece, isWord: false, chord: null });
       } else {
         tokens.push({
@@ -42,9 +54,7 @@ export function parseChordProLine(line: string): ParsedChordProLine {
   const hasWords = tokens.some((token) => token.isWord && token.text.length > 0);
   // Los acordes que quedan al final de una línea (sin palabra posterior) se
   // muestran como acordes colgantes para no perder cambios de compás.
-  while (pending.length > 0) {
-    tokens.push({ text: "", isWord: true, chord: pending.shift() ?? null });
-  }
+  flushPending();
 
   return {
     tokens,

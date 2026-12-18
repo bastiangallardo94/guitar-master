@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ChevronDown, Guitar, Home, Search, CheckCircle2, Circle, ListTree, Dumbbell, BarChart3, Wrench, Library } from "lucide-react";
+import { ChevronDown, Guitar, Home, Search, CheckCircle2, Circle, ListTree, Dumbbell, BarChart3, Wrench, Library, BookOpenText } from "lucide-react";
 import { sections, MODULE_DESCRIPTIONS, shortTitle } from "../../lib/content";
 import { useProgress } from "../../lib/app-state";
 import { MODULE_ICONS, MODULE_LABELS } from "../module-icons";
@@ -119,7 +119,19 @@ export function Sidebar({
           }`}
         >
           <Library className="h-4 w-4" />
-          Canciones
+          Song Lab
+        </Link>
+        <Link
+          to="/cancionero"
+          onClick={onNavigate}
+          className={`mb-1 flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
+            location.pathname === "/cancionero"
+              ? "bg-white/10 text-white"
+              : "text-[var(--sidebar-muted)] hover:bg-white/5 hover:text-white"
+          }`}
+        >
+          <BookOpenText className="h-4 w-4" />
+          Cancionero
         </Link>
         <Link
           to="/progreso"

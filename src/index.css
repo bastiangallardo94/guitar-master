@@ -305,6 +305,22 @@ input {
   border-color: var(--accent);
 }
 
+.songbook-home-card {
+  display: block;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 15px;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.songbook-home-card:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
 .pillar-card {
   border-radius: 14px;
   border: 1px solid var(--line);
@@ -1898,6 +1914,411 @@ input {
   margin-top: 1px;
   font-size: 11px;
   color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ */
+/* Cancionero                                                          */
+/* ------------------------------------------------------------------ */
+
+.songbook-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .songbook-layout {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+}
+
+.songbook-list {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  padding: 13px;
+  align-self: start;
+}
+
+@media (min-width: 1024px) {
+  .songbook-list {
+    position: sticky;
+    top: 84px;
+  }
+}
+
+.songbook-list-title {
+  margin-bottom: 8px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.songbook-list-item {
+  display: flex;
+  width: 100%;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  padding: 8px 9px;
+  text-align: left;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease;
+}
+
+.songbook-list-item:hover {
+  background: var(--surface-2);
+}
+
+.songbook-list-item.active {
+  border-color: var(--accent-soft);
+  background: var(--accent-soft);
+}
+
+.songbook-list-note {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.songbook-sheet {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.songbook-song-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.songbook-notes {
+  margin: 10px 0 0;
+  padding-left: 16px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.songbook-notes li + li {
+  margin-top: 2px;
+}
+
+.songbook-video-card {
+  position: relative;
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #0b1220;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.songbook-video-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.86;
+  transition: opacity 150ms ease, transform 250ms ease;
+}
+
+.songbook-video-card:hover img {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.songbook-video-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.songbook-video-overlay svg {
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border-radius: 999px;
+  background: rgba(194, 65, 12, 0.95);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.songbook-video-caption {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  background: rgba(8, 13, 22, 0.82);
+  padding: 3px 7px;
+  font-size: 9px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.songbook-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 13px;
+}
+
+.songbook-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 13px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  position: sticky;
+  top: 64px;
+  z-index: 10;
+  background: var(--surface);
+}
+
+.songbook-tool-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.songbook-tool-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.songbook-transpose-value {
+  min-width: 24px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.songbook-speed {
+  width: auto !important;
+  min-width: 82px;
+  padding: 6px 8px !important;
+  font-size: 11px !important;
+}
+
+.songbook-sections {
+  margin-top: 8px;
+}
+
+.songbook-section {
+  margin-top: 20px;
+}
+
+.songbook-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 9px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.songbook-section h3::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+
+.songbook-line {
+  margin: 0 0 13px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.cl-word {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  vertical-align: bottom;
+  white-space: pre-wrap;
+}
+
+.cl-chord {
+  height: 15px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+.cl-text {
+  line-height: 1.45;
+}
+
+.songbook-chord-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 13px;
+  min-height: 24px;
+}
+
+.songbook-chord-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  padding: 3px 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.songbook-chord-sep {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.songbook-note {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+@media (max-width: 1023px) {
+  .songbook-list {
+    position: sticky;
+    top: 64px;
+    z-index: 18;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    padding: 8px;
+    scrollbar-width: none;
+  }
+
+  .songbook-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .songbook-list-title,
+  .songbook-list-note {
+    display: none;
+  }
+
+  .songbook-list > div {
+    display: flex;
+    gap: 6px;
+  }
+
+  .songbook-list > div > * + * {
+    margin-top: 0;
+  }
+
+  .songbook-list-item {
+    flex: 0 0 auto;
+    min-width: 170px;
+    max-width: 210px;
+    border-color: var(--line);
+    background: var(--surface-2);
+  }
+}
+
+@media (max-width: 640px) {
+  .songbook-sheet {
+    padding: 15px;
+  }
+
+  .songbook-line {
+    font-size: 16px;
+  }
+
+  .songbook-video-card {
+    width: 100%;
+  }
+
+  .songbook-toolbar {
+    position: static;
+  }
+}
+
+@media print {
+  .songbook-page-head,
+  .songbook-list,
+  .songbook-toolbar,
+  .songbook-video-card,
+  .songbook-page .action-btn {
+    display: none !important;
+  }
+
+  .songbook-layout {
+    display: block !important;
+  }
+
+  .songbook-sheet {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .songbook-meta {
+    margin-bottom: 10px;
+  }
+
+  .songbook-section {
+    break-inside: avoid;
+  }
+
+  .songbook-line {
+    font-size: 11pt;
+  }
+
+  .cl-chord {
+    color: #9a3412;
+  }
+
+  .songbook-chord-chip {
+    border-color: #ccc;
+    background: #fff;
+    color: #9a3412;
+  }
 }
 
 /* ------------------------------------------------------------------ */

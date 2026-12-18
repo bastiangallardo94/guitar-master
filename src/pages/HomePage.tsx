@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   BarChart3,
+  BookOpenText,
   CheckCircle2,
   Clock3,
   Dumbbell,
@@ -30,6 +31,7 @@ import {
 } from "../lib/content";
 import { useProgress } from "../lib/app-state";
 import { usePractice } from "../lib/practice";
+import { SONGBOOK_SONGS } from "../data/songbook";
 import { MODULE_ICONS, MODULE_LABELS } from "../components/module-icons";
 import { Fretboard } from "../components/fretboard/Fretboard";
 import type { FretNote } from "../components/fretboard/Fretboard";
@@ -432,7 +434,7 @@ export function HomePage() {
                 </span>
               </div>
               <h3 className="mt-4 font-display text-xl font-semibold text-[var(--ink)]">
-                Canciones
+                Song Lab
               </h3>
               <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--muted)]">
                 Pega los acordes, detecta tonalidad, grados romanos, excepciones y guarda tu chart.
@@ -482,6 +484,55 @@ export function HomePage() {
                 Ver estadísticas <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </Link>
+          </div>
+        </section>
+
+        {/* Songbook */}
+        <section className="border-t border-[var(--line)] py-14 lg:py-16">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="section-eyebrow">Para tocar y cantar</p>
+              <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-4xl">
+                Cancionero actual
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
+                Las canciones que estamos tocando: letra, acordes alineados, cejilla, transporte y
+                enlace directo a YouTube.
+              </p>
+            </div>
+            <Link
+              to="/cancionero"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:underline"
+            >
+              Abrir cancionero <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {SONGBOOK_SONGS.map((song) => (
+              <Link
+                key={song.id}
+                to={`/cancionero?song=${song.id}`}
+                className="songbook-home-card group"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-[var(--accent)]/10 text-[var(--accent)]">
+                    <BookOpenText className="h-4 w-4" />
+                  </span>
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+                    {song.year ?? "Canción"}
+                  </span>
+                </div>
+                <h3 className="mt-3.5 text-sm font-semibold text-[var(--ink)]">{song.title}</h3>
+                <p className="mt-1 text-[12px] text-[var(--muted)]">
+                  {song.artist} · Tono {song.key}
+                  {song.capo > 0 ? ` · Cejilla ${song.capo}` : ""}
+                </p>
+                <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] opacity-0 transition group-hover:opacity-100">
+                  Ver letra y acordes <ArrowRight className="h-3 w-3" />
+                </span>
+              </Link>
+            ))}
           </div>
         </section>
 

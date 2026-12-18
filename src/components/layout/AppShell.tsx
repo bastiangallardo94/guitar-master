@@ -19,7 +19,8 @@ export function AppShell() {
     "/indice": "Índice completo",
     "/entrenamiento": "Entrenamiento",
     "/herramientas": "Herramientas",
-    "/canciones": "Canciones",
+    "/canciones": "Song Lab",
+    "/cancionero": "Cancionero",
     "/progreso": "Progreso",
   };
   const staticPageLabel = staticPageLabels[location.pathname];
